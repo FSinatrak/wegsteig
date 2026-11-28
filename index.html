@@ -715,6 +715,12 @@
     box-shadow:0 6px 20px rgba(0,0,0,0.22);
   }
   .nav-arrow{width:104px;height:104px;flex-shrink:0;}
+  .nav-recenter{
+    position:absolute;right:0;top:-46px;
+    padding:9px 14px;border-radius:20px;border:none;
+    background:#1a73e8;color:#fff;font:inherit;font-weight:700;font-size:14px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);cursor:pointer;
+  }
   #navArrowShape{
     transform-box:view-box;
     transform-origin:70px 70px;
@@ -959,6 +965,7 @@
   <button id="resetAll" title="Auswahl zurücksetzen und auf meinen Standort zentrieren">↺</button>
 </div>
 <div class="nav-card" id="navCard" style="display:none;">
+  <button id="navRecenter" class="nav-recenter" style="display:none;">◎ Zentrieren</button>
   <svg class="nav-arrow" id="navArrow" viewBox="0 0 140 140">
     <polygon id="navArrowShape" points="70,4 134,66 100,66 100,136 40,136 40,66 6,66" fill="var(--route-highlight)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
     <text id="navArrowText" class="nav-arrow-text" x="70" y="77" text-anchor="middle">…</text>
@@ -1094,7 +1101,8 @@ let routeToId = null;
 let requiredEdgeIds = new Set();
 // Live-Navigation: Zustand (Ziele = Knotenfolge, aktueller Index, GPS, Kompass)
 let nav = { active:false, mode:null, targets:[], idx:0, done:false, watchId:null,
-            pos:null, heading:null, headingSource:null, arrowAngle:0, wakeLock:null };
+            pos:null, heading:null, headingSource:null, arrowAngle:0, wakeLock:null,
+            follow:false }; // follow: Karte hält den eigenen Standort in der Bildschirmmitte
 
 // ---------- seed data (example — replace/extend via Redaktion) ----------
 function seedData(){
@@ -1724,6 +1732,49 @@ function updateUserMarker(){
   m.style.display = '';
   lastConeAngle = null;
   updateUserCone();
+  followUser(false);
+}
+
+// ---------- Navigation: Karte folgt dem eigenen Standort ----------
+// Mitte = Mitte des sichtbaren Kartenbereichs oberhalb der Navigationskarte
+function followUser(force){
+  if(!nav.active || !nav.follow) return;
+  const m = document.getElementById('userMarker');
+  if(!m || m.style.display==='none') return;
+  const mapWrap = document.getElementById('mapWrap');
+  const r = m.querySelector('.user-dot').getBoundingClientRect();
+  const w = mapWrap.getBoundingClientRect();
+  const card = document.getElementById('navCard');
+  const cardTop = card && card.style.display!=='none' ? card.getBoundingClientRect().top : w.bottom;
+  const cx = w.left + w.width/2;
+  const cy = w.top + (Math.min(w.bottom, cardTop) - w.top)/2;
+  const dx = (r.left + r.width/2) - cx, dy = (r.top + r.height/2) - cy;
+  if(!force && Math.abs(dx) < 4 && Math.abs(dy) < 4) return; // kein Zittern bei Mini-Abweichungen
+  mapWrap.scrollBy({ left:dx, top:dy, behavior:'smooth' });
+}
+// Während der Navigation bekommt die Karte rundum einen Rand von einer halben
+// Bildschirmgröße – so lässt sich auch ein Punkt am Kartenrand in die Mitte schieben
+function setNavMapMargins(on){
+  const svg = document.getElementById('map');
+  const wrap = document.getElementById('mapWrap');
+  if(on){
+    const mx = Math.round(wrap.clientWidth/2), my = Math.round(wrap.clientHeight/2);
+    const before = { l: wrap.scrollLeft, t: wrap.scrollTop };
+    svg.style.margin = `${my}px ${mx}px`;
+    wrap.scrollLeft = before.l + mx; wrap.scrollTop = before.t + my; // Ausschnitt nicht springen lassen
+  } else if(svg.style.margin){
+    const m = svg.style.margin.split(' ').map(v=>parseInt(v,10)||0);
+    svg.style.margin = '';
+    wrap.scrollLeft -= (m[1] ?? m[0]); wrap.scrollTop -= m[0];
+  }
+}
+window.addEventListener('resize', ()=>{ if(nav.active){ setNavMapMargins(false); setNavMapMargins(true); followUser(true); } });
+
+function setNavFollow(on){
+  nav.follow = on;
+  const b = document.getElementById('navRecenter');
+  if(b) b.style.display = (nav.active && !on) ? 'block' : 'none';
+  if(on) requestAnimationFrame(()=>followUser(true));
 }
 
 // Blickrichtungs-Kegel am blauen Punkt (Norden = oben, wie die Schemakarte)
@@ -3062,10 +3113,12 @@ function zoomButtonCenter(){
 document.getElementById('zoomIn').addEventListener('click', ()=>{
   const c = zoomButtonCenter();
   zoomAroundPoint(Math.min(ZOOM_MAX, mapZoom * ZOOM_STEP), c.x, c.y);
+  requestAnimationFrame(()=>followUser(true)); // beim Navigieren Standort mittig halten
 });
 document.getElementById('zoomOut').addEventListener('click', ()=>{
   const c = zoomButtonCenter();
   zoomAroundPoint(Math.max(ZOOM_MIN, mapZoom / ZOOM_STEP), c.x, c.y);
+  requestAnimationFrame(()=>followUser(true));
 });
 // scales/scrolls the map so the whole network (all nodes/edges) is fully
 // visible and centered — used by the bottom-most zoom-control button
@@ -3559,13 +3612,17 @@ function startNavigation(){
   updateFabLabel();
   renderCornerCard();
   renderMap();
-  centerNodeInView(nav.targets[nav.idx]);
+  setNavMapMargins(true);
+  if(nav.pos) setNavFollow(true);      // Standort bekannt: ihm folgen
+  else { setNavFollow(true); centerNodeInView(nav.targets[nav.idx]); } // sonst erst mal Ziel zeigen
 }
 
 function stopNavigation(){
   // Standort und Kompass laufen weiter, damit Punkt und Blickrichtung sichtbar bleiben
   if(nav.wakeLock){ try{ nav.wakeLock.release(); }catch(e){} nav.wakeLock = null; }
   nav.active = false; nav.done = false;
+  setNavFollow(false);
+  setNavMapMargins(false);
   document.getElementById('navCard').style.display = 'none';
   updateFabLabel();
   renderCornerCard();
@@ -3705,12 +3762,18 @@ document.getElementById('navStop').addEventListener('click', stopNavigation);
 document.getElementById('navPrev').addEventListener('click', ()=>{
   if(nav.done){ nav.done = false; }
   else if(nav.idx>0) nav.idx--;
-  updateNavDisplay(); renderMap(); centerNodeInView(nav.targets[nav.idx]);
+  updateNavDisplay(); renderMap(); if(!nav.follow) centerNodeInView(nav.targets[nav.idx]);
 });
 document.getElementById('navNext').addEventListener('click', ()=>{
   if(nav.idx < nav.targets.length-1){ nav.idx++; nav.done = false; }
-  updateNavDisplay(); renderMap(); centerNodeInView(nav.targets[nav.idx]);
+  updateNavDisplay(); renderMap(); if(!nav.follow) centerNodeInView(nav.targets[nav.idx]);
 });
+
+// Verschiebt/zoomt man die Karte selbst, pausiert das Folgen; "Zentrieren" schaltet es wieder ein
+['touchstart','pointerdown','wheel'].forEach(t=>{
+  document.getElementById('mapWrap').addEventListener(t, ()=>{ if(nav.active && nav.follow) setNavFollow(false); }, {passive:true});
+});
+document.getElementById('navRecenter').addEventListener('click', ()=>setNavFollow(true));
 
 // pinch-to-zoom for touch devices
 (function setupPinchZoom(){
