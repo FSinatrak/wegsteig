@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "gridUnit": 55,
+  "gridUnit": 40,
   "gridSubdivision": 2,
   "nodes": [
     {
@@ -468,7 +468,7 @@
       "name": "Schulweg",
       "lat": 49.79967348323904,
       "lng": 12.156615813551825,
-      "gx": 8.5,
+      "gx": 9,
       "gy": 6.5,
       "hidden": false,
       "kind": "regular"
@@ -478,8 +478,8 @@
       "name": "Schulweg",
       "lat": 49.79923527203084,
       "lng": 12.15620335071836,
-      "gx": 6.5,
-      "gy": 9,
+      "gx": 8,
+      "gy": 8.5,
       "hidden": false,
       "kind": "regular"
     },
@@ -778,8 +778,8 @@
       "name": "Naabstrasse",
       "lat": 49.7996185028107,
       "lng": 12.162268865762442,
-      "gx": 22.5,
-      "gy": 1.5,
+      "gx": 22,
+      "gy": 1,
       "hidden": false,
       "kind": "regular"
     },
@@ -789,7 +789,7 @@
       "lat": 49.80170243724588,
       "lng": 12.164128972527193,
       "gx": 26.5,
-      "gy": -3,
+      "gy": -3.5,
       "hidden": false,
       "kind": "regular"
     },
@@ -942,6 +942,396 @@
       "gy": 3.5,
       "hidden": false,
       "kind": "uebernachtung"
+    },
+    {
+      "id": "n1795946253524",
+      "name": "Schlosszelchweg",
+      "lat": 49.80058001414742,
+      "lng": 12.15092976405362,
+      "gx": -5,
+      "gy": 5.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795946356247",
+      "name": "Schlosszelchweg",
+      "lat": 49.80025181239952,
+      "lng": 12.150413310950858,
+      "gx": -6.5,
+      "gy": 7,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795946532869",
+      "name": "Bürgermeister-Seitz-Strasse",
+      "lat": 49.800914681435096,
+      "lng": 12.149074450668461,
+      "gx": -8.5,
+      "gy": 5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795946961691",
+      "name": "Bischof-Ketteler-Strasse",
+      "lat": 49.80129938754904,
+      "lng": 12.149846607666271,
+      "gx": -6.5,
+      "gy": 4.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795947442717",
+      "name": "Am Krähenhügel",
+      "lat": 49.798565370022175,
+      "lng": 12.165309007298056,
+      "gx": 28,
+      "gy": 5.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795947569921",
+      "name": "Hammerweg",
+      "lat": 49.79874306038035,
+      "lng": 12.165980142338757,
+      "gx": 29.5,
+      "gy": 4.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795947663501",
+      "name": "Schafferhof",
+      "lat": 49.79967134498474,
+      "lng": 12.16433470696343,
+      "gx": 26.5,
+      "gy": 2,
+      "hidden": false,
+      "kind": "zoigl"
+    },
+    {
+      "id": "n1795947775864",
+      "name": "Burg Neuhaus",
+      "lat": 49.7995252006108,
+      "lng": 12.163587865848971,
+      "gx": 25.5,
+      "gy": 3,
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
+    },
+    {
+      "id": "n1795947831330",
+      "name": "Burgstrasse",
+      "lat": 49.79940972169512,
+      "lng": 12.164024682847847,
+      "gx": 26.5,
+      "gy": 3,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795948075450",
+      "name": "Kirchsteig",
+      "lat": 49.800074859693495,
+      "lng": 12.16305478438887,
+      "gx": 23.5,
+      "gy": -0.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795948216392",
+      "name": "Burgsteig",
+      "lat": 49.80012272316122,
+      "lng": 12.16336432042589,
+      "gx": 24,
+      "gy": 0,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795948357363",
+      "name": "Lingl",
+      "lat": 49.80020649169325,
+      "lng": 12.165206698967689,
+      "gx": 29,
+      "gy": -0.5,
+      "hidden": false,
+      "kind": "zoigl"
+    },
+    {
+      "id": "n1795948411463",
+      "name": "Schafferhof",
+      "lat": 49.79947331628803,
+      "lng": 12.16439694563124,
+      "gx": 27,
+      "gy": 2.5,
+      "hidden": true,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795948490096",
+      "name": "Schafferhof",
+      "lat": 49.799868266994835,
+      "lng": 12.16465634206837,
+      "gx": 27.5,
+      "gy": 1,
+      "hidden": true,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795948608260",
+      "name": "Teicher",
+      "lat": 49.800350868949565,
+      "lng": 12.165433569393677,
+      "gx": 29.5,
+      "gy": -1,
+      "hidden": false,
+      "kind": "zoigl"
+    },
+    {
+      "id": "n1795948629846",
+      "name": "Bahler",
+      "lat": 49.80056470475295,
+      "lng": 12.165902906026922,
+      "gx": 30.5,
+      "gy": -2,
+      "hidden": false,
+      "kind": "zoigl"
+    },
+    {
+      "id": "n1795948660045",
+      "name": "Käck'n",
+      "lat": 49.80078388547133,
+      "lng": 12.166339113015464,
+      "gx": 31.5,
+      "gy": -3,
+      "hidden": false,
+      "kind": "zoigl"
+    },
+    {
+      "id": "n1795948686871",
+      "name": "Schoilmichl",
+      "lat": 49.80085694549032,
+      "lng": 12.166612432584238,
+      "gx": 32,
+      "gy": -3.5,
+      "hidden": false,
+      "kind": "zoigl"
+    },
+    {
+      "id": "n1795948729905",
+      "name": "Zum Waldnaabtal",
+      "lat": 49.800648456851945,
+      "lng": 12.165223748310583,
+      "gx": 28.5,
+      "gy": -2,
+      "hidden": false,
+      "kind": "uebernachtung"
+    },
+    {
+      "id": "n1795948769761",
+      "name": "Zum Waldnaabtal",
+      "lat": 49.800648456851945,
+      "lng": 12.165223748310583,
+      "gx": 29,
+      "gy": -2,
+      "hidden": false,
+      "kind": "wirtshaus"
+    },
+    {
+      "id": "n1795948896135",
+      "name": "Pointweg",
+      "lat": 49.80158088593996,
+      "lng": 12.16492939914486,
+      "gx": 28.5,
+      "gy": -4,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795948932583",
+      "name": "Heimatweg",
+      "lat": 49.80084002263321,
+      "lng": 12.164909401438893,
+      "gx": 28,
+      "gy": -2.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795948986251",
+      "name": "Am Bühl",
+      "lat": 49.80109842793307,
+      "lng": 12.164684919055881,
+      "gx": 27.5,
+      "gy": -3,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795949042883",
+      "name": "Fuhrweg",
+      "lat": 49.801535229400734,
+      "lng": 12.163880465383423,
+      "gx": 26,
+      "gy": -3,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795949193465",
+      "name": "Pointweg-Heimatweg",
+      "lat": 49.80132478301147,
+      "lng": 12.166603207872491,
+      "gx": 32,
+      "gy": -4.5,
+      "hidden": true,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795949242410",
+      "name": "Heimatweg",
+      "lat": 49.80100247355396,
+      "lng": 12.166740352067253,
+      "gx": 32.5,
+      "gy": -4,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795949526830",
+      "name": "Am Bühl",
+      "lat": 49.80078350624057,
+      "lng": 12.16426037159486,
+      "gx": 26.5,
+      "gy": -1,
+      "hidden": true,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795949966124",
+      "name": "Am Krähenhügel",
+      "lat": 49.79677788829807,
+      "lng": 12.16840773787894,
+      "gx": 35.5,
+      "gy": 10,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795950103128",
+      "name": "Jägersteig",
+      "lat": 49.7981935375836,
+      "lng": 12.167966567756297,
+      "gx": 34.5,
+      "gy": 5.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795950140817",
+      "name": "Jägersteig",
+      "lat": 49.79800667257082,
+      "lng": 12.167025082897025,
+      "gx": 29.5,
+      "gy": 7,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795950503397",
+      "name": "Tulpenweg",
+      "lat": 49.79807183401814,
+      "lng": 12.167950243774078,
+      "gx": 33.5,
+      "gy": 6.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795950588137",
+      "name": "Tulpenweg",
+      "lat": 49.79837304849248,
+      "lng": 12.168017683074183,
+      "gx": 33.5,
+      "gy": 5.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795950800416",
+      "name": "Hackenbühlsteig",
+      "lat": 49.79739843179775,
+      "lng": 12.169568273432853,
+      "gx": 35.5,
+      "gy": 7.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795950876483",
+      "name": "Hackenbühlsteig",
+      "lat": 49.79750931358773,
+      "lng": 12.169849766230193,
+      "gx": 36.5,
+      "gy": 6.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795951041752",
+      "name": "Gartenstrasse",
+      "lat": 49.7986719889048,
+      "lng": 12.168329304251843,
+      "gx": 34.5,
+      "gy": 4,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795951188942",
+      "name": "Hackenbühlstrasse",
+      "lat": 49.796447015932195,
+      "lng": 12.170201953028132,
+      "gx": 37.5,
+      "gy": 10,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795951345996",
+      "name": "Schulweg (Neuhaus)",
+      "lat": 49.79760314481907,
+      "lng": 12.17047906147819,
+      "gx": 38,
+      "gy": 6,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1795951406573",
+      "name": "Hl. Geist Kirche",
+      "lat": 49.798445153064186,
+      "lng": 12.170928346254694,
+      "gx": 39,
+      "gy": 3,
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
+    },
+    {
+      "id": "n1795951594084",
+      "name": "Hackenbühlstrasse",
+      "lat": 49.799651383997954,
+      "lng": 12.168160913247696,
+      "gx": 34.5,
+      "gy": 1.5,
+      "hidden": false,
+      "kind": "regular"
     }
   ],
   "edges": [
@@ -1843,11 +2233,11 @@
       "info": "",
       "points": [
         {
-          "gx": 7.5,
-          "gy": 7.5
+          "gx": 8.5,
+          "gy": 7
         },
         {
-          "gx": 7.5,
+          "gx": 8.5,
           "gy": 8
         }
       ]
@@ -2074,17 +2464,21 @@
     {
       "id": "e1795341602057",
       "type": "strasse",
-      "name": "Adolf-Kolping-Strasse",
+      "name": "Pfarrer-Roeseneder-Strasse",
       "from": "n1788155909388",
       "to": "n1795341352079",
       "timeMin": 3,
       "accessible": true,
-      "steep": true,
+      "steep": false,
       "surface": "Asphalt",
       "info": "",
       "points": [
         {
           "gx": -5,
+          "gy": 3.5
+        },
+        {
+          "gx": -4.5,
           "gy": 4.5
         }
       ]
@@ -2484,8 +2878,8 @@
       "type": "strasse",
       "name": "Neuhauser Strasse",
       "from": "n1795501795720",
-      "to": "n1795501658708",
-      "timeMin": 2,
+      "to": "n1795948075450",
+      "timeMin": 4,
       "accessible": true,
       "steep": true,
       "surface": "Asphalt",
@@ -2753,6 +3147,794 @@
         {
           "gx": -1,
           "gy": 3
+        }
+      ]
+    },
+    {
+      "id": "e1795946451842",
+      "type": "strasse",
+      "name": "Adolf-Kolping-Strasse",
+      "from": "n1795341352079",
+      "to": "n1795946253524",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795946495547",
+      "type": "weg",
+      "name": "Schlosszelchweg",
+      "from": "n1795946356247",
+      "to": "n1795946253524",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795946612447",
+      "type": "strasse",
+      "name": "",
+      "from": "n1795946356247",
+      "to": "n1795946532869",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795947047103",
+      "type": "strasse",
+      "name": "Adolf-Kolping-Strasse",
+      "from": "n1795946253524",
+      "to": "n1795946961691",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795947117232",
+      "type": "strasse",
+      "name": "Bischof-Ketteler-Strasse",
+      "from": "n1795946961691",
+      "to": "n1788155909388",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": -6.5,
+          "gy": 4
+        },
+        {
+          "gx": -7,
+          "gy": 3.5
+        }
+      ]
+    },
+    {
+      "id": "e1795947183963",
+      "type": "strasse",
+      "name": "Carl-Orff-Strasse",
+      "from": "n1795946961691",
+      "to": "n1795946532869",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": -8,
+          "gy": 4.5
+        }
+      ]
+    },
+    {
+      "id": "e1795947487677",
+      "type": "strasse",
+      "name": "Naabstrasse",
+      "from": "n1795501658708",
+      "to": "n1795947442717",
+      "timeMin": 5,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795947604025",
+      "type": "weg",
+      "name": "Krähenhügel",
+      "from": "n1795947569921",
+      "to": "n1795947442717",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795947695684",
+      "type": "weg",
+      "name": "Hamnmerweg",
+      "from": "n1795947569921",
+      "to": "n1795947831330",
+      "timeMin": 4,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 29.5,
+          "gy": 3.5
+        },
+        {
+          "gx": 27,
+          "gy": 3.5
+        }
+      ]
+    },
+    {
+      "id": "e1795947951421",
+      "type": "strasse",
+      "name": "Burgstrasse",
+      "from": "n1795947775864",
+      "to": "n1795947831330",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795947982536",
+      "type": "strasse",
+      "name": "Burgstrasse",
+      "from": "n1795948411463",
+      "to": "n1795947831330",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 27,
+          "gy": 2.5
+        }
+      ]
+    },
+    {
+      "id": "e1795948132579",
+      "type": "strasse",
+      "name": "Neuhauser Strasse",
+      "from": "n1795501658708",
+      "to": "n1795948075450",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795948263897",
+      "type": "steig",
+      "name": "Kirchsteig",
+      "from": "n1795948216392",
+      "to": "n1795948075450",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": true,
+      "surface": "Treppe",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795948295282",
+      "type": "steig",
+      "name": "Burgsteig",
+      "from": "n1795948216392",
+      "to": "n1795947775864",
+      "timeMin": 3,
+      "accessible": false,
+      "steep": true,
+      "surface": "Treppe",
+      "info": "",
+      "points": [
+        {
+          "gx": 24,
+          "gy": 1.5
+        }
+      ]
+    },
+    {
+      "id": "e1795948456239",
+      "type": "strasse",
+      "name": "Schafferhof",
+      "from": "n1795948411463",
+      "to": "n1795947663501",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795948536922",
+      "type": "strasse",
+      "name": "Burgstrasse",
+      "from": "n1795948411463",
+      "to": "n1795948490096",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795948574179",
+      "type": "strasse",
+      "name": "Burgstrasse",
+      "from": "n1795948357363",
+      "to": "n1795948490096",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795948803291",
+      "type": "strasse",
+      "name": "Zum Waldnaabtal",
+      "from": "n1795948729905",
+      "to": "n1795948769761",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949117406",
+      "type": "weg",
+      "name": "Fuhrweg",
+      "from": "n1795949042883",
+      "to": "n1795948986251",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": true,
+      "surface": "unbekannt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949146879",
+      "type": "strasse",
+      "name": "Neuhauser Strasse",
+      "from": "n1795501795720",
+      "to": "n1795948896135",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "unbekannt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949287341",
+      "type": "weg",
+      "name": "Pointweg",
+      "from": "n1795949193465",
+      "to": "n1795948896135",
+      "timeMin": 2,
+      "accessible": false,
+      "steep": true,
+      "surface": "Schotter",
+      "info": "",
+      "points": [
+        {
+          "gx": 31,
+          "gy": -5
+        }
+      ]
+    },
+    {
+      "id": "e1795949367583",
+      "type": "weg",
+      "name": "Heimatweg",
+      "from": "n1795949193465",
+      "to": "n1795948932583",
+      "timeMin": 2,
+      "accessible": false,
+      "steep": false,
+      "surface": "Schotter",
+      "info": "",
+      "points": [
+        {
+          "gx": 31,
+          "gy": -4.5
+        }
+      ]
+    },
+    {
+      "id": "e1795949428616",
+      "type": "weg",
+      "name": "Heimatweg",
+      "from": "n1795949193465",
+      "to": "n1795949242410",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": false,
+      "surface": "Schotter",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949496476",
+      "type": "strasse",
+      "name": "Neuhauser Strasse",
+      "from": "n1795948896135",
+      "to": "n1795948986251",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Schotter",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949575679",
+      "type": "strasse",
+      "name": "Am Bühl",
+      "from": "n1795949526830",
+      "to": "n1795948986251",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 26.5,
+          "gy": -2
+        }
+      ]
+    },
+    {
+      "id": "e1795949611135",
+      "type": "strasse",
+      "name": "Am Bühl",
+      "from": "n1795949526830",
+      "to": "n1795948932583",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949651784",
+      "type": "steig",
+      "name": "Kirchsteig",
+      "from": "n1795949526830",
+      "to": "n1795948216392",
+      "timeMin": 3,
+      "accessible": false,
+      "steep": true,
+      "surface": "Treppe",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949690490",
+      "type": "strasse",
+      "name": "Neuhauser Strasse",
+      "from": "n1795948986251",
+      "to": "n1795948932583",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949716844",
+      "type": "strasse",
+      "name": "Neuhauser Strasse",
+      "from": "n1795948729905",
+      "to": "n1795948932583",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949737068",
+      "type": "strasse",
+      "name": "Neuhauser Strasse",
+      "from": "n1795948729905",
+      "to": "n1795948608260",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949761493",
+      "type": "strasse",
+      "name": "Burgstrasse",
+      "from": "n1795948357363",
+      "to": "n1795948608260",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949792485",
+      "type": "strasse",
+      "name": "Marktplatz",
+      "from": "n1795948629846",
+      "to": "n1795948608260",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949809967",
+      "type": "strasse",
+      "name": "Marktplatz",
+      "from": "n1795948629846",
+      "to": "n1795948660045",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949826008",
+      "type": "strasse",
+      "name": "Marktplatz",
+      "from": "n1795948686871",
+      "to": "n1795948660045",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949854959",
+      "type": "strasse",
+      "name": "Marktplatz",
+      "from": "n1795948686871",
+      "to": "n1795949242410",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795949905665",
+      "type": "strasse",
+      "name": "Schafferhof",
+      "from": "n1795948490096",
+      "to": "n1795947663501",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795950011341",
+      "type": "weg",
+      "name": "Krähenhügel",
+      "from": "n1795947442717",
+      "to": "n1795950140817",
+      "timeMin": 3,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795950218005",
+      "type": "weg",
+      "name": "Krähenhügel",
+      "from": "n1795949966124",
+      "to": "n1795950140817",
+      "timeMin": 3,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 32.5,
+          "gy": 10
+        }
+      ]
+    },
+    {
+      "id": "e1795950278415",
+      "type": "steig",
+      "name": "Jägersteig",
+      "from": "n1795950588137",
+      "to": "n1795950140817",
+      "timeMin": 6,
+      "accessible": false,
+      "steep": true,
+      "surface": "Wurzeln/Fels",
+      "info": "",
+      "points": [
+        {
+          "gx": 33,
+          "gy": 5
+        },
+        {
+          "gx": 32,
+          "gy": 7
+        },
+        {
+          "gx": 30.5,
+          "gy": 6.5
+        }
+      ]
+    },
+    {
+      "id": "e1795950379657",
+      "type": "strasse",
+      "name": "Tulpenstrasse",
+      "from": "n1795950503397",
+      "to": "n1795949966124",
+      "timeMin": 3,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 33.5,
+          "gy": 8
+        }
+      ]
+    },
+    {
+      "id": "e1795950697157",
+      "type": "steig",
+      "name": "Jägersteig",
+      "from": "n1795950588137",
+      "to": "n1795950103128",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": true,
+      "surface": "Wurzeln/Fels",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795950728263",
+      "type": "steig",
+      "name": "Tulpenweg",
+      "from": "n1795950503397",
+      "to": "n1795950588137",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": true,
+      "surface": "Wurzeln/Fels",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795950915828",
+      "type": "steig",
+      "name": "Hackenbühlsteig",
+      "from": "n1795950800416",
+      "to": "n1795950876483",
+      "timeMin": 2,
+      "accessible": false,
+      "steep": true,
+      "surface": "Treppe",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795950940333",
+      "type": "strasse",
+      "name": "Gaartenstrasse",
+      "from": "n1795949966124",
+      "to": "n1795950800416",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795950963262",
+      "type": "strasse",
+      "name": "Gartenstrasse",
+      "from": "n1795950103128",
+      "to": "n1795950800416",
+      "timeMin": 3,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 34.5,
+          "gy": 7
+        }
+      ]
+    },
+    {
+      "id": "e1795951081434",
+      "type": "strasse",
+      "name": "Gartenstrasse",
+      "from": "n1795950103128",
+      "to": "n1795951041752",
+      "timeMin": 10,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795951107643",
+      "type": "strasse",
+      "name": "Hackenbühlstrasse",
+      "from": "n1795951041752",
+      "to": "n1795950876483",
+      "timeMin": 3,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795951235167",
+      "type": "strasse",
+      "name": "Sonnenstrasse",
+      "from": "n1795949966124",
+      "to": "n1795951188942",
+      "timeMin": 3,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795951273377",
+      "type": "strasse",
+      "name": "Hackenbühlstrasse",
+      "from": "n1795951188942",
+      "to": "n1795950876483",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 37.5,
+          "gy": 7
+        }
+      ]
+    },
+    {
+      "id": "e1795951471623",
+      "type": "strasse",
+      "name": "Fliederstrasse",
+      "from": "n1795950876483",
+      "to": "n1795951345996",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795951508001",
+      "type": "weg",
+      "name": "Schulweg (Neuhaus)",
+      "from": "n1795951406573",
+      "to": "n1795951345996",
+      "timeMin": 4,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795951630636",
+      "type": "strasse",
+      "name": "Hackenbühlstrasse",
+      "from": "n1795951594084",
+      "to": "n1795951041752",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795951666398",
+      "type": "strasse",
+      "name": "Wurzer Strasse",
+      "from": "n1795951594084",
+      "to": "n1795951406573",
+      "timeMin": 4,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795951716951",
+      "type": "strasse",
+      "name": "Wurzer Strasse",
+      "from": "n1795951594084",
+      "to": "n1795949242410",
+      "timeMin": 4,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 34,
+          "gy": -2.5
         }
       ]
     }

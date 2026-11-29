@@ -873,7 +873,7 @@
     <button class="btn-ghost" style="width:100%;margin-top:6px;display:none;" id="repositionNode">📍 Position aus Koordinaten neu schätzen</button>
     <button class="btn-ghost" style="width:100%;margin-top:6px;display:none;" id="cancelNodeEdit">Bearbeitung abbrechen</button>
     <div class="hint">Neue Knoten werden anhand ihrer Koordinaten im Verhältnis zu den bestehenden Knoten eingesetzt und lassen sich danach per Ziehen feinjustieren.</div>
-    <input type="text" id="nodeFilterInput" placeholder="Knoten durchsuchen…" style="margin-top:10px;">
+    <input type="text" id="nodeFilterInput" placeholder="Alle Knoten durchsuchen…" style="margin-top:10px;">
     <table class="list" id="nodeTable"><thead><tr><th>Name</th><th></th></tr></thead><tbody></tbody></table>
     </div>
 
@@ -921,7 +921,7 @@
     <div class="hint">Wird beim Antippen des Weges in der normalen Kartenansicht angezeigt. Platz für alles, was du später noch ergänzen möchtest.</div>
     <button class="btn-ghost" style="width:100%;margin-top:8px;" id="addEdge">+ Verbindung anlegen</button>
     <button class="btn-ghost" style="width:100%;margin-top:6px;display:none;" id="cancelEdgeEdit">Bearbeitung abbrechen</button>
-    <input type="text" id="edgeFilterInput" placeholder="Wege/Steige/Straßen durchsuchen…" style="margin-top:10px;">
+    <input type="text" id="edgeFilterInput" placeholder="Alle Wege/Steige/Straßen durchsuchen…" style="margin-top:10px;">
     <table class="list" id="edgeTable"><thead><tr><th>Verbindung</th><th>Min</th><th></th></tr></thead><tbody></tbody></table>
     </div>
 
@@ -2004,12 +2004,23 @@ function updateFabLabel(){
   if(navBtn) navBtn.style.display = (routeFromId && !nav.active) ? 'block' : 'none';
 }
 
+// Redaktionslisten: neueste zuerst, ohne Suche nur die letzten 5 (Rest per "Alle anzeigen")
+const EDITOR_LIST_LIMIT = 5;
+let showAllNodes = false, showAllEdges = false;
+function moreRow(cols, total, showingAll, kind){
+  if(total <= EDITOR_LIST_LIMIT) return '';
+  const txt = showingAll ? '▴ Nur die neuesten ' + EDITOR_LIST_LIMIT + ' anzeigen' : '▾ Alle ' + total + ' anzeigen';
+  return `<tr><td colspan="${cols}" style="text-align:center;"><button class="btn-ghost btn-small show-more-btn" data-kind="${kind}" style="width:100%;">${txt}</button></td></tr>`;
+}
+
 function renderNodeTable(){
   const tbody = document.querySelector('#nodeTable tbody');
   tbody.innerHTML = '';
   const labels = disambiguationLabels();
   const filter = document.getElementById('nodeFilterInput').value.trim().toLowerCase();
-  const visibleNodes = filter ? state.nodes.filter(n => n.name.toLowerCase().includes(filter)) : state.nodes;
+  const newestFirst = state.nodes.slice().reverse(); // Reihenfolge im Speicher = Erstellungsreihenfolge
+  const matches = filter ? newestFirst.filter(n => n.name.toLowerCase().includes(filter)) : newestFirst;
+  const visibleNodes = (filter || showAllNodes) ? matches : matches.slice(0, EDITOR_LIST_LIMIT);
   visibleNodes.forEach(n=>{
     const tr = document.createElement('tr');
     const kindName = n.hidden ? 'unsichtbar' : (n.kind && n.kind!=='regular' ? NODE_KINDS[n.kind].label : '');
@@ -2024,6 +2035,8 @@ function renderNodeTable(){
   if(filter && !visibleNodes.length){
     tbody.innerHTML = `<tr><td colspan="2" style="color:var(--ink-soft);font-style:italic;">Keine Treffer.</td></tr>`;
   }
+  if(!filter) tbody.insertAdjacentHTML('beforeend', moreRow(2, state.nodes.length, showAllNodes, 'nodes'));
+  tbody.querySelectorAll('.show-more-btn').forEach(b=> b.addEventListener('click', ()=>{ showAllNodes = !showAllNodes; renderNodeTable(); }));
   tbody.querySelectorAll('.edit-node-btn').forEach(b=> b.addEventListener('click', ()=>{
     startEditNode(b.getAttribute('data-id'));
   }));
@@ -2053,7 +2066,9 @@ function renderEdgeTable(){
     const a = nodeById(e.from), b = nodeById(e.to);
     return (e.name? e.name+' — ' : '') + (a?a.name:'?') + ' ↔ ' + (b?b.name:'?');
   };
-  const visibleEdges = filter ? state.edges.filter(e => labelFor(e).toLowerCase().includes(filter)) : state.edges;
+  const newestFirst = state.edges.slice().reverse();
+  const matches = filter ? newestFirst.filter(e => labelFor(e).toLowerCase().includes(filter)) : newestFirst;
+  const visibleEdges = (filter || showAllEdges) ? matches : matches.slice(0, EDITOR_LIST_LIMIT);
   visibleEdges.forEach(e=>{
     const label = labelFor(e);
     const tr = document.createElement('tr');
@@ -2065,6 +2080,8 @@ function renderEdgeTable(){
   if(filter && !visibleEdges.length){
     tbody.innerHTML = `<tr><td colspan="3" style="color:var(--ink-soft);font-style:italic;">Keine Treffer.</td></tr>`;
   }
+  if(!filter) tbody.insertAdjacentHTML('beforeend', moreRow(3, state.edges.length, showAllEdges, 'edges'));
+  tbody.querySelectorAll('.show-more-btn').forEach(b=> b.addEventListener('click', ()=>{ showAllEdges = !showAllEdges; renderEdgeTable(); }));
   tbody.querySelectorAll('.edit-edge-btn').forEach(b=> b.addEventListener('click', ()=>{
     startEditEdge(b.getAttribute('data-id'));
   }));
