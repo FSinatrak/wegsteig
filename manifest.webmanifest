@@ -1,0 +1,17 @@
+{
+  "name": "Wegenetz Windischeschenbach",
+  "short_name": "Wegenetz",
+  "description": "Schematische Wanderkarte für Wege und Steige in Windischeschenbach",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f1ec",
+  "theme_color": "#f2f1ec",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

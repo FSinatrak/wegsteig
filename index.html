@@ -6,6 +6,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wegenetz">
+<meta name="theme-color" content="#f2f1ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Wegenetz Windischeschenbach</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
@@ -3866,6 +3871,14 @@ function centerMapContent(){
   startLocationWatch(); // eigenen Standort direkt beim Öffnen anzeigen
   setupCompassOnFirstTap();
 })();
+
+// ---------- Web-App: Service Worker (Offline-Nutzung, Installation auf dem Handy) ----------
+// Funktioniert nur über https (bzw. localhost); in der Claude-Vorschau passiert einfach nichts.
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{ /* sw.js fehlt: App läuft trotzdem normal */ });
+  });
+}
 </script>
 </body>
 </html>
