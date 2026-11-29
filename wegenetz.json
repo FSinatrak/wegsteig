@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "gridUnit": 40,
+  "gridUnit": 60,
   "gridSubdivision": 2,
   "nodes": [
     {
@@ -135,21 +135,21 @@
     },
     {
       "id": "n1788120275500",
-      "name": "Gasthof Weißer Schwan",
-      "lat": 49.803000554563845,
-      "lng": 12.155803893907175,
+      "name": "Schwanerweg",
+      "lat": 49.803021387022326,
+      "lng": 12.155798342895482,
       "gx": 8,
       "gy": -4,
       "hidden": false,
-      "kind": "wirtshaus"
+      "kind": "regular"
     },
     {
       "id": "n1788120421096",
       "name": "Zum Posterer",
       "lat": 49.8031801258658,
       "lng": 12.156271085708239,
-      "gx": 9.5,
-      "gy": -5.5,
+      "gx": 10,
+      "gy": -5,
       "hidden": false,
       "kind": "zoigl"
     },
@@ -220,8 +220,8 @@
       "lng": 12.15534088959158,
       "gx": 6.5,
       "gy": 1.5,
-      "hidden": true,
-      "kind": "regular"
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
     },
     {
       "id": "n1788153495011",
@@ -390,8 +390,8 @@
       "lng": 12.155605592012122,
       "gx": 6.5,
       "gy": 2.5,
-      "hidden": true,
-      "kind": "regular"
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
     },
     {
       "id": "n1788243067042",
@@ -638,8 +638,8 @@
       "name": "Gottesackerweg",
       "lat": 49.80322132874246,
       "lng": 12.156370270129706,
-      "gx": 9,
-      "gy": -6,
+      "gx": 9.5,
+      "gy": -5.5,
       "hidden": false,
       "kind": "regular"
     },
@@ -648,7 +648,7 @@
       "name": "Friedhof",
       "lat": 49.80347076871751,
       "lng": 12.157489680306611,
-      "gx": 11,
+      "gx": 11.5,
       "gy": -8,
       "hidden": false,
       "kind": "regular"
@@ -896,10 +896,10 @@
     {
       "id": "n1795854931524",
       "name": "Gasthof Weißer Schwan",
-      "lat": 49.802756461753,
-      "lng": 12.156224797568314,
-      "gx": 8.5,
-      "gy": -4.5,
+      "lat": 49.80274786543763,
+      "lng": 12.15622079081745,
+      "gx": 9,
+      "gy": -4,
       "hidden": false,
       "kind": "uebernachtung"
     },
@@ -1332,6 +1332,46 @@
       "gy": 1.5,
       "hidden": false,
       "kind": "regular"
+    },
+    {
+      "id": "n1795953067015",
+      "name": "Gasthof Weißer Schwan",
+      "lat": 49.80274786543763,
+      "lng": 12.15622079081745,
+      "gx": 8.5,
+      "gy": -4,
+      "hidden": false,
+      "kind": "wirtshaus"
+    },
+    {
+      "id": "n1795953530304",
+      "name": "Kirche St. Emmeram",
+      "lat": 49.80267328969799,
+      "lng": 12.155431389986921,
+      "gx": 7,
+      "gy": -3,
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
+    },
+    {
+      "id": "n1795953773175",
+      "name": "Zoiglskulptur",
+      "lat": 49.800347029884136,
+      "lng": 12.165212322418967,
+      "gx": 28.5,
+      "gy": -1,
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
+    },
+    {
+      "id": "n1795953903692",
+      "name": "Brauhaus Neuhaus",
+      "lat": 49.8005501336315,
+      "lng": 12.167207319378482,
+      "gx": 33.5,
+      "gy": -3,
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
     }
   ],
   "edges": [
@@ -1549,7 +1589,7 @@
       "type": "weg",
       "name": "Schwanerweg",
       "from": "n1788120275500",
-      "to": "n1795854931524",
+      "to": "n1795368909711",
       "timeMin": 1,
       "accessible": true,
       "steep": false,
@@ -3082,8 +3122,8 @@
     },
     {
       "id": "e1795855036287",
-      "type": "weg",
-      "name": "Schwanerweg",
+      "type": "strasse",
+      "name": "Pfarrplatz",
       "from": "n1788120421096",
       "to": "n1795854931524",
       "timeMin": 1,
@@ -3925,8 +3965,8 @@
       "type": "strasse",
       "name": "Wurzer Strasse",
       "from": "n1795951594084",
-      "to": "n1795949242410",
-      "timeMin": 4,
+      "to": "n1795953903692",
+      "timeMin": 2,
       "accessible": true,
       "steep": false,
       "surface": "Asphalt",
@@ -3937,6 +3977,107 @@
           "gy": -2.5
         }
       ]
+    },
+    {
+      "id": "e1795953344159",
+      "type": "strasse",
+      "name": "Pfarrplatz",
+      "from": "n1788119563821",
+      "to": "n1795854931524",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795953392227",
+      "type": "strasse",
+      "name": "Schwaner",
+      "from": "n1795953067015",
+      "to": "n1795854931524",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795953599089",
+      "type": "strasse",
+      "name": "Kirche St. Emmeram",
+      "from": "n1788119726045",
+      "to": "n1795953530304",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": false,
+      "surface": "Treppe",
+      "info": "",
+      "points": [
+        {
+          "gx": 6,
+          "gy": -2
+        }
+      ]
+    },
+    {
+      "id": "e1795953638011",
+      "type": "strasse",
+      "name": "Kirche St. Emmeram",
+      "from": "n1788119563821",
+      "to": "n1795953530304",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Pflaster",
+      "info": "",
+      "points": [
+        {
+          "gx": 7.5,
+          "gy": -3.5
+        }
+      ]
+    },
+    {
+      "id": "e1795953840097",
+      "type": "strasse",
+      "name": "Zoiglskulptur Neuhaus",
+      "from": "n1795948729905",
+      "to": "n1795953773175",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Pflaster",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795953856034",
+      "type": "strasse",
+      "name": "",
+      "from": "n1795948608260",
+      "to": "n1795953773175",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Pflaster",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1795953949276",
+      "type": "strasse",
+      "name": "Wurzer Strasse",
+      "from": "n1795949242410",
+      "to": "n1795953903692",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
     }
   ]
 }
