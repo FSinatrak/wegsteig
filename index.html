@@ -954,7 +954,7 @@
   <div class="filter-group">Knoten anzeigen</div>
   <div id="filterKinds"></div>
   <div class="filter-group">Beschriftung</div>
-  <label class="filter-row"><input type="checkbox" id="filterNodeNames"> Knotennamen</label>
+  <label class="filter-row"><input type="checkbox" id="filterNodeNames"> Namen regulärer Knoten</label>
   <label class="filter-row"><input type="checkbox" id="filterEdgeNames"> Wegenamen</label>
   <button class="btn-ghost btn-small" id="filterAll" style="width:100%;margin-top:8px;">Alles anzeigen</button>
   <div class="hint" style="margin-top:6px;">Start, Ziel und das aktuelle Navigationsziel bleiben immer sichtbar. Die Routenberechnung ist vom Filter nicht betroffen.</div>
@@ -1545,15 +1545,18 @@ function renderMap(){
       const my = (segs[mIdx].p1[1]+segs[mIdx].p2[1])/2;
       const labelParts = [];
       if(edge.type!=='strasse' && edge.name && (editing || viewFilter.edgeNames)) labelParts.push(edge.name);
-      labelParts.push(edge.timeMin+' min');
+      // Minuten auf der Karte nur in der Redaktion (Benutzeransicht ohne Zeitangaben)
+      if(editing) labelParts.push(edge.timeMin+' min');
       if(edge.accessible) labelParts.push('♿');
       if(edge.steep) labelParts.push('▲');
       if(isRequired) labelParts.push('★');
-      const bg = el('rect',{x:mx-2, y:my-9, width: labelParts.join(' · ').length*5.6+6, height:14, fill:'var(--paper)', opacity:0.9, class:'map-label'});
-      svg.appendChild(bg);
-      const t = el('text',{x:mx, y:my+2, class: 'edge-time map-label', 'font-size': edge.type==='strasse'?'10':'10.5'});
-      t.textContent = labelParts.join(' · ');
-      svg.appendChild(t);
+      if(labelParts.length){
+        const bg = el('rect',{x:mx-2, y:my-9, width: labelParts.join(' · ').length*5.6+6, height:14, fill:'var(--paper)', opacity:0.9, class:'map-label'});
+        svg.appendChild(bg);
+        const t = el('text',{x:mx, y:my+2, class: 'edge-time map-label', 'font-size': edge.type==='strasse'?'10':'10.5'});
+        t.textContent = labelParts.join(' · ');
+        svg.appendChild(t);
+      }
     }
 
     // draggable bend-point markers (editing only)
@@ -1625,7 +1628,8 @@ function renderMap(){
       ic.textContent = icon;
       g.appendChild(ic);
     }
-    if(editing || viewFilter.nodeNames){
+    // Filter "Knotennamen" gilt nur für reguläre Knoten – Zoigl, Wirtshaus usw. behalten ihren Namen
+    if(editing || viewFilter.nodeNames || icon){
       const label = el('text',{x:p.x+(mark ? 23 : (icon ? 16 : 13)), y:p.y+4, class:'node-label map-label'+(n.hidden?' node-label-hidden':'')+(mark?' route-mark-label':'')});
       label.textContent = editing ? editorNodeLabels[n.id] + (n.hidden ? ' (unsichtbar)' : '')
                                   : ((mark && icon) ? icon + ' ' : '') + n.name;
