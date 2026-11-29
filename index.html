@@ -1660,6 +1660,7 @@ function renderMap(){
     updateUserMarker();
   }
   updateLabelVisibility();
+  updateSmallMapCentering();
 }
 
 let lastMapGeom = null;
@@ -3093,6 +3094,7 @@ function applyMapZoom(){
   svg.style.transformOrigin = '0 0';
   svg.style.transform = `scale(${mapZoom})`;
   updateLabelVisibility();
+  updateSmallMapCentering();
 }
 
 // toggles a CSS class on the map so labels hide/show immediately on every
@@ -3824,6 +3826,35 @@ document.getElementById('navRecenter').addEventListener('click', ()=>setNavFollo
   }, {passive:true});
 })();
 
+// Ist die Karte (bei aktueller Zoomstufe) kleiner als der Bildschirm, lässt sie
+// sich nicht verschieben – dann wird sie per Innenabstand mittig gesetzt
+const MAP_PAD_TOP = 52; // Platz für die Kopfzeile (wie im CSS)
+function updateSmallMapCentering(){
+  const wrap = document.getElementById('mapWrap');
+  if(editing){ wrap.style.paddingTop = ''; wrap.style.paddingLeft = ''; return; }
+  const r = document.getElementById('map').getBoundingClientRect();
+  if(!r.width) return;
+  const padTop = Math.max(MAP_PAD_TOP, Math.round((wrap.clientHeight - r.height)/2));
+  const padLeft = Math.max(0, Math.round((wrap.clientWidth - r.width)/2));
+  wrap.style.paddingTop = padTop + 'px';
+  wrap.style.paddingLeft = padLeft ? padLeft + 'px' : '';
+}
+
+// Mitte des Wegenetzes in die Mitte des Kartenbereichs schieben (ohne Animation)
+function centerMapContent(){
+  const run = ()=>{
+    const svg = document.getElementById('map');
+    const wrap = document.getElementById('mapWrap');
+    updateSmallMapCentering();
+    const r = svg.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    if(!r.width || !w.width) return;
+    wrap.scrollLeft += (r.left + r.width/2) - (w.left + w.width/2);
+    wrap.scrollTop  += (r.top + r.height/2) - (w.top + w.height/2);
+  };
+  // nach dem ersten Zeichnen und noch einmal, falls Schriften/Layout nachrutschen
+  requestAnimationFrame(()=>{ run(); setTimeout(run, 250); });
+}
+
 // ---------- init ----------
 (async function init(){
   await load();
@@ -3831,6 +3862,7 @@ document.getElementById('navRecenter').addEventListener('click', ()=>setNavFollo
   document.getElementById('gridUnitLabel').textContent = (state.gridUnit || 70) + ' px';
   document.getElementById('gridSubdivisionSelect').value = state.gridSubdivision || 1;
   render();
+  centerMapContent(); // beim Öffnen: Mitte der Karte in die Bildschirmmitte
   startLocationWatch(); // eigenen Standort direkt beim Öffnen anzeigen
   setupCompassOnFirstTap();
 })();
