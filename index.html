@@ -313,6 +313,11 @@
     padding-bottom:4px;
   }
   .sidebar h2:first-of-type{margin-top:0;}
+  /* Rundtour / Wunschdauer */
+  .plan-extra{margin:10px 0 6px 0;padding:10px;border:1px solid var(--hairline);border-radius:10px;}
+  .plan-extra .checkrow{margin-top:0;}
+  .plan-label{display:block;margin:8px 0 4px 0;}
+  .plan-extra select{width:100%;}
   /* Auswahl-Übersicht im Routen-Menü */
   .route-summary{margin:10px 0 4px 0;display:flex;flex-direction:column;gap:6px;}
   .sum-row{display:flex;align-items:center;gap:8px;border:1px solid var(--hairline);border-radius:10px;padding:7px 9px;font-size:14px;}
@@ -570,6 +575,37 @@
     width:100%;padding:10px;border:none;border-radius:10px;
     background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;
   }
+  .help-faq-btn{
+    width:100%;margin-top:8px;padding:9px;border-radius:10px;
+    border:1.5px solid rgba(255,255,255,0.7);background:none;color:#fff;
+    font:inherit;font-weight:600;font-size:14px;cursor:pointer;
+  }
+  .faq-backdrop{
+    position:fixed;inset:0;z-index:80;
+    background:rgba(20,28,32,0.6);
+    display:flex;align-items:center;justify-content:center;padding:16px;
+  }
+  .faq-card{
+    background:var(--panel);color:var(--ink);border-radius:14px;
+    width:100%;max-width:460px;max-height:calc(100vh - 32px);
+    display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  }
+  .faq-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 14px 8px 16px;border-bottom:1px solid var(--hairline);
+    font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:20px;
+  }
+  .faq-body{overflow-y:auto;padding:4px 16px 16px 16px;-webkit-overflow-scrolling:touch;}
+  .faq-body details{border-bottom:1px solid var(--hairline);padding:10px 0;}
+  .faq-body details:last-child{border-bottom:none;}
+  .faq-body summary{
+    font-weight:700;font-size:15px;cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .faq-body summary::-webkit-details-marker{display:none;}
+  .faq-body summary::after{content:'+';font-size:20px;font-weight:400;color:var(--ink-soft);}
+  .faq-body details[open] summary::after{content:'−';}
+  .faq-body p{font-size:14px;line-height:1.5;margin:8px 0 0 0;color:var(--ink);}
   .help-foot{font-size:11.5px;opacity:0.75;margin-top:6px;text-align:center;}
   .help-ring{
     position:absolute;border:2.5px solid #fff;border-radius:12px;pointer-events:none;
@@ -896,9 +932,35 @@
     <div class="help-later" id="helpLater"></div>
     <label class="help-check"><input type="checkbox" id="helpDontShow"> Nicht mehr automatisch anzeigen</label>
     <button class="help-ok" id="helpOk">Verstanden</button>
+    <button class="help-faq-btn" id="helpFaqBtn">FAQs – häufige Fragen</button>
     <div class="help-foot">Jederzeit wieder über <b>?</b> oben rechts.</div>
   </div>
   <div id="helpLabels"></div>
+</div>
+
+<div class="faq-backdrop" id="faqBackdrop" style="display:none;">
+  <div class="faq-card" role="dialog" aria-label="Häufige Fragen">
+    <div class="faq-head"><span>Häufige Fragen</span><button class="sheet-close" id="faqClose" aria-label="Schließen">✕</button></div>
+    <div class="faq-body">
+      <details open>
+        <summary>Für wen ist die App gedacht?</summary>
+        <p>Du kennst Windischeschenbach und möchtest nicht die üblichen Hauptstraßen entlang laufen? Oder willst du dich einfach mal durch den Ort führen lassen? Dann ist diese App genau das richtige für dich.</p>
+      </details>
+      <details>
+        <summary>Was kann die App?</summary>
+        <p>Du wirst beim Planen einer Route mindestens einen Weg oder Steig entlang laufen. Du kannst auch festlegen, ob du bestimmte Wege/Steige entlang laufen willst. Wie lange du brauchst, kannst du sofort ablesen oder auch selbst bestimmen.</p>
+        <p>Oder du lässt dich mit einer Rundtour einfach überraschen. Lege fest, wie lange du unterwegs sein willst und erforsche Windischeschenbachs Wege und Steige.</p>
+      </details>
+      <details>
+        <summary>Warum sehe ich keine echte Karte?</summary>
+        <p>Die App wurde absichtlich in der Art einer U-Bahn Karte angelegt. So bleibt alles übersichtlicher. Aus diesem Grund sind auch nicht alle Straßen erfasst. Offizielle Karten beinhalten gerade nicht die schönsten Wege und sind sonst schwer zu finden. Es gibt die Möglichkeit auf eine Google-Maps Navigation umzusteigen. Die geplante Route wird dort aber vermutlich völlig anders erscheinen, weil die hier erfassten Wege dort schlichtweg nicht vorhanden sind.</p>
+      </details>
+      <details>
+        <summary>Warum soll ich nicht mit z.B. Google Maps navigieren?</summary>
+        <p>Aus o.g. Grund. Das Umschalten auf Google-Maps ist nur als letzter Ausweg implementiert. Wenn du dich verlaufen hast oder nicht mehr zurechtfindest, kannst du darauf zurückgreifen. Eine Rundtour an Google-Maps zu übernehmen macht überhaupt keinen Sinn. Du würdest auf dem kürzesten Weg zurück zum Startpunkt geführt werden.</p>
+      </details>
+    </div>
+  </div>
 </div>
 
 <div class="layout">
@@ -1069,6 +1131,24 @@
   </div>
   <div class="hint">Start und Ziel auf der Karte antippen, Wege/Steige antippen, um sie als Pflichtabschnitt (★) einzuplanen. Oder unten unter „Orte &amp; Wege“ suchen und dort auswählen.</div>
   <div id="routeSummary" class="route-summary"></div>
+  <div class="plan-extra">
+    <div class="checkrow"><input type="checkbox" id="roundTrip"><label for="roundTrip" style="margin:0;font-family:inherit;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)">Rundtour (zurück zum Start)</label></div>
+    <label for="durationSelect" class="plan-label">Gewünschte Dauer</label>
+    <select id="durationSelect">
+      <option value="">So kurz wie möglich</option>
+      <option value="15">ca. 15 Min</option>
+      <option value="20">ca. 20 Min</option>
+      <option value="30">ca. 30 Min</option>
+      <option value="45">ca. 45 Min</option>
+      <option value="60">ca. 1 Std</option>
+      <option value="75">ca. 1¼ Std</option>
+      <option value="90">ca. 1½ Std</option>
+      <option value="120">ca. 2 Std</option>
+      <option value="150">ca. 2½ Std</option>
+      <option value="180">ca. 3 Std</option>
+    </select>
+    <div class="hint" id="durationHint"></div>
+  </div>
   <div class="checkrow"><input type="checkbox" id="prefAccess"><label style="margin:0;font-family:inherit;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)">Nur barrierefreie Wege</label></div>
   <div class="checkrow"><input type="checkbox" id="avoidSteep"><label style="margin:0;font-family:inherit;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)">Steige vermeiden</label></div>
   <button class="btn-primary" id="calcRoute">Route berechnen</button>
@@ -1170,7 +1250,7 @@ let editing = false;
 let selectedNodeId = null;
 let selectedEdgeId = null;
 let mapZoom = 1;
-const ZOOM_MIN = 0.4, ZOOM_MAX = 3, ZOOM_STEP = 1.25;
+const ZOOM_MIN = 0.2, ZOOM_MAX = 3, ZOOM_STEP = 1.25;
 const NAV_ZOOM_DEFAULT = 2.2; // Zoom beim Navigieren, in der Redaktion einstellbar
 const LABEL_ZOOM_THRESHOLD = 0.65; // below this zoom, hide text labels and show only the line graphics
 let pickingTarget = null; // 'from' | 'to' | null — used while picking an edge endpoint on the map
@@ -1691,7 +1771,7 @@ function renderMap(){
       const letter = el('text',{x:p.x, y:p.y+5.5, class:'route-letter', 'text-anchor':'middle'});
       letter.textContent = mark==='start' ? 'S' : 'Z';
       g.appendChild(letter);
-      const word = mark==='start' ? 'START' : 'ZIEL';
+      const word = mark==='start' ? (isRoundTrip() ? 'START · ZIEL' : 'START') : 'ZIEL';
       const w = word.length*7.4 + 14, top = p.y - 44;
       g.appendChild(el('rect',{x:p.x-w/2, y:top, width:w, height:18, rx:9, class:'route-pill route-pill-'+mark}));
       g.appendChild(el('path',{d:`M${p.x-5},${top+17.5} L${p.x},${top+23} L${p.x+5},${top+17.5} Z`, class:'route-pill route-pill-'+mark}));
@@ -2027,7 +2107,11 @@ function navLocksSelection(){
 
 function handleNodeClickForRouting(nodeId){
   if(navLocksSelection()) return;
-  if(routeFromId && routeToId){
+  if(isRoundTrip()){
+    // Rundtour: es gibt nur einen Punkt – Antippen setzt den Start (nochmal = abwählen)
+    if(routeFromId===nodeId) routeFromId = null;
+    else { if(routeFromId) showToast('Rundtour: neuer Startpunkt gewählt.'); routeFromId = nodeId; }
+  } else if(routeFromId && routeToId){
     // Start und Ziel stehen schon: anderer Knoten = neues Ziel (Start und Pflichtwege bleiben).
     // Erneutes Antippen von Start oder Ziel wählt diesen Punkt ab.
     // Komplett zurücksetzen geht über den Reset-Knopf ↺.
@@ -2058,6 +2142,8 @@ function toggleRequiredEdge(edgeId){
 
 function resetRouteSelection(){
   routeFromId = null; routeToId = null; requiredEdgeIds = new Set();
+  document.getElementById('roundTrip').checked = false;
+  document.getElementById('durationSelect').value = '';
   clearComputedRoute();
   renderSelects();
   updateFabLabel();
@@ -2095,7 +2181,7 @@ function updateFabLabel(){
   let text, hintText;
   text = currentRoutes.length ? 'Route ändern' : 'Route planen'; // Route fertig -> zurück ins Planungsmenü
   if(!routeFromId) hintText = 'Startpunkt auf der Karte antippen';
-  else if(!routeToId) hintText = 'Zielpunkt auf der Karte antippen';
+  else if(!routeToId && !isRoundTrip()) hintText = 'Zielpunkt auf der Karte antippen';
   else hintText = 'Optional Wege/Steige antippen';
   if(textEl) textEl.textContent = text;
   if(hint){
@@ -2105,6 +2191,7 @@ function updateFabLabel(){
   }
   fab.style.display = nav.active ? 'none' : '';
   renderRouteSummary();
+  if(typeof refreshDurationLimit==='function') refreshDurationLimit();
   renderDirectory();
   const navBtn = document.getElementById('navStart');
   if(navBtn) navBtn.style.display = (routeFromId && !nav.active) ? 'block' : 'none';
@@ -2199,6 +2286,252 @@ function renderEdgeTable(){
   }));
 }
 document.getElementById('edgeFilterInput').addEventListener('input', renderEdgeTable);
+
+// ---------- Routenplanung mit Wunschdauer (A→B oder Rundtour) ----------
+// Sucht Routen, deren Gehzeit möglichst nah an einer Wunschdauer liegt:
+//  • kein Abschnitt doppelt (Ausnahme: Stichweg zu einem Sackgassen-Start bei Rundtouren)
+//  • mindestens ein Weg oder Steig, möglichst viel Weg/Steig, wenig Straße
+//  • Pflichtwege und die Filter (barrierefrei / steile meiden) gelten wie bisher
+// Die Suche ist zeitlich begrenzt und reproduzierbar (gleiche Eingabe → gleiche Vorschläge).
+
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+const isTrailEdge = e => e.type==='weg' || e.type==='steig';
+
+function buildTimedGraph(nodes, edges, opts){
+  const allowed = edges.filter(e=> !(opts.onlyAccessible && !e.accessible) && !(opts.avoidSteep && e.steep));
+  const adj = new Map(nodes.map(n=>[n.id, []]));
+  allowed.forEach((e, i)=>{
+    if(adj.has(e.from)) adj.get(e.from).push({ e, i, to:e.to });
+    if(adj.has(e.to))   adj.get(e.to).push({ e, i, to:e.from });
+  });
+  return { allowed, adj };
+}
+
+// kürzeste Zeit von jedem Knoten zu "target" (untere Schranke für die Suche)
+function timedDistancesTo(graph, target){
+  const dist = new Map(); graph.adj.forEach((_, id)=>dist.set(id, Infinity));
+  dist.set(target, 0);
+  const q = new Set(graph.adj.keys());
+  while(q.size){
+    let u=null, b=Infinity;
+    q.forEach(id=>{ const d=dist.get(id); if(d<b){ b=d; u=id; } });
+    if(u===null) break;
+    q.delete(u);
+    graph.adj.get(u).forEach(({e,to})=>{
+      if(!q.has(to)) return;
+      const nd = b + e.timeMin;
+      if(nd < dist.get(to)) dist.set(to, nd);
+    });
+  }
+  return dist;
+}
+
+// kürzeste Zeit von "from" nach "to", die mindestens einen Weg/Steig enthält (exakt, zwei Ebenen)
+function shortestWithTrail(graph, from, to){
+  const key = (id, t) => id + '|' + t;
+  const dist = new Map([[key(from,0), 0]]);
+  const done = new Set();
+  for(;;){
+    let u=null, b=Infinity;
+    dist.forEach((d,k)=>{ if(!done.has(k) && d<b){ b=d; u=k; } });
+    if(u===null) return Infinity;
+    done.add(u);
+    const [id, t] = [u.slice(0, u.lastIndexOf('|')), +u.slice(u.lastIndexOf('|')+1)];
+    if(id===to && t===1) return b;
+    (graph.adj.get(id)||[]).forEach(({e,to:v})=>{
+      const k = key(v, (t || isTrailEdge(e)) ? 1 : 0);
+      const nd = b + e.timeMin;
+      if(!done.has(k) && nd < (dist.get(k) ?? Infinity)) dist.set(k, nd);
+    });
+  }
+}
+
+// Stichweg ab einem Sackgassen-Start bis zur ersten Kreuzung (für Rundtouren)
+function startSpur(graph, start){
+  const spur = [];
+  let cur = start, prevI = -1;
+  for(let guard=0; guard<50; guard++){
+    const opts = graph.adj.get(cur) || [];
+    if(opts.length !== (cur===start ? 1 : 2)) break;   // Kreuzung (oder Ende) erreicht
+    const o = opts.find(x=>x.i!==prevI);
+    if(!o) break;
+    spur.push(o); prevI = o.i; cur = o.to;
+    if(cur===start) break;
+  }
+  return { spur, junction: cur };
+}
+
+function runTimedSearch({ graph, from, end, loop, lo, hi, targetMin, required, mode, timeLimitMs, forbidden }){
+  const lb = timedDistancesTo(graph, end);
+  const result = { pool:new Map(), closest:null, longest:0, longestPath:null };
+  if(!Number.isFinite(lb.get(from))) return result;
+  const reqIdx = graph.allowed.map((e,i)=> required.has(e.id) ? i : -1).filter(i=>i>=0);
+  // Für jeden Pflichtweg: Entfernungen zu seinen beiden Enden (für Schranke und Lenkung)
+  const reqInfo = reqIdx.map(i=>{
+    const e = graph.allowed[i];
+    return { i, e, da: timedDistancesTo(graph, e.from), db: timedDistancesTo(graph, e.to) };
+  });
+  // kürzeste Restzeit, um von "node" aus diesen Pflichtweg zu laufen und danach ans Ende zu kommen
+  const viaReq = (r, node) => Math.min(
+    r.da.get(node) + r.e.timeMin + lb.get(r.e.to),
+    r.db.get(node) + r.e.timeMin + lb.get(r.e.from));
+  const used = new Uint8Array(graph.allowed.length);
+  (forbidden || []).forEach(i=>{ used[i] = 1; });     // Stichweg nicht noch einmal benutzen
+  const visits = new Map();
+  const path = [];
+  const t0 = Date.now();
+  let steps = 0;
+
+  // untere Schranke der Restzeit ab "node": ans Ende, und jeder offene Pflichtweg muss noch dazwischen passen
+  function restBound(node){
+    let b = lb.get(node);
+    for(const r of reqInfo) if(!used[r.i]) b = Math.max(b, viaReq(r, node));
+    return b;
+  }
+  // Abstand zum nächsten offenen Pflichtweg (zum gezielten Ansteuern)
+  function reqPull(node){
+    let m = Infinity;
+    for(const r of reqInfo) if(!used[r.i]) m = Math.min(m, r.da.get(node), r.db.get(node));
+    return Number.isFinite(m) ? m : 0;
+  }
+
+  function consider(time, trailMin, revisits){
+    if(!path.length || trailMin<=0) return;            // mind. ein Weg/Steig
+    for(const r of reqIdx) if(!used[r]) return;         // alle Pflichtwege dabei
+    if(mode==='longest'){
+      if(time > result.longest){ result.longest = time; result.longestPath = path.slice(); }
+      return;
+    }
+    const diff = Math.abs(time - targetMin);
+    if(!result.closest || diff < result.closest.diff) result.closest = { diff, totalMin: time };
+    if(time < lo || time > hi) return;
+    const sig = path.map(p=>p.i).sort((a,b)=>a-b).join(',');
+    if(result.pool.has(sig)) return;
+    const streetMin = time - trailMin;
+    result.pool.set(sig, { steps: path.slice(), totalMin: time, trailMin,
+                           score: diff*2 + streetMin*0.6 + revisits*1.5 });
+  }
+
+  const RUNS = 12;
+  for(let r=0; r<RUNS; r++){
+    if(Date.now()-t0 > timeLimitMs) break;
+    const rand = mulberry32(1000 + r*7919);
+    const deadline = t0 + timeLimitMs*(r+1)/RUNS;     // jeder Durchlauf hat sein eigenes Zeitstück
+    let stopRun = false;
+    visits.clear(); visits.set(from, 1);
+    (function dfs(cur, time, trailMin, revisits){
+      if(stopRun) return;
+      if((++steps & 511)===0 && Date.now() > deadline){ stopRun = true; return; }
+      if(cur===end && path.length) consider(time, trailMin, revisits);
+      if(time + restBound(cur) > hi) return;
+      const opts = graph.adj.get(cur).filter(o=>!used[o.i]);
+      const pullNow = reqInfo.length ? reqPull(cur) : 0;
+      opts.forEach(o=>{
+        o.k = (isTrailEdge(o.e) ? 0 : 1) + rand()*1.6;                 // Wege/Steige bevorzugt
+        if(reqInfo.length){
+          if(reqIdx.includes(o.i)) o.k -= 3;                           // Pflichtweg direkt nehmen
+          else if(r % 2===0) o.k += (reqPull(o.to) - pullNow) * 0.4;    // jeder 2. Lauf: auf Pflichtwege zu
+        }
+      });
+      opts.sort((a,b)=>a.k-b.k);
+      for(const o of opts){
+        const nt = time + o.e.timeMin;
+        used[o.i] = 1;
+        if(nt + restBound(o.to) > hi){ used[o.i] = 0; continue; }
+        path.push(o);
+        const v = visits.get(o.to) || 0; visits.set(o.to, v+1);
+        const extra = (v>0 && !(loop && o.to===end)) ? 1 : 0; // Kreuzung erneut passiert: kleiner Malus
+        dfs(o.to, nt, trailMin + (isTrailEdge(o.e) ? o.e.timeMin : 0), revisits + extra);
+        visits.set(o.to, v); path.pop(); used[o.i] = 0;
+        if(stopRun) return;
+      }
+    })(from, 0, 0, 0);
+  }
+  return result;
+}
+
+// Öffentliche Funktion. to = null → Rundtour.
+// Liefert { routes:[{edges,totalMin,trailMin}], problem, minPossible, maxPossible }
+function planTimedRoutes({ nodes, edges, from, to, targetMin, opts, required, timeLimitMs=700, maxResults=3 }){
+  const graph = buildTimedGraph(nodes, edges, opts);
+  const loop = !to || to===from;
+  let start = from, prefix = [], prefixMin = 0, forbidden = [];
+  if(loop){
+    const { spur, junction } = startSpur(graph, from);
+    if(spur.length){
+      prefix = spur; start = junction;
+      prefixMin = spur.reduce((s,o)=>s+o.e.timeMin, 0) * 2; // hin und zurück
+      forbidden = spur.map(o=>o.i);
+    }
+  }
+  const end = loop ? start : to;
+  const inner = targetMin - prefixMin;
+  const tol = Math.max(3, Math.round(targetMin * 0.1));
+  const res = runTimedSearch({ graph, from:start, end, loop, lo: inner - tol, hi: inner + tol,
+                               targetMin: inner, required, mode:'target', timeLimitMs, forbidden });
+
+  const wrap = c => {
+    const out = [...prefix.map(o=>o.e), ...c.steps.map(o=>o.e), ...prefix.slice().reverse().map(o=>o.e)];
+    const spurTrail = prefix.reduce((s,o)=>s+(isTrailEdge(o.e)?o.e.timeMin:0),0)*2;
+    return { edges: out, totalMin: c.totalMin + prefixMin, trailMin: c.trailMin + spurTrail };
+  };
+
+  // verschiedene Vorschläge auswählen (nicht nur Varianten derselben Runde)
+  const sorted = [...res.pool.values()].sort((a,b)=>a.score-b.score);
+  const picked = [];
+  for(const c of sorted){
+    const ids = new Set(c.steps.map(o=>o.i));
+    const similar = picked.some(p=>{
+      let inter = 0; p.steps.forEach(o=>{ if(ids.has(o.i)) inter++; });
+      return inter / Math.min(ids.size, p.steps.length) > 0.6;
+    });
+    if(!similar) picked.push(c);
+    if(picked.length >= maxResults) break;
+  }
+  if(picked.length) return { routes: picked.map(wrap) };
+
+  // Nichts im Wunschfenster: herausfinden, ob der Wunsch zu kurz oder zu lang ist.
+  // Erst kurz nach etwas längeren Routen suchen – findet sich nur Längeres, war der Wunsch zu kurz.
+  const shortRes = runTimedSearch({ graph, from:start, end, loop, lo:-Infinity, hi: inner + tol + 45,
+                                    targetMin: inner, required, mode:'target', timeLimitMs: timeLimitMs*0.6, forbidden });
+  let minFound = Infinity;
+  shortRes.pool.forEach(c=>{ if(c.totalMin < minFound) minFound = c.totalMin; });
+  if(!loop && !required.size) minFound = Math.min(minFound, shortestWithTrail(graph, start, end)); // A→B: exakt
+  if(Number.isFinite(minFound) && minFound + prefixMin > targetMin){
+    return { routes:[], problem:'tooShort', minPossible: minFound + prefixMin };
+  }
+  const longRes = runTimedSearch({ graph, from:start, end, loop, lo:0, hi:Infinity, targetMin:0,
+                                   required, mode:'longest', timeLimitMs: timeLimitMs*1.2, forbidden });
+  const maxPossible = longRes.longest ? longRes.longest + prefixMin : 0;
+  if(!maxPossible) return { routes:[], problem:'none' };
+  if(maxPossible < targetMin) return { routes:[], problem:'tooLong', maxPossible };
+  // Wunsch liegt im möglichen Bereich, die Suche hat aber nichts Passendes gefunden
+  return { routes:[], problem:'notFound', maxPossible };
+}
+
+// Maximale Dauer ohne doppelte Abschnitte (für die Begrenzung der Auswahl)
+function maxTimedDuration({ nodes, edges, from, to, opts, required, timeLimitMs=900 }){
+  const graph = buildTimedGraph(nodes, edges, opts);
+  const loop = !to || to===from;
+  let start = from, prefixMin = 0, forbidden = [];
+  if(loop){
+    const { spur, junction } = startSpur(graph, from);
+    if(spur.length){ start = junction; prefixMin = spur.reduce((s,o)=>s+o.e.timeMin,0)*2; forbidden = spur.map(o=>o.i); }
+  }
+  const res = runTimedSearch({ graph, from:start, end: loop ? start : to, loop, lo:0, hi:Infinity, targetMin:0,
+                               required, mode:'longest', timeLimitMs, forbidden });
+  return res.longest ? res.longest + prefixMin : 0;
+}
+
+
 
 // ---------- routing (Dijkstra) ----------
 let highlightedEdgeIds = new Set();
@@ -2387,6 +2720,7 @@ function findDeadEndRequiredEdges(fromId, toId){
 
 function diagnoseNoRoute(diag){
   if(!diag) return 'Keine Route mit diesen Einstellungen gefunden.';
+  if(diag.timed) return timedProblemText(diag);
   const { from, to, onlyAccessible, avoidSteep } = diag;
   if(requiredEdgeIds.size){
     const plain = findRoute(from, to, { onlyAccessible, avoidSteep });
@@ -2413,6 +2747,12 @@ function diagnoseNoRoute(diag){
 // route is currently selected — called on every selection change (whether
 // triggered from the popup itself or from the corner card's cycle button),
 // so opening "Details" later always shows the actually active route selected
+function routeLabel(r, idx){
+  if(r && r.loop) return idx===0 ? 'Rundtour' : 'Rundtour – Variante ' + (idx+1);
+  if(r && r.timed) return idx===0 ? 'Route nach Wunschdauer' : 'Variante ' + (idx+1);
+  return idx===0 ? 'Empfohlene Route' : 'Alternative ' + idx;
+}
+
 function renderRouteResultCards(){
   const box = document.getElementById('routeResult');
   const cards = currentRoutes.map((r, idx)=>{
@@ -2420,9 +2760,10 @@ function renderRouteResultCards(){
       const a=nodeById(e.from), b=nodeById(e.to);
       return `<li>${e.name || (e.type==='strasse'?'Verbindungsstraße':'Weg')}: ${a.name} → ${b.name} <em>(${e.timeMin} min${e.accessible?', ♿':''}${e.steep?', ▲ steil':''})</em></li>`;
     }).join('');
-    const label = idx===0 ? 'Empfohlene Route' : 'Alternative ' + idx;
+    const label = routeLabel(r, idx);
+    const trailNote = r.timed && r.trailMin ? `<div class="hint" style="margin:2px 0 4px 0;">davon ca. ${r.trailMin} Min auf Wegen und Steigen</div>` : '';
     return `<div class="route-option${idx===selectedRouteIdx?' active':''}" data-idx="${idx}">
-      <div class="route-option-head"><span>${label}</span><span>${r.totalMin} Min</span></div>
+      <div class="route-option-head"><span>${label}</span><span>${r.totalMin} Min</span></div>${trailNote}
       <ol>${steps}</ol>
     </div>`;
   }).join('');
@@ -2514,11 +2855,13 @@ function renderCornerCard(){
   if(!currentRoutes.length){ card.style.display='none'; fitBtn.style.display='none'; navBtn.style.display='none'; return; }
   fitBtn.style.display='block';
   navBtn.style.display='block';
+  // während der Navigation keine Routenkarte oben rechts – die Navigationskarte unten reicht
+  if(nav.active){ card.style.display='none'; return; }
   const r = currentRoutes[selectedRouteIdx];
-  const label = selectedRouteIdx===0 ? 'Empfohlene Route' : 'Alternative ' + selectedRouteIdx;
+  const label = routeLabel(r, selectedRouteIdx);
   const totalRoutes = currentRoutes.length;
   const nextIdx = (selectedRouteIdx + 1) % totalRoutes;
-  const cycleBtn = totalRoutes>1 ? `<button class="btn-ghost btn-small" id="cornerCycle">Alternative Route (${nextIdx+1}/${totalRoutes})</button>` : '';
+  const cycleBtn = totalRoutes>1 ? `<button class="btn-ghost btn-small" id="cornerCycle">${r.timed ? 'Andere Variante' : 'Alternative Route'} (${nextIdx+1}/${totalRoutes})</button>` : '';
   card.innerHTML = `
     <div class="route-corner-head">
       <span>${label}</span>
@@ -2600,7 +2943,7 @@ function fitRouteIntoView(){
     const availW = mapWrap.clientWidth - 60;
     const availH = mapWrap.clientHeight - 100;
     let scale = Math.min(1, availW/bboxW, availH/bboxH);
-    scale = Math.max(0.3, scale);
+    scale = Math.max(ZOOM_MIN, scale); // große Runden dürfen weiter herausgezoomt werden
     mapZoom = scale; // keep the manual zoom buttons in sync with the auto-fit level
     svg.style.transformOrigin = '0 0';
     svg.style.transform = `scale(${scale})`;
@@ -2623,6 +2966,7 @@ function fitRouteIntoView(){
 }
 
 function computeAndShowRoute(){
+  if(isRoundTrip() || wantedDuration()) return computeTimedRoute();
   const from = routeFromId;
   const to = routeToId;
   const onlyAccessible = document.getElementById('prefAccess').checked;
@@ -3001,6 +3345,7 @@ document.getElementById('addEdge').addEventListener('click', ()=>{
 function openSheet(){
   document.getElementById('sheetBackdrop').classList.add('open');
   document.getElementById('routeSheet').classList.add('open');
+  refreshDurationLimit();
 }
 function closeSheet(){
   document.getElementById('sheetBackdrop').classList.remove('open');
@@ -3009,8 +3354,8 @@ function closeSheet(){
 document.getElementById('openSheet').addEventListener('click', ()=>{
   if(currentRoutes.length){
     openSheet(); // "Route ändern": zurück ins Planungsmenü
-  } else if(routeFromId && routeToId){
-    computeAndShowRoute(); // start & destination already chosen — compute directly, no popup needed
+  } else if(selectionComplete()){
+    computeAndShowRoute(); // Start & Ziel (bzw. Rundtour) gewählt — direkt berechnen
   } else {
     openSheet(); // still choosing — offer the dropdown fallback
   }
@@ -3350,6 +3695,108 @@ function locateAndSetStart(){
 }
 document.getElementById('locateMe').addEventListener('click', locateAndSetStart);
 
+// ---------- Rundtour / Wunschdauer: Bedienung ----------
+function computeTimedRoute(){
+  const box = document.getElementById('routeResult');
+  box.style.display = 'block';
+  const loop = isRoundTrip();
+  const target = wantedDuration() || 45;
+  if(!routeFromId || (!loop && !routeToId)){
+    box.innerHTML = loop ? 'Bitte einen Startpunkt wählen – die Rundtour endet wieder dort.'
+                         : 'Bitte Start und Ziel wählen (auf der Karte antippen oder unter „Orte &amp; Wege“).';
+    openSheet(); return;
+  }
+  if(!loop && routeFromId===routeToId){ box.innerHTML = 'Start und Ziel sind identisch – für eine Runde „Rundtour“ anhaken.'; openSheet(); return; }
+  box.innerHTML = '<div class="hint">Route wird gesucht…</div>';
+  showToast(loop ? 'Rundtour wird gesucht…' : 'Route wird gesucht…');
+  setTimeout(()=>{
+    const res = planTimedRoutes({ nodes:state.nodes, edges:state.edges, from:routeFromId, to: loop ? null : routeToId,
+                                  targetMin: target, opts: planOptions(), required: requiredEdgeIds });
+    if(res.maxPossible) maxDurationCache.set(maxDurationKey(), res.maxPossible);
+    currentRoutes = res.routes.map(r=>({ ...r, timed:true, loop }));
+    renderRouteOptions(currentRoutes, { timed: res, loop, target });
+    if(currentRoutes.length){
+      closeSheet();
+      showToast(`${loop ? 'Rundtour' : 'Route'}: ${currentRoutes[0].totalMin} Min` + (currentRoutes.length>1 ? ` · ${currentRoutes.length} Varianten` : ''));
+    }
+    else { showToast('Keine passende Route gefunden.'); openSheet(); refreshDurationLimit(); }
+  }, 40); // kurz warten, damit die Meldung "wird gesucht" sichtbar wird
+}
+function timedProblemText(diag){
+  const r = diag.timed, what = diag.loop ? 'Runde' : 'Route';
+  if(r.problem==='tooShort') return `Für ${diag.target} Min reicht es hier nicht: die kürzeste ${what} mit Weg oder Steig dauert ca. ${r.minPossible} Min. Bitte eine längere Dauer wählen.`;
+  if(r.problem==='tooLong')  return `So lang geht es hier nicht, ohne Wege doppelt zu laufen. Bitte die Zeit kürzer wählen – möglich sind bis ca. ${r.maxPossible} Min.`;
+  if(r.problem==='notFound') return `Für ca. ${diag.target} Min wurde keine passende ${what} gefunden. Versuch eine etwas andere Dauer (möglich bis ca. ${r.maxPossible} Min).`;
+  return 'Mit diesen Einstellungen (Filter/Pflichtwege) ist keine Route mit mindestens einem Weg oder Steig möglich.';
+}
+function isRoundTrip(){ return document.getElementById('roundTrip').checked; }
+function wantedDuration(){ const v = document.getElementById('durationSelect').value; return v ? parseInt(v,10) : null; }
+function planOptions(){
+  return { onlyAccessible: document.getElementById('prefAccess').checked,
+           avoidSteep: document.getElementById('avoidSteep').checked };
+}
+// Ziel ist vollständig, wenn Start + (Ziel oder Rundtour) gewählt sind
+function selectionComplete(){ return !!routeFromId && (isRoundTrip() || !!routeToId); }
+
+// maximale Dauer für die aktuelle Auswahl (zwischengespeichert)
+const maxDurationCache = new Map();
+let maxDurationTimer = null;
+function maxDurationKey(){
+  const o = planOptions();
+  return [routeFromId, isRoundTrip() ? '' : routeToId, o.onlyAccessible?1:0, o.avoidSteep?1:0, [...requiredEdgeIds].sort().join('+'),
+          state.nodes.length, state.edges.length].join('|');
+}
+function refreshDurationLimit(){
+  const hint = document.getElementById('durationHint');
+  const sel = document.getElementById('durationSelect');
+  const sheetOpen = document.getElementById('routeSheet').classList.contains('open');
+  const relevant = selectionComplete() && (isRoundTrip() || wantedDuration());
+  if(!relevant){
+    [...sel.options].forEach(o=>{ o.disabled = false; });
+    hint.textContent = isRoundTrip() && !routeFromId ? 'Startpunkt wählen – die Runde endet wieder dort.' : '';
+    return;
+  }
+  const key = maxDurationKey();
+  const apply = (max)=>{
+    [...sel.options].forEach(o=>{ o.disabled = !!o.value && max>0 && parseInt(o.value,10) > max + 5; });
+    if(max<=0){ hint.textContent = 'Mit diesen Einstellungen ist hier keine Route mit Weg oder Steig möglich.'; return; }
+    hint.textContent = `Ab diesem Start möglich: bis ca. ${max} Min${isRoundTrip() ? ' (Rundtour)' : ''}.`;
+    const w = wantedDuration();
+    if(w && w > max + 5){
+      // gewählte Dauer ist zu lang: auf die längste erlaubte Stufe zurücksetzen
+      const allowed = [...sel.options].filter(o=>o.value && !o.disabled);
+      if(allowed.length){ sel.value = allowed[allowed.length-1].value; }
+      hint.textContent += ' Die Dauer wurde entsprechend gekürzt.';
+    }
+  };
+  if(maxDurationCache.has(key)){ apply(maxDurationCache.get(key)); return; }
+  if(!sheetOpen) return; // aufwendige Ermittlung nur, wenn das Menü offen ist
+  hint.textContent = 'Maximale Dauer wird ermittelt…';
+  clearTimeout(maxDurationTimer);
+  maxDurationTimer = setTimeout(()=>{
+    const max = maxTimedDuration({ nodes:state.nodes, edges:state.edges, from:routeFromId,
+                                   to: isRoundTrip() ? null : routeToId, opts: planOptions(),
+                                   required: requiredEdgeIds, timeLimitMs: 900 });
+    maxDurationCache.set(key, max);
+    if(maxDurationKey()===key) apply(max);
+  }, 60);
+}
+
+document.getElementById('roundTrip').addEventListener('change', (e)=>{
+  if(navLocksSelection()){ e.target.checked = !e.target.checked; return; }
+  if(e.target.checked){
+    routeToId = null;                                         // Rundtour: Ziel = Start
+    if(!wantedDuration()) document.getElementById('durationSelect').value = '45';
+  }
+  selectionChanged();
+  refreshDurationLimit();
+});
+document.getElementById('durationSelect').addEventListener('change', ()=>{
+  clearComputedRoute(); updateFabLabel(); renderMap();
+  refreshDurationLimit();
+});
+['prefAccess','avoidSteep'].forEach(id=> document.getElementById(id).addEventListener('change', refreshDurationLimit));
+
 // ---------- Auswahl per Verzeichnis (Orte & Wege) ----------
 function escapeHtml(t){
   return String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3368,6 +3815,7 @@ function setRouteStart(id){
 }
 function setRouteEnd(id){
   if(navLocksSelection()) return;
+  if(isRoundTrip()){ document.getElementById('roundTrip').checked = false; showToast('Rundtour ausgeschaltet – Ziel gewählt.'); }
   if(routeFromId===id) routeFromId = null;
   routeToId = (routeToId===id) ? null : id;
   selectionChanged();
@@ -3383,7 +3831,9 @@ function renderRouteSummary(){
   html += routeFromId
     ? `<div class="sum-row"><span class="sum-badge s">S</span><span class="sum-text">${nameOf(routeFromId)}</span><button class="sum-x" data-clear="start" title="Start entfernen">✕</button></div>`
     : `<div class="sum-row"><span class="sum-badge s">S</span><span class="sum-text empty">Start: <a href="#" class="sum-link" data-go="map">auf der Karte antippen</a> oder <a href="#" class="sum-link" data-go="list">unten wählen</a></span></div>`;
-  html += routeToId
+  html += isRoundTrip()
+    ? `<div class="sum-row"><span class="sum-badge z">Z</span><span class="sum-text">Ziel = Start <span style="color:var(--ink-soft);font-size:12px;">(Rundtour)</span></span></div>`
+    : routeToId
     ? `<div class="sum-row"><span class="sum-badge z">Z</span><span class="sum-text">${nameOf(routeToId)}</span><button class="sum-x" data-clear="end" title="Ziel entfernen">✕</button></div>`
     : `<div class="sum-row"><span class="sum-badge z">Z</span><span class="sum-text empty">Ziel: <a href="#" class="sum-link" data-go="map">auf der Karte antippen</a> oder <a href="#" class="sum-link" data-go="list">unten wählen</a></span></div>`;
   requiredEdgeIds.forEach(eid=>{
@@ -3798,12 +4248,48 @@ function resetNavPassTracking(){
   nav.track = { forIdx: nav.idx, minDist: Infinity, nextDistAtMin: Infinity };
 }
 
+// Abkürzung erkennen: Ist man schon an einem späteren Punkt der Route, werden die
+// ausgelassenen Punkte übersprungen. Nur bis NAV_SKIP_WINDOW_MIN Gehminuten voraus
+// (sonst würde bei Rundtouren das Ziel = Start sofort als erreicht gelten) und nie zu
+// einem Punkt, der vorher schon einmal auf der Route liegt (Kreuzung zweimal passiert).
+const NAV_SKIP_WINDOW_MIN = 12;
+const NAV_SAME_PLACE_M = 25;
+function findShortcutIdx(radius){
+  if(nav.mode!=='route' || !currentRoutes.length) return -1;
+  const route = currentRoutes[selectedRouteIdx];
+  const cur = nodeById(nav.targets[nav.idx]);
+  if(!route || !cur) return -1;
+  const seen = new Set([nav.targets[nav.idx]]);
+  let cum = 0, found = -1;
+  for(let j = nav.idx+1; j < nav.targets.length; j++){
+    const e = route.edges[j-1];
+    cum += e ? e.timeMin : 0;
+    if(cum > NAV_SKIP_WINDOW_MIN) break;
+    const id = nav.targets[j];
+    const n = nodeById(id);
+    const repeat = seen.has(id);
+    seen.add(id);
+    if(!n || repeat) continue;
+    if(haversine(cur.lat, cur.lng, n.lat, n.lng) < NAV_SAME_PLACE_M) continue; // praktisch derselbe Ort
+    if(haversine(nav.pos.lat, nav.pos.lng, n.lat, n.lng) <= radius) found = j; // weitesten passenden nehmen
+  }
+  return found;
+}
+
 function checkNavArrival(){
   if(!nav.active || nav.done || !nav.pos) return;
   // Radius: so genau wie das GPS gerade ist, aber mindestens 10 m und höchstens 40 m
   const acc = nav.pos.acc || 0;
   const radius = Math.min(NAV_ARRIVE_MAX_M, Math.max(NAV_ARRIVE_MIN_M, acc));
-  let advanced = false;
+  let advanced = false, skipped = 0;
+  {
+    const curNode = nodeById(nav.targets[nav.idx]);
+    const atCurrent = curNode && haversine(nav.pos.lat, nav.pos.lng, curNode.lat, curNode.lng) <= radius;
+    if(!atCurrent){
+      const j = findShortcutIdx(radius);
+      if(j > nav.idx){ skipped = j - nav.idx; nav.idx = j; } // wird unten sofort als erreicht gewertet
+    }
+  }
   while(!nav.done){
     const n = nodeById(nav.targets[nav.idx]);
     if(!n) break;
@@ -3836,6 +4322,8 @@ function checkNavArrival(){
     try{ if(navigator.vibrate) navigator.vibrate(nav.done ? [150,80,150] : 150); }catch(e){}
     if(nav.done){
       showToast(nav.mode==='start' ? 'Startpunkt erreicht.' : 'Ziel erreicht 🎉');
+    } else if(skipped){
+      showToast(`Abkürzung erkannt – weiter zu „${navTargetLabel(nav.idx)}"`);
     } else {
       showToast(`Weiter zu „${navTargetLabel(nav.idx)}"`);
     }
@@ -4062,6 +4550,12 @@ function maybeShowHelpOnStart(){
   if(!hiddenPref) setTimeout(showHelpOverlay, 400); // kurz warten, bis die Karte steht
 }
 document.getElementById('helpBtn').addEventListener('click', showHelpOverlay);
+// FAQs: eigenes Fenster über der Hilfe; Schließen führt zurück zur Hilfe
+function showFaq(){ document.getElementById('faqBackdrop').style.display = 'flex'; }
+function hideFaq(){ document.getElementById('faqBackdrop').style.display = 'none'; }
+document.getElementById('helpFaqBtn').addEventListener('click', (e)=>{ e.stopPropagation(); showFaq(); });
+document.getElementById('faqClose').addEventListener('click', hideFaq);
+document.getElementById('faqBackdrop').addEventListener('click', (e)=>{ if(e.target.id==='faqBackdrop') hideFaq(); });
 document.getElementById('helpOk').addEventListener('click', hideHelpOverlay);
 document.getElementById('helpOverlay').addEventListener('click', (e)=>{
   // Tipp auf den dunklen Hintergrund schließt ebenfalls
