@@ -537,6 +537,61 @@
   .bend-point:active{cursor:grabbing;}
 
   /* editor gate */
+  /* --- Hilfe-Overlay --- */
+  .help-btn{
+    position:fixed; top:9px; right:12px; z-index:45;
+    width:30px; height:30px; border-radius:50%;
+    border:1.5px solid var(--ink); background:var(--panel); color:var(--ink);
+    font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; font-size:17px;
+    line-height:1; cursor:pointer; padding:0;
+  }
+  .help-overlay{
+    position:fixed; inset:0; z-index:70;
+    background:rgba(20,28,32,0.86);
+    color:#fff;
+  }
+  .help-panel{
+    position:absolute; top:14px; left:14px; right:14px;
+    max-width:420px; margin:0 auto;
+    background:rgba(30,42,48,0.95);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:14px; padding:12px 14px;
+  }
+  .help-title{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:21px;margin-bottom:4px;}
+  .help-intro{font-size:13.5px;line-height:1.4;opacity:0.95;}
+  .help-later{font-size:12.5px;line-height:1.45;margin-top:6px;opacity:0.85;}
+  .help-later:empty{display:none;}
+  .help-check{
+    display:flex;align-items:center;gap:8px;margin:10px 0 8px 0;
+    font-family:inherit;text-transform:none;letter-spacing:0;font-size:14px;color:#fff;cursor:pointer;
+  }
+  .help-check input{width:18px;height:18px;margin:0;}
+  .help-ok{
+    width:100%;padding:10px;border:none;border-radius:10px;
+    background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+  }
+  .help-foot{font-size:11.5px;opacity:0.75;margin-top:6px;text-align:center;}
+  .help-ring{
+    position:absolute;border:2.5px solid #fff;border-radius:12px;pointer-events:none;
+    box-shadow:0 0 0 4px rgba(255,255,255,0.18);
+  }
+  /* helle Kopie des Knopfs, damit sein Symbol im Overlay gut erkennbar ist */
+  .help-copy{
+    position:absolute;pointer-events:none;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--panel);color:var(--ink);border-radius:10px;
+  }
+  .help-label{
+    position:absolute;pointer-events:none;
+    display:flex;align-items:center;gap:6px;
+    transform:translateY(-50%);
+  }
+  .help-label .arrow{font-size:16px;opacity:0.9;}
+  .help-label .txt{line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,0.9),0 0 8px rgba(0,0,0,0.7);}
+  .help-label b{font-size:14.5px;display:block;}
+  .help-label span{font-size:12px;opacity:0.85;display:block;}
+  .help-label.right-side{flex-direction:row-reverse;text-align:right;}
+
   .editor-toggle{
     position:fixed;
     bottom:10px;
@@ -832,6 +887,19 @@
   <h1>Wegenetz Windischeschenbach</h1>
   <div class="sub">schematische Wanderkarte</div>
 </div>
+<button class="help-btn" id="helpBtn" title="Hilfe: Knöpfe erklären" aria-label="Hilfe">?</button>
+
+<div class="help-overlay" id="helpOverlay" style="display:none;" role="dialog" aria-label="Bedienhilfe">
+  <div class="help-panel" id="helpPanel">
+    <div class="help-title">So funktioniert's</div>
+    <div class="help-intro">Start und Ziel einfach auf der Karte antippen, dann unten rechts auf „Route planen“. Die Knöpfe links:</div>
+    <div class="help-later" id="helpLater"></div>
+    <label class="help-check"><input type="checkbox" id="helpDontShow"> Nicht mehr automatisch anzeigen</label>
+    <button class="help-ok" id="helpOk">Verstanden</button>
+    <div class="help-foot">Jederzeit wieder über <b>?</b> oben rechts.</div>
+  </div>
+  <div id="helpLabels"></div>
+</div>
 
 <div class="layout">
   <div class="map-wrap" id="mapWrap">
@@ -856,6 +924,10 @@
       <option value="4">Sehr fein — viertel Einheiten</option>
     </select>
     <div class="hint">Bestimmt, wie eng Knoten und Biegepunkte beieinander einrasten können. Feiner = mehr mögliche Positionen zwischen zwei Punkten, unabhängig vom Zoom oben.</div>
+
+    <label style="margin-top:12px;">Zoom beim Navigieren: <span id="navZoomValue">2,2</span>×</label>
+    <input type="range" id="navZoomInput" min="1" max="3" step="0.1" style="width:100%;">
+    <div class="hint">So stark wird die Karte nach „Losgehen“ und beim Tippen auf „Zentrieren“ vergrößert (1 = normale Ansicht, 3 = maximal). Wird mit der wegenetz.json veröffentlicht.</div>
 
     <div class="editor-section section-nodes">
     <h2>Redaktion — Knoten (Orte)</h2>
@@ -1099,6 +1171,7 @@ let selectedNodeId = null;
 let selectedEdgeId = null;
 let mapZoom = 1;
 const ZOOM_MIN = 0.4, ZOOM_MAX = 3, ZOOM_STEP = 1.25;
+const NAV_ZOOM_DEFAULT = 2.2; // Zoom beim Navigieren, in der Redaktion einstellbar
 const LABEL_ZOOM_THRESHOLD = 0.65; // below this zoom, hide text labels and show only the line graphics
 let pickingTarget = null; // 'from' | 'to' | null — used while picking an edge endpoint on the map
 let routeFromId = null;
@@ -1115,6 +1188,7 @@ function seedData(){
     schemaVersion: SCHEMA_VERSION,
     gridUnit: 70,
     gridSubdivision: 1,
+    navZoom: NAV_ZOOM_DEFAULT,
     nodes: [
       {id:'n1', name:'Marktplatz', lat:49.8103, lng:12.1497, gx:0, gy:0},
       {id:'n2', name:'Bahnhof', lat:49.8145, lng:12.1462, gx:0, gy:-2},
@@ -1220,6 +1294,7 @@ function migrateState(raw){
     schemaVersion: SCHEMA_VERSION,
     gridUnit: Number.isFinite(raw.gridUnit) ? raw.gridUnit : 70,
     gridSubdivision: [1,2,4].includes(raw.gridSubdivision) ? raw.gridSubdivision : 1,
+    navZoom: Number.isFinite(raw.navZoom) ? Math.min(ZOOM_MAX, Math.max(1, raw.navZoom)) : NAV_ZOOM_DEFAULT,
     nodes, edges
   };
 }
@@ -1234,7 +1309,7 @@ const PUBLISHED_BASIS_KEY = 'windischeschenbach-wegenetz-basis';
 // Knotenarten) hochzählen! Ein Gerät, das die wegenetz.json mit einer älteren
 // App-Version übernommen hat, hat neue Felder dabei verloren — durch den
 // Vergleich mit dem Format wird die wegenetz.json dann einmal neu übernommen.
-const DATA_FORMAT = 2;
+const DATA_FORMAT = 3; // 3: Einstellung navZoom
 function hashText(t){
   let h = 5381;
   for(let i=0;i<t.length;i++){ h = ((h<<5)+h + t.charCodeAt(i)) | 0; }
@@ -1780,10 +1855,31 @@ function setNavMapMargins(on){
 }
 window.addEventListener('resize', ()=>{ if(nav.active){ setNavMapMargins(false); setNavMapMargins(true); followUser(true); } });
 
+function navTargetZoom(){ return Math.min(ZOOM_MAX, Math.max(1, state.navZoom ?? NAV_ZOOM_DEFAULT)); }
+
+// "Zentrieren" zeigen, sobald die Karte nicht mehr folgt ODER von Hand anders gezoomt wurde
+function updateRecenterBtn(){
+  const b = document.getElementById('navRecenter');
+  if(!b) return;
+  const off = !nav.follow || Math.abs(mapZoom - navTargetZoom()) > 0.01;
+  b.style.display = (nav.active && off) ? 'block' : 'none';
+}
+
+// Navigations-Zoom einstellen (um den eigenen Standort, sonst um die Bildschirmmitte)
+function applyNavZoom(){
+  const wrap = document.getElementById('mapWrap').getBoundingClientRect();
+  let cx = wrap.left + wrap.width/2, cy = wrap.top + wrap.height/2;
+  const m = document.getElementById('userMarker');
+  if(m && m.style.display!=='none'){
+    const r = m.querySelector('.user-dot').getBoundingClientRect();
+    cx = r.left + r.width/2; cy = r.top + r.height/2;
+  }
+  zoomAroundPoint(navTargetZoom(), cx, cy);
+}
+
 function setNavFollow(on){
   nav.follow = on;
-  const b = document.getElementById('navRecenter');
-  if(b) b.style.display = (nav.active && !on) ? 'block' : 'none';
+  updateRecenterBtn();
   if(on) requestAnimationFrame(()=>followUser(true));
 }
 
@@ -2976,7 +3072,14 @@ function closeEditorGate(){
   document.getElementById('gateBackdrop').style.display='none';
   document.getElementById('gateCard').style.display='none';
 }
+function syncNavZoomInput(){
+  const z = state.navZoom ?? NAV_ZOOM_DEFAULT;
+  document.getElementById('navZoomInput').value = z;
+  document.getElementById('navZoomValue').textContent = String(z).replace('.', ',');
+}
+
 function enterEditingMode(){
+  syncNavZoomInput();
   if(nav.active) stopNavigation();
   stopLocationWatch();
   document.getElementById('filterPanel').style.display = 'none';
@@ -2987,6 +3090,8 @@ function enterEditingMode(){
   hidePathInfo();
   document.getElementById('editorPanel').style.display='block';
   document.getElementById('editorToggle').style.display='none';
+  document.getElementById('helpBtn').style.display='none';
+  document.getElementById('helpOverlay').style.display='none';
   document.getElementById('zoomControls').style.display='none';
   render();
 }
@@ -3017,6 +3122,7 @@ document.getElementById('exitEditor').addEventListener('click', ()=>{
   if(editingEdgeId) cancelEdgeEdit();
   document.getElementById('editorPanel').style.display='none';
   document.getElementById('editorToggle').style.display='block';
+  document.getElementById('helpBtn').style.display='';
   document.getElementById('zoomControls').style.display='flex';
   render();
   renderCornerCard();
@@ -3031,6 +3137,12 @@ document.getElementById('gridUnitSlider').addEventListener('input', (e)=>{
   renderMap();
 });
 document.getElementById('gridUnitSlider').addEventListener('change', ()=>{ save(); });
+
+document.getElementById('navZoomInput').addEventListener('input', (e)=>{
+  state.navZoom = parseFloat(e.target.value);
+  document.getElementById('navZoomValue').textContent = String(state.navZoom).replace('.', ',');
+});
+document.getElementById('navZoomInput').addEventListener('change', ()=>save());
 
 document.getElementById('gridSubdivisionSelect').addEventListener('change', (e)=>{
   state.gridSubdivision = parseInt(e.target.value);
@@ -3104,6 +3216,7 @@ function applyMapZoom(){
   svg.style.transform = `scale(${mapZoom})`;
   updateLabelVisibility();
   updateSmallMapCentering();
+  if(nav.active) updateRecenterBtn();
 }
 
 // toggles a CSS class on the map so labels hide/show immediately on every
@@ -3641,6 +3754,7 @@ function startNavigation(){
   renderCornerCard();
   renderMap();
   setNavMapMargins(true);
+  applyNavZoom();                      // beim Losgehen automatisch hineinzoomen
   if(nav.pos) setNavFollow(true);      // Standort bekannt: ihm folgen
   else { setNavFollow(true); centerNodeInView(nav.targets[nav.idx]); } // sonst erst mal Ziel zeigen
 }
@@ -3801,7 +3915,10 @@ document.getElementById('navNext').addEventListener('click', ()=>{
 ['touchstart','pointerdown','wheel'].forEach(t=>{
   document.getElementById('mapWrap').addEventListener(t, ()=>{ if(nav.active && nav.follow) setNavFollow(false); }, {passive:true});
 });
-document.getElementById('navRecenter').addEventListener('click', ()=>setNavFollow(true));
+document.getElementById('navRecenter').addEventListener('click', ()=>{
+  applyNavZoom();     // Zoom zurück auf den Navigations-Wert
+  setNavFollow(true); // und wieder mitlaufen
+});
 
 // pinch-to-zoom for touch devices
 (function setupPinchZoom(){
@@ -3864,6 +3981,94 @@ function centerMapContent(){
   requestAnimationFrame(()=>{ run(); setTimeout(run, 250); });
 }
 
+// ---------- Hilfe-Overlay: erklärt die Knöpfe links ----------
+const HELP_SEEN_KEY = 'wegsteig-help-hidden';
+const HELP_ITEMS = [
+  { id:'filterBtn',    title:'Filter',            text:'Orte und Beschriftungen ein- oder ausblenden' },
+  { id:'navStart',     title:'Losgehen',          text:'Live-Navigation zum Start bzw. entlang der Route' },
+  { id:'locateMe',     title:'Mein Standort',     text:'Nächsten Punkt bei dir als Start wählen' },
+  { id:'zoomIn',       title:'Vergrößern',        text:'' },
+  { id:'zoomOut',      title:'Verkleinern',       text:'' },
+  { id:'zoomFitRoute', title:'Ganze Route',       text:'Berechnete Route komplett zeigen' },
+  { id:'zoomReset',    title:'Ganze Karte',       text:'Alle Wege auf einen Blick' },
+  { id:'resetAll',     title:'Neu beginnen',      text:'Start, Ziel und Pflichtwege löschen, Karte auf dich zentrieren' },
+];
+function isShown(el){ return !!el && getComputedStyle(el).display!=='none' && el.getClientRects().length>0; }
+
+function layoutHelpOverlay(){
+  const box = document.getElementById('helpLabels');
+  box.innerHTML = '';
+  const panelBottom = document.getElementById('helpPanel').getBoundingClientRect().bottom;
+  const hidden = [];
+  HELP_ITEMS.forEach(it=>{
+    const b = document.getElementById(it.id);
+    if(!isShown(b)){ if(it.id==='navStart' || it.id==='zoomFitRoute') hidden.push(it); return; }
+    const r = b.getBoundingClientRect();
+    const cs = getComputedStyle(b);
+    const copy = document.createElement('div');
+    copy.className = 'help-copy';
+    copy.innerHTML = b.innerHTML;
+    Object.assign(copy.style, { left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px', fontSize:cs.fontSize, fontFamily:cs.fontFamily, fontWeight:cs.fontWeight });
+    box.appendChild(copy);
+    const ring = document.createElement('div');
+    ring.className = 'help-ring';
+    Object.assign(ring.style, { left:(r.left-4)+'px', top:(r.top-4)+'px', width:(r.width+8)+'px', height:(r.height+8)+'px' });
+    box.appendChild(ring);
+    if(r.top + r.height/2 < panelBottom + 8) return; // vom Hinweisfeld verdeckt (sehr kleiner Bildschirm)
+    const lab = document.createElement('div');
+    lab.className = 'help-label';
+    lab.style.left = (r.right + 12) + 'px';
+    lab.style.top = (r.top + r.height/2) + 'px';
+    lab.style.maxWidth = (window.innerWidth - r.right - 24) + 'px';
+    lab.innerHTML = `<span class="arrow">←</span><div class="txt"><b>${it.title}</b>${it.text ? `<span>${it.text}</span>` : ''}</div>`;
+    box.appendChild(lab);
+  });
+  // Knopf "Route planen" unten rechts
+  const fab = document.getElementById('openSheet');
+  if(isShown(fab)){
+    const r = fab.getBoundingClientRect();
+    const ring = document.createElement('div');
+    ring.className = 'help-ring';
+    Object.assign(ring.style, { left:(r.left-4)+'px', top:(r.top-4)+'px', width:(r.width+8)+'px', height:(r.height+8)+'px', borderRadius:'30px' });
+    box.appendChild(ring); // erklärt wird er im Hinweisfeld oben
+  }
+  // Knöpfe, die erst später erscheinen, im Hinweisfeld erwähnen
+  document.getElementById('helpLater').innerHTML = hidden.map(it=>
+    it.id==='navStart' ? '<b>➤ Losgehen</b> erscheint, sobald ein Start gewählt ist.'
+                       : '<b>⛶ Ganze Route</b> erscheint, sobald eine Route berechnet ist.'
+  ).join('<br>');
+}
+
+function showHelpOverlay(){
+  if(editing) return;
+  closeSheet();
+  const o = document.getElementById('helpOverlay');
+  let hiddenPref = false;
+  try{ hiddenPref = localStorage.getItem(HELP_SEEN_KEY)==='1'; }catch(e){}
+  document.getElementById('helpDontShow').checked = hiddenPref;
+  o.style.display = 'block';
+  const hint = document.getElementById('mapHint'); if(hint) hint.style.visibility = 'hidden';
+  layoutHelpOverlay();
+}
+function hideHelpOverlay(){
+  const dont = document.getElementById('helpDontShow').checked;
+  try{ if(dont) localStorage.setItem(HELP_SEEN_KEY, '1'); else localStorage.removeItem(HELP_SEEN_KEY); }catch(e){}
+  document.getElementById('helpOverlay').style.display = 'none';
+  const hint = document.getElementById('mapHint'); if(hint) hint.style.visibility = '';
+}
+function maybeShowHelpOnStart(){
+  let hiddenPref = false;
+  try{ hiddenPref = localStorage.getItem(HELP_SEEN_KEY)==='1'; }catch(e){}
+  if(!hiddenPref) setTimeout(showHelpOverlay, 400); // kurz warten, bis die Karte steht
+}
+document.getElementById('helpBtn').addEventListener('click', showHelpOverlay);
+document.getElementById('helpOk').addEventListener('click', hideHelpOverlay);
+document.getElementById('helpOverlay').addEventListener('click', (e)=>{
+  // Tipp auf den dunklen Hintergrund schließt ebenfalls
+  if(!document.getElementById('helpPanel').contains(e.target)) hideHelpOverlay();
+});
+window.addEventListener('resize', ()=>{ if(document.getElementById('helpOverlay').style.display!=='none') layoutHelpOverlay(); });
+
 // ---------- init ----------
 (async function init(){
   await load();
@@ -3874,6 +4079,7 @@ function centerMapContent(){
   centerMapContent(); // beim Öffnen: Mitte der Karte in die Bildschirmmitte
   startLocationWatch(); // eigenen Standort direkt beim Öffnen anzeigen
   setupCompassOnFirstTap();
+  maybeShowHelpOnStart();
 })();
 
 // ---------- Web-App: Service Worker (Offline-Nutzung, Installation auf dem Handy) ----------
