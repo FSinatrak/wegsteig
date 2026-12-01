@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "gridUnit": 60,
+  "gridUnit": 80,
   "gridSubdivision": 2,
+  "navZoom": 2.1,
   "nodes": [
     {
       "id": "n2",
       "name": "Bahnhof",
       "lat": 49.794747649306295,
       "lng": 12.165029250776852,
-      "gx": 28,
-      "gy": 21,
+      "gx": 26.5,
+      "gy": 19.5,
       "hidden": false,
       "kind": "regular"
     },
@@ -478,8 +479,8 @@
       "name": "Schulweg",
       "lat": 49.79923527203084,
       "lng": 12.15620335071836,
-      "gx": 8,
-      "gy": 8.5,
+      "gx": 7.5,
+      "gy": 9,
       "hidden": false,
       "kind": "regular"
     },
@@ -489,7 +490,7 @@
       "lat": 49.798888581593005,
       "lng": 12.155079988408515,
       "gx": 3.5,
-      "gy": 12,
+      "gy": 9,
       "hidden": false,
       "kind": "regular"
     },
@@ -588,8 +589,8 @@
       "name": "Hans-Böckler-Strasse",
       "lat": 49.80005991241314,
       "lng": 12.152305456684461,
-      "gx": -2.5,
-      "gy": 8,
+      "gx": -3.5,
+      "gy": 7,
       "hidden": false,
       "kind": "regular"
     },
@@ -609,7 +610,7 @@
       "lat": 49.799591819642266,
       "lng": 12.154595273769548,
       "gx": 3.5,
-      "gy": 10,
+      "gy": 8,
       "hidden": false,
       "kind": "regular"
     },
@@ -618,8 +619,8 @@
       "name": "Adolf-Kolping-Strasse",
       "lat": 49.7993710771921,
       "lng": 12.15323785773044,
-      "gx": -0.5,
-      "gy": 10,
+      "gx": -2.5,
+      "gy": 8,
       "hidden": false,
       "kind": "regular"
     },
@@ -688,8 +689,8 @@
       "name": "Akaziensteig",
       "lat": 49.79631369250932,
       "lng": 12.161590209868594,
-      "gx": 19,
-      "gy": 12,
+      "gx": 20.5,
+      "gy": 13.5,
       "hidden": false,
       "kind": "regular"
     },
@@ -699,7 +700,7 @@
       "lat": 49.79728913748233,
       "lng": 12.155277966448134,
       "gx": 3.5,
-      "gy": 15.5,
+      "gy": 13.5,
       "hidden": false,
       "kind": "regular"
     },
@@ -718,8 +719,8 @@
       "name": "Schweitzerpfad",
       "lat": 49.796990043041724,
       "lng": 12.157595793208868,
-      "gx": 10,
-      "gy": 14,
+      "gx": 9.5,
+      "gy": 13.5,
       "hidden": false,
       "kind": "regular"
     },
@@ -729,7 +730,7 @@
       "lat": 49.79665353719758,
       "lng": 12.157576258593986,
       "gx": 10,
-      "gy": 15,
+      "gy": 14,
       "hidden": false,
       "kind": "regular"
     },
@@ -738,8 +739,8 @@
       "name": "Albert-Schweitzer-Strasse",
       "lat": 49.79666550137539,
       "lng": 12.16055729277682,
-      "gx": 18,
-      "gy": 11,
+      "gx": 19,
+      "gy": 12,
       "hidden": false,
       "kind": "regular"
     },
@@ -749,7 +750,7 @@
       "lat": 49.79636883807031,
       "lng": 12.157559918650342,
       "gx": 10,
-      "gy": 16,
+      "gy": 14.5,
       "hidden": true,
       "kind": "regular"
     },
@@ -759,7 +760,7 @@
       "lat": 49.7960107371565,
       "lng": 12.157436639118147,
       "gx": 10,
-      "gy": 17.5,
+      "gy": 15.5,
       "hidden": false,
       "kind": "regular"
     },
@@ -769,7 +770,7 @@
       "lat": 49.79667462941064,
       "lng": 12.155238802226435,
       "gx": 3.5,
-      "gy": 16.5,
+      "gy": 15.5,
       "hidden": false,
       "kind": "regular"
     },
@@ -1372,6 +1373,116 @@
       "gy": -3,
       "hidden": false,
       "kind": "sehenswuerdigkeit"
+    },
+    {
+      "id": "n1796106427460",
+      "name": "Hofbauerweg",
+      "lat": 49.7946682352657,
+      "lng": 12.162787848910055,
+      "gx": 22,
+      "gy": 19.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1796106480773",
+      "name": "kleine Stützelvilla",
+      "lat": 49.795712970768435,
+      "lng": 12.163409885503683,
+      "gx": 23.5,
+      "gy": 16.5,
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
+    },
+    {
+      "id": "n1796106528879",
+      "name": "Hofbauerweg",
+      "lat": 49.79510516539033,
+      "lng": 12.162735488245897,
+      "gx": 22,
+      "gy": 18,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1796106677779",
+      "name": "Dr.-Martin-Luther-Strasse",
+      "lat": 49.79592944755701,
+      "lng": 12.162632301782196,
+      "gx": 22,
+      "gy": 15,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1796107307185",
+      "name": "Winklerstrasse",
+      "lat": 49.795506886218966,
+      "lng": 12.159536528209385,
+      "gx": 14.5,
+      "gy": 16.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1796107415157",
+      "name": "Winklerstrasse",
+      "lat": 49.7959616503088,
+      "lng": 12.159429649184512,
+      "gx": 14.5,
+      "gy": 15.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1796108203648",
+      "name": "Dr-Martin-Luther-Strasse",
+      "lat": 49.79532116512265,
+      "lng": 12.158119631454044,
+      "gx": 11,
+      "gy": 16.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1796108346476",
+      "name": "Xaver-Lindner-Strasse",
+      "lat": 49.79476894350952,
+      "lng": 12.158431418541193,
+      "gx": 12,
+      "gy": 18.5,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1796108427335",
+      "name": "Rieglesteinstrasse",
+      "lat": 49.79272971404952,
+      "lng": 12.158882327385701,
+      "gx": 12.5,
+      "gy": 25,
+      "hidden": false,
+      "kind": "regular"
+    },
+    {
+      "id": "n1796108513258",
+      "name": "Haus St. Elisabeth",
+      "lat": 49.790867613810164,
+      "lng": 12.165222348584726,
+      "gx": 27,
+      "gy": 30,
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
+    },
+    {
+      "id": "n1796108847839",
+      "name": "Elisabethheim",
+      "lat": 49.79148463939115,
+      "lng": 12.166056034709177,
+      "gx": 28,
+      "gy": 29,
+      "hidden": true,
+      "kind": "regular"
     }
   ],
   "edges": [
@@ -1640,9 +1751,9 @@
       "id": "e1788124139016",
       "type": "strasse",
       "name": "Bahnhofstrasse",
-      "from": "n2",
+      "from": "n1796106677779",
       "to": "n1795370956733",
-      "timeMin": 4,
+      "timeMin": 2,
       "accessible": true,
       "steep": true,
       "surface": "Asphalt",
@@ -2667,8 +2778,12 @@
       "info": "",
       "points": [
         {
-          "gx": 22,
-          "gy": 9
+          "gx": 23,
+          "gy": 11
+        },
+        {
+          "gx": 20,
+          "gy": 8
         }
       ]
     },
@@ -2750,8 +2865,8 @@
       "info": "",
       "points": [
         {
-          "gx": 6.5,
-          "gy": 15.5
+          "gx": 8.5,
+          "gy": 13.5
         }
       ]
     },
@@ -2783,21 +2898,16 @@
     },
     {
       "id": "e1795372355724",
-      "type": "strasse",
+      "type": "weg",
       "name": "Stützelstrasse",
-      "from": "n1795372198487",
-      "to": "n1795372262882",
-      "timeMin": 3,
-      "accessible": true,
-      "steep": false,
+      "from": "n1796106528879",
+      "to": "n1796106427460",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": true,
       "surface": "Asphalt",
       "info": "",
-      "points": [
-        {
-          "gx": 4.5,
-          "gy": 17.5
-        }
-      ]
+      "points": []
     },
     {
       "id": "e1795372435744",
@@ -2864,8 +2974,8 @@
       "info": "",
       "points": [
         {
-          "gx": 13,
-          "gy": 16
+          "gx": 16.5,
+          "gy": 14.5
         }
       ]
     },
@@ -2874,18 +2984,13 @@
       "type": "strasse",
       "name": "Stützelstrasse",
       "from": "n1795372198487",
-      "to": "n1795370956733",
-      "timeMin": 4,
+      "to": "n1796107415157",
+      "timeMin": 3,
       "accessible": true,
       "steep": false,
-      "surface": "unbekannt",
+      "surface": "Asphalt",
       "info": "",
-      "points": [
-        {
-          "gx": 13.5,
-          "gy": 17.5
-        }
-      ]
+      "points": []
     },
     {
       "id": "e1795501437421",
@@ -4078,6 +4183,224 @@
       "surface": "Asphalt",
       "info": "",
       "points": []
+    },
+    {
+      "id": "e1796106895474",
+      "type": "strasse",
+      "name": "Bahnhofstrasse",
+      "from": "n1796106480773",
+      "to": "n2",
+      "timeMin": 3,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796106922107",
+      "type": "strasse",
+      "name": "Dr-Martin-Luther-Strasse",
+      "from": "n1796106677779",
+      "to": "n1796106528879",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796107082065",
+      "type": "strasse",
+      "name": "",
+      "from": "n2",
+      "to": "n1796106427460",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": false,
+      "surface": "Schotter",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796107171644",
+      "type": "strasse",
+      "name": "Bahnhofstrasse",
+      "from": "n1796106480773",
+      "to": "n1796106677779",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796107367818",
+      "type": "strasse",
+      "name": "Stützelstrasse",
+      "from": "n1795370956733",
+      "to": "n1796107415157",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796107625260",
+      "type": "strasse",
+      "name": "Winklerstrasse",
+      "from": "n1796107307185",
+      "to": "n1796107415157",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796107688294",
+      "type": "strasse",
+      "name": "Dr-Martin-Luther-Strasse",
+      "from": "n1796107307185",
+      "to": "n1796106677779",
+      "timeMin": 4,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 22,
+          "gy": 16.5
+        }
+      ]
+    },
+    {
+      "id": "e1796108277377",
+      "type": "strasse",
+      "name": "Riegelsteinstrasse",
+      "from": "n1795372198487",
+      "to": "n1796108203648",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796108303051",
+      "type": "strasse",
+      "name": "Dr-Martin-Luther-Strasse",
+      "from": "n1796107307185",
+      "to": "n1796108203648",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796108549739",
+      "type": "strasse",
+      "name": "Riegelsteinstrasse",
+      "from": "n1796108203648",
+      "to": "n1796108346476",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796108580036",
+      "type": "strasse",
+      "name": "Riegelsteinstrasse",
+      "from": "n1796108427335",
+      "to": "n1796108346476",
+      "timeMin": 4,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 12.5,
+          "gy": 19
+        }
+      ]
+    },
+    {
+      "id": "e1796108640078",
+      "type": "weg",
+      "name": "Riegelsteinstrasse",
+      "from": "n1796108427335",
+      "to": "n1796108513258",
+      "timeMin": 9,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 12.5,
+          "gy": 27.5
+        },
+        {
+          "gx": 19.5,
+          "gy": 27.5
+        },
+        {
+          "gx": 19.5,
+          "gy": 29.5
+        },
+        {
+          "gx": 25.5,
+          "gy": 29.5
+        },
+        {
+          "gx": 25.5,
+          "gy": 30
+        }
+      ]
+    },
+    {
+      "id": "e1796108811837",
+      "type": "strasse",
+      "name": "Herrmann-Hofbauer-Strasse",
+      "from": "n2",
+      "to": "n1796108847839",
+      "timeMin": 7,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796108924808",
+      "type": "strasse",
+      "name": "Elisabethheim",
+      "from": "n1796108513258",
+      "to": "n1796108847839",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [
+        {
+          "gx": 26.5,
+          "gy": 28.5
+        }
+      ]
     }
   ]
 }
