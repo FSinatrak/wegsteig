@@ -1450,7 +1450,7 @@
       "lat": 49.79476894350952,
       "lng": 12.158431418541193,
       "gx": 12,
-      "gy": 18.5,
+      "gy": 18,
       "hidden": false,
       "kind": "regular"
     },
@@ -4333,7 +4333,7 @@
       "points": [
         {
           "gx": 12.5,
-          "gy": 19
+          "gy": 18.5
         }
       ]
     },
@@ -4401,6 +4401,32 @@
           "gy": 28.5
         }
       ]
+    },
+    {
+      "id": "e1796109042508",
+      "type": "strasse",
+      "name": "Stützelstrasse",
+      "from": "n1795372198487",
+      "to": "n1795372262882",
+      "timeMin": 3,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796109114840",
+      "type": "strasse",
+      "name": "Xaver-Lindner-Strasse",
+      "from": "n1796106528879",
+      "to": "n1796108346476",
+      "timeMin": 6,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
     }
   ]
 }
