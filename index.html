@@ -4248,6 +4248,38 @@ function resetNavPassTracking(){
   nav.track = { forIdx: nav.idx, minDist: Infinity, nextDistAtMin: Infinity };
 }
 
+// ---------- Vibration bei Ankunft ----------
+// Android: Vibrations-Schnittstelle des Browsers (Muster: an/aus/an …).
+// iPhone: Safari kennt keine Vibration. Ab iOS 18 erzeugt das Umschalten eines
+// Schalters (<input type="checkbox" switch>) ein kurzes haptisches Klicken –
+// das wird als Versuch genutzt. Ob iOS das ohne Fingertipp zulässt, ist nicht sicher.
+let iosHapticLabel = null;
+function iosHapticTick(){
+  try{
+    if(!iosHapticLabel){
+      iosHapticLabel = document.createElement('label');
+      iosHapticLabel.setAttribute('aria-hidden', 'true');
+      iosHapticLabel.style.cssText = 'position:fixed;left:-100px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+      const sw = document.createElement('input');
+      sw.type = 'checkbox'; sw.setAttribute('switch', ''); sw.tabIndex = -1;
+      iosHapticLabel.appendChild(sw);
+      document.body.appendChild(iosHapticLabel);
+    }
+    iosHapticLabel.click();
+  }catch(e){}
+}
+function navHaptic(count){
+  try{
+    if(navigator.vibrate){
+      const pattern = [];
+      for(let i=0;i<count;i++){ pattern.push(180); if(i<count-1) pattern.push(120); } // 2× = [180,120,180]
+      navigator.vibrate(pattern);
+      return;
+    }
+  }catch(e){}
+  for(let i=0;i<count;i++) setTimeout(iosHapticTick, i*220);
+}
+
 // Abkürzung erkennen: Ist man schon an einem späteren Punkt der Route, werden die
 // ausgelassenen Punkte übersprungen. Nur bis NAV_SKIP_WINDOW_MIN Gehminuten voraus
 // (sonst würde bei Rundtouren das Ziel = Start sofort als erreicht gelten) und nie zu
@@ -4319,7 +4351,7 @@ function checkNavArrival(){
     }
   }
   if(advanced){
-    try{ if(navigator.vibrate) navigator.vibrate(nav.done ? [150,80,150] : 150); }catch(e){}
+    navHaptic(nav.done ? 3 : 2); // Knotenpunkt: 2×, Ziel: 3×
     if(nav.done){
       showToast(nav.mode==='start' ? 'Startpunkt erreicht.' : 'Ziel erreicht 🎉');
     } else if(skipped){
