@@ -17,22 +17,24 @@
     {
       "id": "n1788099415829",
       "name": "Stachus",
-      "lat": 49.79871754892532,
-      "lng": 12.158582887843473,
+      "lat": 49.7987031,
+      "lng": 12.1585755,
       "gx": 14.5,
       "gy": 7.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788099451950",
       "name": "Hanslsteig",
-      "lat": 49.79933122139302,
-      "lng": 12.157924328975595,
+      "lat": 49.7993212,
+      "lng": 12.1578982,
       "gx": 13,
       "gy": 6,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788099475245",
@@ -47,32 +49,35 @@
     {
       "id": "n1788099527589",
       "name": "Schusterweg",
-      "lat": 49.80195944773293,
-      "lng": 12.155758505090992,
+      "lat": 49.8019241,
+      "lng": 12.1557887,
       "gx": 7,
       "gy": 0,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788099563573",
       "name": "Stadtplatz",
-      "lat": 49.80307286469388,
-      "lng": 12.154816401015625,
+      "lat": 49.8030943,
+      "lng": 12.1548392,
       "gx": 3.5,
       "gy": -3.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788099680665",
       "name": "Frühlingsstrasse",
-      "lat": 49.79978877663179,
-      "lng": 12.158372373251256,
+      "lat": 49.7998025,
+      "lng": 12.1583489,
       "gx": 14,
       "gy": 4,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788099942265",
@@ -107,52 +112,57 @@
     {
       "id": "n1788119563821",
       "name": "Parrplatz",
-      "lat": 49.80266896096643,
-      "lng": 12.15605623629772,
+      "lat": 49.8026434,
+      "lng": 12.1560958,
       "gx": 8.5,
       "gy": -3.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788119726045",
       "name": "Lehnerberg",
-      "lat": 49.80240662634883,
-      "lng": 12.155414158000115,
+      "lat": 49.8023474,
+      "lng": 12.1554159,
       "gx": 6,
       "gy": -1,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788119935548",
       "name": "Geschw.-Scholl-Strasse",
-      "lat": 49.803241212802845,
-      "lng": 12.155581031510978,
+      "lat": 49.8032311,
+      "lng": 12.1555822,
       "gx": 7,
       "gy": -5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788120275500",
       "name": "Schwanerweg",
-      "lat": 49.803021387022326,
-      "lng": 12.155798342895482,
+      "lat": 49.8029983,
+      "lng": 12.1558195,
       "gx": 8,
       "gy": -4,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788120421096",
       "name": "Zum Posterer",
-      "lat": 49.8031801258658,
-      "lng": 12.156271085708239,
+      "lat": 49.8028589,
+      "lng": 12.156525,
       "gx": 10,
       "gy": -5,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1788120569710",
@@ -167,22 +177,24 @@
     {
       "id": "n1788152339000",
       "name": "Stadtplatz",
-      "lat": 49.80304325296631,
-      "lng": 12.154116800050208,
+      "lat": 49.8030095,
+      "lng": 12.1540399,
       "gx": 1,
       "gy": -1,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788152516381",
       "name": "Dammststrasse",
-      "lat": 49.802679600219484,
-      "lng": 12.154321228583338,
+      "lat": 49.8026339,
+      "lng": 12.1542196,
       "gx": 2.5,
       "gy": 0.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788152681057",
@@ -197,12 +209,13 @@
     {
       "id": "n1788153011969",
       "name": "Zwischen den Stodln",
-      "lat": 49.80283122589916,
-      "lng": 12.154966664885869,
+      "lat": 49.8028347,
+      "lng": 12.1549934,
       "gx": 5,
       "gy": -2,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788153164420",
@@ -217,42 +230,46 @@
     {
       "id": "n1788153396935",
       "name": "Brauhaus/Zoiglskulptur",
-      "lat": 49.801669250165,
-      "lng": 12.15534088959158,
+      "lat": 49.8016402,
+      "lng": 12.1554118,
       "gx": 6.5,
       "gy": 1.5,
       "hidden": false,
-      "kind": "sehenswuerdigkeit"
+      "kind": "sehenswuerdigkeit",
+      "review": false
     },
     {
       "id": "n1788153495011",
       "name": "Braugasse",
-      "lat": 49.80175855218511,
-      "lng": 12.155816846149737,
+      "lat": 49.8017605,
+      "lng": 12.1558678,
       "gx": 7.5,
       "gy": 0.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788153650600",
       "name": "Zwischen den Stodln",
-      "lat": 49.80274631230983,
-      "lng": 12.154602757455756,
+      "lat": 49.8027308,
+      "lng": 12.1546327,
       "gx": 4,
       "gy": -1,
       "hidden": true,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788153988450",
       "name": "Naznsteig",
-      "lat": 49.80311574401541,
-      "lng": 12.15406264313135,
+      "lat": 49.8031177,
+      "lng": 12.154052,
       "gx": 1.5,
       "gy": -1.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788154061081",
@@ -367,12 +384,13 @@
     {
       "id": "n1788242245365",
       "name": "Stadlmanngasse",
-      "lat": 49.80150618886613,
-      "lng": 12.15600933502244,
+      "lat": 49.8015086,
+      "lng": 12.1560676,
       "gx": 8,
       "gy": 1,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788242441932",
@@ -387,8 +405,8 @@
     {
       "id": "n1788242591592",
       "name": "Furt",
-      "lat": 49.80114142868235,
-      "lng": 12.155605592012122,
+      "lat": 49.8011424,
+      "lng": 12.1556613,
       "gx": 6.5,
       "gy": 2.5,
       "hidden": false,
@@ -407,8 +425,8 @@
     {
       "id": "n1788243199567",
       "name": "Oberer Anger",
-      "lat": 49.800252525738806,
-      "lng": 12.156302250091638,
+      "lat": 49.8002197,
+      "lng": 12.1563533,
       "gx": 7.5,
       "gy": 5.5,
       "hidden": false,
@@ -417,18 +435,19 @@
     {
       "id": "n1788243341197",
       "name": "Oberer Anger",
-      "lat": 49.80040830410452,
-      "lng": 12.15682795693032,
+      "lat": 49.8004101,
+      "lng": 12.1568576,
       "gx": 10,
       "gy": 3,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788287598317",
       "name": "Oberer Anger",
-      "lat": 49.79962691055142,
-      "lng": 12.156905503137583,
+      "lat": 49.799612,
+      "lng": 12.1569487,
       "gx": 10,
       "gy": 6,
       "hidden": true,
@@ -437,12 +456,13 @@
     {
       "id": "n1788287702719",
       "name": "Am Anger",
-      "lat": 49.798543127533115,
-      "lng": 12.158116051539738,
+      "lat": 49.7985231,
+      "lng": 12.1581544,
       "gx": 13.5,
       "gy": 8.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788288144975",
@@ -451,18 +471,19 @@
       "lng": 12.157591815408662,
       "gx": 12.5,
       "gy": 5.5,
-      "hidden": true,
-      "kind": "regular"
+      "hidden": false,
+      "kind": "sehenswuerdigkeit"
     },
     {
       "id": "n1788288275516",
       "name": "Am Anger",
-      "lat": 49.7994171663613,
-      "lng": 12.157460098249333,
+      "lat": 49.799406,
+      "lng": 12.1575375,
       "gx": 11.5,
       "gy": 6.5,
       "hidden": true,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788288563974",
@@ -477,8 +498,8 @@
     {
       "id": "n1788288603880",
       "name": "Schulweg",
-      "lat": 49.79923527203084,
-      "lng": 12.15620335071836,
+      "lat": 49.7991792,
+      "lng": 12.1562004,
       "gx": 7.5,
       "gy": 9,
       "hidden": false,
@@ -487,8 +508,8 @@
     {
       "id": "n1788288867993",
       "name": "Goethestrasse",
-      "lat": 49.798888581593005,
-      "lng": 12.155079988408515,
+      "lat": 49.7988641,
+      "lng": 12.1550363,
       "gx": 3.5,
       "gy": 9,
       "hidden": false,
@@ -587,8 +608,8 @@
     {
       "id": "n1795341293206",
       "name": "Hans-Böckler-Strasse",
-      "lat": 49.80005991241314,
-      "lng": 12.152305456684461,
+      "lat": 49.8000656,
+      "lng": 12.152338,
       "gx": -3.5,
       "gy": 7,
       "hidden": false,
@@ -637,12 +658,13 @@
     {
       "id": "n1795368909711",
       "name": "Gottesackerweg",
-      "lat": 49.80322132874246,
-      "lng": 12.156370270129706,
+      "lat": 49.803206,
+      "lng": 12.156356,
       "gx": 9.5,
       "gy": -5.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795368972344",
@@ -667,12 +689,13 @@
     {
       "id": "n1795370635442",
       "name": "Winterling-Porzellan-Strasse",
-      "lat": 49.799416385629115,
-      "lng": 12.160999207517508,
+      "lat": 49.7994285,
+      "lng": 12.1610123,
       "gx": 19.5,
       "gy": 3.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795370866649",
@@ -737,12 +760,13 @@
     {
       "id": "n1795372070483",
       "name": "Albert-Schweitzer-Strasse",
-      "lat": 49.79666550137539,
-      "lng": 12.16055729277682,
+      "lat": 49.7967277,
+      "lng": 12.1606207,
       "gx": 19,
       "gy": 12,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795372172855",
@@ -867,68 +891,74 @@
     {
       "id": "n1795815056095",
       "name": "Zum Roudn",
-      "lat": 49.80315889487311,
-      "lng": 12.154362383891028,
+      "lat": 49.8031272,
+      "lng": 12.1543604,
       "gx": 2,
       "gy": -2,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795815126458",
       "name": "Fiedlschneider",
-      "lat": 49.80328021241596,
-      "lng": 12.15548805614724,
+      "lat": 49.8032311,
+      "lng": 12.1554387,
       "gx": 6.5,
       "gy": -4.5,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795815175788",
       "name": "Binner",
-      "lat": 49.80360653699337,
-      "lng": 12.15614055503037,
+      "lat": 49.8035557,
+      "lng": 12.1562219,
       "gx": 9,
       "gy": -7,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795854931524",
       "name": "Gasthof Weißer Schwan",
-      "lat": 49.80274786543763,
-      "lng": 12.15622079081745,
+      "lat": 49.8027351,
+      "lng": 12.1562339,
       "gx": 9,
       "gy": -4,
       "hidden": false,
-      "kind": "uebernachtung"
+      "kind": "uebernachtung",
+      "review": false
     },
     {
       "id": "n1795855142395",
       "name": "beim Gloser",
-      "lat": 49.802453622138245,
-      "lng": 12.155824060152737,
+      "lat": 49.8024755,
+      "lng": 12.1558075,
       "gx": 7,
       "gy": -2,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795855287600",
       "name": "Wolframstubn",
-      "lat": 49.80203756439182,
-      "lng": 12.155180428565622,
+      "lat": 49.8020323,
+      "lng": 12.1551543,
       "gx": 5.5,
       "gy": 0.5,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795855413861",
       "name": "Schloßhof",
-      "lat": 49.80150736492024,
-      "lng": 12.15340237033411,
+      "lat": 49.8015216,
+      "lng": 12.1534216,
       "gx": 1,
       "gy": 3,
       "hidden": false,
@@ -937,8 +967,8 @@
     {
       "id": "n1795855449086",
       "name": "Schloßhof",
-      "lat": 49.80136497363291,
-      "lng": 12.153503623733798,
+      "lat": 49.8013865,
+      "lng": 12.1534002,
       "gx": 1,
       "gy": 3.5,
       "hidden": false,
@@ -997,72 +1027,79 @@
     {
       "id": "n1795947569921",
       "name": "Hammerweg",
-      "lat": 49.79874306038035,
-      "lng": 12.165980142338757,
+      "lat": 49.7987447,
+      "lng": 12.166028,
       "gx": 29.5,
       "gy": 4.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795947663501",
       "name": "Schafferhof",
-      "lat": 49.79967134498474,
-      "lng": 12.16433470696343,
+      "lat": 49.7997306,
+      "lng": 12.1642873,
       "gx": 26.5,
       "gy": 2,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795947775864",
       "name": "Burg Neuhaus",
-      "lat": 49.7995252006108,
-      "lng": 12.163587865848971,
+      "lat": 49.7994354,
+      "lng": 12.1633431,
       "gx": 25.5,
       "gy": 3,
       "hidden": false,
-      "kind": "sehenswuerdigkeit"
+      "kind": "sehenswuerdigkeit",
+      "review": false
     },
     {
       "id": "n1795947831330",
       "name": "Burgstrasse",
-      "lat": 49.79940972169512,
-      "lng": 12.164024682847847,
+      "lat": 49.7994147,
+      "lng": 12.1639949,
       "gx": 26.5,
       "gy": 3,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795948075450",
       "name": "Kirchsteig",
-      "lat": 49.800074859693495,
-      "lng": 12.16305478438887,
+      "lat": 49.8000587,
+      "lng": 12.1630374,
       "gx": 23.5,
       "gy": -0.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795948216392",
       "name": "Burgsteig",
-      "lat": 49.800050327372055,
-      "lng": 12.163165674349392,
+      "lat": 49.8000293,
+      "lng": 12.1630561,
       "gx": 24,
       "gy": 0,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795948357363",
       "name": "Lingl",
-      "lat": 49.80020649169325,
-      "lng": 12.165206698967689,
+      "lat": 49.8002405,
+      "lng": 12.1652462,
       "gx": 29,
       "gy": -0.5,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795948411463",
@@ -1097,32 +1134,35 @@
     {
       "id": "n1795948629846",
       "name": "Bahler",
-      "lat": 49.80056470475295,
-      "lng": 12.165902906026922,
+      "lat": 49.8005789,
+      "lng": 12.1658899,
       "gx": 30.5,
       "gy": -2,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795948660045",
       "name": "Käck'n",
-      "lat": 49.80078388547133,
-      "lng": 12.166339113015464,
+      "lat": 49.8007901,
+      "lng": 12.1663325,
       "gx": 31.5,
       "gy": -3,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795948686871",
       "name": "Schoilmichl",
-      "lat": 49.80085694549032,
-      "lng": 12.166612432584238,
+      "lat": 49.8009061,
+      "lng": 12.1666959,
       "gx": 32,
       "gy": -3.5,
       "hidden": false,
-      "kind": "zoigl"
+      "kind": "zoigl",
+      "review": false
     },
     {
       "id": "n1795948729905",
@@ -1187,22 +1227,24 @@
     {
       "id": "n1795949193465",
       "name": "Pointweg-Heimatweg",
-      "lat": 49.80132478301147,
-      "lng": 12.166603207872491,
+      "lat": 49.8013363,
+      "lng": 12.1665645,
       "gx": 32,
       "gy": -4.5,
       "hidden": true,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795949242410",
       "name": "Heimatweg",
-      "lat": 49.80100247355396,
-      "lng": 12.166740352067253,
+      "lat": 49.800978,
+      "lng": 12.1667093,
       "gx": 32.5,
       "gy": -4,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795949526830",
@@ -1217,142 +1259,156 @@
     {
       "id": "n1795949966124",
       "name": "Am Krähenhügel",
-      "lat": 49.79677788829807,
-      "lng": 12.16840773787894,
+      "lat": 49.7967631,
+      "lng": 12.168434,
       "gx": 35.5,
       "gy": 10,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795950103128",
       "name": "Jägersteig",
-      "lat": 49.7981935375836,
-      "lng": 12.167966567756297,
+      "lat": 49.7984105,
+      "lng": 12.1683562,
       "gx": 34.5,
       "gy": 5.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795950140817",
       "name": "Jägersteig",
-      "lat": 49.79800667257082,
-      "lng": 12.167025082897025,
+      "lat": 49.7979257,
+      "lng": 12.1670473,
       "gx": 29.5,
       "gy": 7,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795950503397",
       "name": "Tulpenweg",
-      "lat": 49.79807183401814,
-      "lng": 12.167950243774078,
+      "lat": 49.7981249,
+      "lng": 12.1679565,
       "gx": 33.5,
       "gy": 6.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795950588137",
       "name": "Tulpenweg",
-      "lat": 49.79837304849248,
-      "lng": 12.168017683074183,
+      "lat": 49.798362,
+      "lng": 12.1680021,
       "gx": 33.5,
       "gy": 5.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795950800416",
       "name": "Hackenbühlsteig",
-      "lat": 49.79739843179775,
-      "lng": 12.169568273432853,
+      "lat": 49.7973579,
+      "lng": 12.1695149,
       "gx": 35.5,
       "gy": 7.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795950876483",
       "name": "Hackenbühlsteig",
-      "lat": 49.79750931358773,
-      "lng": 12.169849766230193,
+      "lat": 49.7975275,
+      "lng": 12.1698743,
       "gx": 36.5,
       "gy": 6.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795951041752",
       "name": "Gartenstrasse",
-      "lat": 49.7986719889048,
-      "lng": 12.168329304251843,
+      "lat": 49.7986858,
+      "lng": 12.1682864,
       "gx": 34.5,
       "gy": 4,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795951188942",
       "name": "Hackenbühlstrasse",
-      "lat": 49.796447015932195,
-      "lng": 12.170201953028132,
+      "lat": 49.7964273,
+      "lng": 12.1702109,
       "gx": 37.5,
       "gy": 10,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795951345996",
       "name": "Schulweg (Neuhaus)",
-      "lat": 49.79760314481907,
-      "lng": 12.17047906147819,
+      "lat": 49.7975795,
+      "lng": 12.1704859,
       "gx": 38,
       "gy": 6,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795951406573",
       "name": "Hl. Geist Kirche",
-      "lat": 49.798445153064186,
-      "lng": 12.170928346254694,
+      "lat": 49.7984071,
+      "lng": 12.1708345,
       "gx": 39,
       "gy": 3,
       "hidden": false,
-      "kind": "sehenswuerdigkeit"
+      "kind": "sehenswuerdigkeit",
+      "review": false
     },
     {
       "id": "n1795951594084",
       "name": "Hackenbühlstrasse",
-      "lat": 49.799651383997954,
-      "lng": 12.168160913247696,
+      "lat": 49.7996813,
+      "lng": 12.1682328,
       "gx": 34.5,
       "gy": 1.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1795953067015",
       "name": "Gasthof Weißer Schwan",
-      "lat": 49.80274786543763,
-      "lng": 12.15622079081745,
+      "lat": 49.8027481,
+      "lng": 12.1562152,
       "gx": 8.5,
       "gy": -4,
       "hidden": false,
-      "kind": "wirtshaus"
+      "kind": "wirtshaus",
+      "review": false
     },
     {
       "id": "n1795953530304",
       "name": "Kirche St. Emmeram",
-      "lat": 49.80267328969799,
-      "lng": 12.155431389986921,
+      "lat": 49.8026442,
+      "lng": 12.1553649,
       "gx": 7,
       "gy": -3,
       "hidden": false,
-      "kind": "sehenswuerdigkeit"
+      "kind": "sehenswuerdigkeit",
+      "review": false
     },
     {
       "id": "n1795953773175",
@@ -1367,12 +1423,13 @@
     {
       "id": "n1795953903692",
       "name": "Brauhaus Neuhaus",
-      "lat": 49.8005501336315,
-      "lng": 12.167207319378482,
+      "lat": 49.8005954,
+      "lng": 12.1672189,
       "gx": 33.5,
       "gy": -3,
       "hidden": false,
-      "kind": "sehenswuerdigkeit"
+      "kind": "sehenswuerdigkeit",
+      "review": false
     },
     {
       "id": "n1796106427460",
@@ -1513,6 +1570,27 @@
       "gy": -1,
       "hidden": true,
       "kind": "regular"
+    },
+    {
+      "id": "n1796386285567",
+      "name": "Oberer Anger",
+      "lat": 49.8002474,
+      "lng": 12.1565196,
+      "gx": 8.5,
+      "gy": 4.5,
+      "hidden": true,
+      "kind": "regular"
+    },
+    {
+      "id": "n1796398808287",
+      "name": "Rot-Kreuz-Platz",
+      "lat": 49.7964654,
+      "lng": 12.1693084,
+      "gx": 36.5,
+      "gy": 10,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
     }
   ],
   "edges": [
@@ -1522,7 +1600,7 @@
       "name": "",
       "from": "n1788099415829",
       "to": "n1788099451950",
-      "timeMin": 1,
+      "timeMin": 2,
       "accessible": true,
       "steep": false,
       "surface": "Pflaster",
@@ -1535,7 +1613,7 @@
       "name": "Hanslsteig",
       "from": "n1788099451950",
       "to": "n1788099680665",
-      "timeMin": 5,
+      "timeMin": 3,
       "accessible": false,
       "steep": true,
       "surface": "Schotter",
@@ -2299,7 +2377,7 @@
       "id": "e1788243438352",
       "type": "strasse",
       "name": "Oberer Anger",
-      "from": "n1788243341197",
+      "from": "n1796386285567",
       "to": "n1788243199567",
       "timeMin": 1,
       "accessible": true,
@@ -2343,9 +2421,9 @@
       "id": "e1788287861597",
       "type": "strasse",
       "name": "Oberer Anger",
-      "from": "n1788243199567",
+      "from": "n1796386285567",
       "to": "n1788287598317",
-      "timeMin": 2,
+      "timeMin": 1,
       "accessible": true,
       "steep": false,
       "surface": "Asphalt",
@@ -2788,7 +2866,7 @@
       "name": "Winterling-Porzellan-Strasse",
       "from": "n1795370635442",
       "to": "n1795370866649",
-      "timeMin": 2,
+      "timeMin": 3,
       "accessible": true,
       "steep": false,
       "surface": "Asphalt",
@@ -2801,7 +2879,7 @@
       "name": "Akaziensteig",
       "from": "n1795370956733",
       "to": "n1795370866649",
-      "timeMin": 5,
+      "timeMin": 6,
       "accessible": false,
       "steep": true,
       "surface": "Treppe",
@@ -2849,7 +2927,7 @@
       "name": "Am Anger",
       "from": "n1788288275516",
       "to": "n1788287702719",
-      "timeMin": 1,
+      "timeMin": 2,
       "accessible": true,
       "steep": false,
       "surface": "Asphalt",
@@ -3845,7 +3923,7 @@
       "id": "e1795950011341",
       "type": "weg",
       "name": "Krähenhügel",
-      "from": "n1795947442717",
+      "from": "n1795947569921",
       "to": "n1795950140817",
       "timeMin": 3,
       "accessible": true,
@@ -3948,7 +4026,7 @@
       "name": "Hackenbühlsteig",
       "from": "n1795950800416",
       "to": "n1795950876483",
-      "timeMin": 2,
+      "timeMin": 1,
       "accessible": false,
       "steep": true,
       "surface": "Treppe",
@@ -3959,7 +4037,7 @@
       "id": "e1795950940333",
       "type": "strasse",
       "name": "Gaartenstrasse",
-      "from": "n1795949966124",
+      "from": "n1796398808287",
       "to": "n1795950800416",
       "timeMin": 1,
       "accessible": true,
@@ -4017,8 +4095,8 @@
       "type": "strasse",
       "name": "Sonnenstrasse",
       "from": "n1795949966124",
-      "to": "n1795951188942",
-      "timeMin": 3,
+      "to": "n1796398808287",
+      "timeMin": 1,
       "accessible": true,
       "steep": false,
       "surface": "Asphalt",
@@ -4031,7 +4109,7 @@
       "name": "Hackenbühlstrasse",
       "from": "n1795951188942",
       "to": "n1795950876483",
-      "timeMin": 2,
+      "timeMin": 3,
       "accessible": true,
       "steep": true,
       "surface": "Asphalt",
@@ -4062,7 +4140,7 @@
       "name": "Schulweg (Neuhaus)",
       "from": "n1795951406573",
       "to": "n1795951345996",
-      "timeMin": 4,
+      "timeMin": 3,
       "accessible": true,
       "steep": true,
       "surface": "Asphalt",
@@ -4088,7 +4166,7 @@
       "name": "Wurzer Strasse",
       "from": "n1795951594084",
       "to": "n1795951406573",
-      "timeMin": 4,
+      "timeMin": 5,
       "accessible": true,
       "steep": false,
       "surface": "Asphalt",
@@ -4503,6 +4581,32 @@
       "name": "Am Bühl",
       "from": "n1796193947406",
       "to": "n1796194041625",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796386365471",
+      "type": "strasse",
+      "name": "Oberer Anger",
+      "from": "n1796386285567",
+      "to": "n1788243341197",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796398860989",
+      "type": "strasse",
+      "name": "Sonnenstrasse",
+      "from": "n1796398808287",
+      "to": "n1795951188942",
       "timeMin": 1,
       "accessible": true,
       "steep": false,
