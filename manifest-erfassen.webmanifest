@@ -1,0 +1,15 @@
+{
+  "id": "./erfassen.html",
+  "name": "Wegenetz – Erfassen",
+  "short_name": "Erfassen",
+  "start_url": "./erfassen.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f1ec",
+  "theme_color": "#f2f1ec",
+  "lang": "de",
+  "icons": [
+    { "src": "erfassen-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "erfassen-icon-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

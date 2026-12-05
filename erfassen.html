@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Erfassen">
+<meta name="theme-color" content="#f2f1ec">
+<link rel="manifest" href="manifest-erfassen.webmanifest">
+<link rel="apple-touch-icon" href="erfassen-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="erfassen-icon-192.png">
+<title>Wegenetz – Erfassen</title>
+<script>
+  // Vom Home-Bildschirm gestartet: direkt in die Erfassen-Ansicht der App
+  (function(){
+    var standalone = window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if(standalone) location.replace('index.html#erfassen');
+  })();
+</script>
+<style>
+  body{margin:0;background:#f2f1ec;color:#1e2a30;font-family:-apple-system,system-ui,sans-serif;
+       padding:28px 22px calc(28px + env(safe-area-inset-bottom));line-height:1.45;}
+  h1{font-size:26px;margin:0 0 4px 0;}
+  .sub{color:#5b6a70;margin:0 0 22px 0;}
+  .go{display:block;text-align:center;background:#1e2a30;color:#fff;text-decoration:none;
+      font-weight:700;font-size:18px;padding:16px;border-radius:12px;margin:0 0 26px 0;}
+  .box{background:#fff;border:1px solid #d8d5cb;border-radius:12px;padding:14px 16px;}
+  .box h2{font-size:17px;margin:0 0 8px 0;}
+  ol{margin:0;padding-left:22px;}
+  li{margin:6px 0;}
+  .note{font-size:13.5px;color:#5b6a70;margin-top:14px;}
+</style>
+</head>
+<body>
+  <h1>Wegenetz – Erfassen</h1>
+  <p class="sub">Neue Wege, Orte und Hinweise für das Wegenetz Windischeschenbach sammeln.</p>
+
+  <a class="go" href="index.html#erfassen">Erfassen öffnen</a>
+
+  <div class="box">
+    <h2>Tipp: als eigenes Symbol auf den Home-Bildschirm</h2>
+    <ol>
+      <li>Unten auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben).</li>
+      <li><b>Zum Home-Bildschirm</b> wählen.</li>
+      <li>Falls angezeigt: <b>Als Web-App öffnen</b> eingeschaltet lassen, dann <b>Hinzufügen</b>.</li>
+    </ol>
+    <p class="note">Das Symbol „Erfassen“ startet dann immer direkt in der Erfassen-Ansicht. Bitte danach nur noch das Symbol benutzen – Entwürfe, die im Browser angelegt wurden, sind dort nicht zu sehen.</p>
+  </div>
+</body>
+</html>

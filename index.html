@@ -6,10 +6,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Wegenetz">
+<meta name="apple-mobile-web-app-title" content="Wegenetz" id="appTitleMeta">
 <meta name="theme-color" content="#f2f1ec">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest" id="manifestLink">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" id="touchIconLink">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Wegenetz Windischeschenbach</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1091,7 +1091,7 @@
     <div class="editor-section section-inbox" style="margin-top:0;">
       <h2>Eingegangene Pakete</h2>
       <div id="inboxList"></div>
-      <div class="hint">Redakteure erfassen unterwegs über den Link <b>…/#erfassen</b> und schicken ihre Änderungen als Link per Nachricht. Öffne diesen Link in dem Browser, in dem du die Redaktion machst (z. B. über WhatsApp Web) – dann erscheint das Paket hier.</div>
+      <div class="hint">Redakteure erfassen unterwegs über den Link <b>…/erfassen.html</b> (dort lässt sich „Erfassen“ als eigenes Symbol auf den Home-Bildschirm legen) und schicken ihre Änderungen als Link per Nachricht. Öffne diesen Link in dem Browser, in dem du die Redaktion machst (z. B. über WhatsApp Web) – dann erscheint das Paket hier.</div>
     </div>
     <h2>Darstellung</h2>
     <label>Zoom / Größe der Darstellung <span id="gridUnitLabel">70 px</span></label>
@@ -5450,9 +5450,21 @@ async function unpackString(str){
 }
 
 // ---------- Ansicht betreten / verlassen ----------
+// Solange die Erfassen-Ansicht offen ist, zeigt die Seite auf die Erfassen-Web-App.
+// Legt jemand sie jetzt auf den Home-Bildschirm, startet das Symbol in „Erfassen“
+// (iPhone nimmt sonst die Startadresse der normalen App).
+function setCaptureAppIdentity(on){
+  const m = document.getElementById('manifestLink');
+  const t = document.getElementById('appTitleMeta');
+  if(m) m.setAttribute('href', on ? 'manifest-erfassen.webmanifest' : 'manifest.webmanifest');
+  if(t) t.setAttribute('content', on ? 'Erfassen' : 'Wegenetz');
+  const i = document.getElementById('touchIconLink');
+  if(i) i.setAttribute('href', on ? 'erfassen-icon-180.png' : 'apple-touch-icon.png');
+}
 function enterCapture(){
   if(editing){ showToast('Bitte zuerst die Redaktion verlassen.'); return; }
   if(!initGeo()) return;
+  setCaptureAppIdentity(true);
   try{ localStorage.setItem(CAP_FLAG_KEY, '1'); }catch(e){}
   if(nav.active) stopNavigation();
   closeSheet(); hidePathInfo();
@@ -5478,6 +5490,7 @@ async function exitCapture(force){
   if(capture.recLine){ capture.recLine.remove(); capture.recLine = null; }
   removePlaceMarker();
   capture.active = false;
+  setCaptureAppIdentity(false);
   document.body.classList.remove('capture');
   document.getElementById('capPanel').style.display = 'none';
   document.getElementById('geoMap').style.bottom = '';
