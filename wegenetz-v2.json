@@ -1636,7 +1636,7 @@
       "name": "Riegelsteinweg",
       "lat": 49.7957373,
       "lng": 12.1567637,
-      "gx": 8,
+      "gx": 8.5,
       "gy": 16.5,
       "hidden": false,
       "kind": "regular",
@@ -1647,7 +1647,7 @@
       "name": "Riegelsteinweg",
       "lat": 49.795855,
       "lng": 12.1562004,
-      "gx": 6.5,
+      "gx": 7.5,
       "gy": 16.5,
       "hidden": false,
       "kind": "regular",
@@ -1680,7 +1680,7 @@
       "name": "Ringstrasse",
       "lat": 49.7944889,
       "lng": 12.1563989,
-      "gx": 7,
+      "gx": 7.5,
       "gy": 20,
       "hidden": false,
       "kind": "regular",
@@ -1691,7 +1691,7 @@
       "name": "Ringstrasse",
       "lat": 49.793876,
       "lng": 12.1563908,
-      "gx": 7,
+      "gx": 7.5,
       "gy": 22,
       "hidden": false,
       "kind": "regular",
@@ -1702,7 +1702,7 @@
       "name": "Lindenwiesen",
       "lat": 49.7933739,
       "lng": 12.1563452,
-      "gx": 7,
+      "gx": 7.5,
       "gy": 23.5,
       "hidden": false,
       "kind": "regular",
@@ -1747,7 +1747,7 @@
       "lat": 49.793857,
       "lng": 12.1534833,
       "gx": 0.5,
-      "gy": 23,
+      "gy": 22,
       "hidden": false,
       "kind": "regular",
       "review": false
@@ -7292,12 +7292,7 @@
       "steep": false,
       "surface": "Asphalt",
       "info": "",
-      "points": [
-        {
-          "gx": 12.5,
-          "gy": 18.5
-        }
-      ],
+      "points": [],
       "geometry": [
         [
           49.7927297,
@@ -8297,7 +8292,20 @@
       "steep": false,
       "surface": "Asphalt",
       "info": "",
-      "points": [],
+      "points": [
+        {
+          "gx": 4,
+          "gy": 25.5
+        },
+        {
+          "gx": 5,
+          "gy": 24.5
+        },
+        {
+          "gx": 7,
+          "gy": 24.5
+        }
+      ],
       "geometry": [
         [
           49.7932457,
@@ -8399,7 +8407,12 @@
       "steep": false,
       "surface": "Asphalt",
       "info": "",
-      "points": [],
+      "points": [
+        {
+          "gx": 10,
+          "gy": 20
+        }
+      ],
       "geometry": [
         [
           49.7944889,
@@ -8430,7 +8443,12 @@
       "steep": false,
       "surface": "Asphalt",
       "info": "",
-      "points": [],
+      "points": [
+        {
+          "gx": 10.5,
+          "gy": 22
+        }
+      ],
       "geometry": [
         [
           49.7940976,
@@ -8453,7 +8471,7 @@
     {
       "id": "e1796486060327",
       "type": "weg",
-      "name": "Freibades",
+      "name": "Freibadweg",
       "from": "n1796485552152",
       "to": "n1796486012010",
       "timeMin": 5,
@@ -8504,7 +8522,7 @@
     {
       "id": "e1796486208424",
       "type": "weg",
-      "name": "Freibades",
+      "name": "Freibadweg",
       "from": "n1796486172211",
       "to": "n1796485552152",
       "timeMin": 1,
@@ -8660,7 +8678,12 @@
       "steep": false,
       "surface": "Schotter",
       "info": "",
-      "points": [],
+      "points": [
+        {
+          "gx": 8,
+          "gy": 37.5
+        }
+      ],
       "geometry": [
         [
           49.7921653,
@@ -8747,7 +8770,12 @@
       "steep": false,
       "surface": "Asphalt",
       "info": "",
-      "points": [],
+      "points": [
+        {
+          "gx": -4.5,
+          "gy": 36.5
+        }
+      ],
       "geometry": [
         [
           49.7891073,
