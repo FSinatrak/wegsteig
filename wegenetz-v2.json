@@ -79,12 +79,13 @@
     {
       "id": "n1788099942265",
       "name": "Frühlingsstrasse",
-      "lat": 49.801061963774636,
-      "lng": 12.157270065228028,
+      "lat": 49.8010602,
+      "lng": 12.1573685,
       "gx": 12.5,
       "gy": 0.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "regular",
+      "review": false
     },
     {
       "id": "n1788118068650",
@@ -104,8 +105,7 @@
       "gx": 8.5,
       "gy": -1.5,
       "hidden": true,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788119563821",
@@ -175,8 +175,7 @@
       "gx": 1,
       "gy": -1,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788152516381",
@@ -266,8 +265,7 @@
       "gx": 1.5,
       "gy": -7.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788154448013",
@@ -277,8 +275,7 @@
       "gx": 8,
       "gy": -7.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788154725495",
@@ -288,8 +285,7 @@
       "gx": 0,
       "gy": -1,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788154861983",
@@ -299,8 +295,7 @@
       "gx": -2,
       "gy": 0.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788154975568",
@@ -310,8 +305,7 @@
       "gx": 1,
       "gy": 0.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788155353769",
@@ -321,8 +315,7 @@
       "gx": -6,
       "gy": 0.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788155456589",
@@ -332,8 +325,7 @@
       "gx": -6,
       "gy": -1,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788155708338",
@@ -343,8 +335,7 @@
       "gx": -6,
       "gy": 3,
       "hidden": true,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788155909388",
@@ -374,8 +365,7 @@
       "gx": -6.5,
       "gy": -4,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788242245365",
@@ -515,8 +505,7 @@
       "gx": 1,
       "gy": -9.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788289486401",
@@ -566,8 +555,7 @@
       "gx": -4.5,
       "gy": -9.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788289944786",
@@ -647,8 +635,7 @@
       "gx": 13.5,
       "gy": -11.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795368909711",
@@ -738,8 +725,7 @@
       "gx": 9.5,
       "gy": 13.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795372028434",
@@ -749,8 +735,7 @@
       "gx": 10,
       "gy": 14,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795372070483",
@@ -810,8 +795,7 @@
       "gx": 26.5,
       "gy": -3.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795502046745",
@@ -821,8 +805,7 @@
       "gx": 22.5,
       "gy": -11.5,
       "hidden": true,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795502288089",
@@ -832,8 +815,7 @@
       "gx": 16,
       "gy": -13,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795502881117",
@@ -843,8 +825,7 @@
       "gx": 24.5,
       "gy": -15.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795503247650",
@@ -854,8 +835,7 @@
       "gx": 8.5,
       "gy": -18,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795503386056",
@@ -865,8 +845,7 @@
       "gx": -1.5,
       "gy": -18,
       "hidden": true,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795503521715",
@@ -976,8 +955,7 @@
       "gx": -5,
       "gy": 5.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795946356247",
@@ -1177,8 +1155,7 @@
       "gx": 28.5,
       "gy": -4,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795948932583",
@@ -1198,8 +1175,7 @@
       "gx": 27.5,
       "gy": -3,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795949042883",
@@ -1209,8 +1185,7 @@
       "gx": 26,
       "gy": -3,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1795949193465",
@@ -1400,8 +1375,7 @@
       "gx": 33.5,
       "gy": -3,
       "hidden": false,
-      "kind": "sehenswuerdigkeit",
-      "review": false
+      "kind": "sehenswuerdigkeit"
     },
     {
       "id": "n1796106427460",
@@ -1411,8 +1385,7 @@
       "gx": 22,
       "gy": 19.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796106480773",
@@ -1432,8 +1405,7 @@
       "gx": 22,
       "gy": 18,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796106677779",
@@ -1473,8 +1445,7 @@
       "gx": 11,
       "gy": 16.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796108346476",
@@ -1484,8 +1455,7 @@
       "gx": 12,
       "gy": 18,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796108427335",
@@ -1515,8 +1485,7 @@
       "gx": 28,
       "gy": 29,
       "hidden": true,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796193740342",
@@ -1576,8 +1545,7 @@
       "gx": 25,
       "gy": -18,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796425445677",
@@ -1587,8 +1555,7 @@
       "gx": 18.5,
       "gy": -15,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796426087435",
@@ -1598,8 +1565,7 @@
       "gx": 13,
       "gy": -11,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796426698652",
@@ -1609,8 +1575,7 @@
       "gx": -6,
       "gy": 0,
       "hidden": false,
-      "kind": "sehenswuerdigkeit",
-      "review": false
+      "kind": "sehenswuerdigkeit"
     },
     {
       "id": "n1796428831171",
@@ -1620,8 +1585,7 @@
       "gx": 21.5,
       "gy": 17,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796428983483",
@@ -1632,7 +1596,7 @@
       "gy": -4,
       "hidden": false,
       "kind": "regular",
-      "review": true
+      "review": false
     },
     {
       "id": "n1796429039017",
@@ -1641,6 +1605,171 @@
       "lng": 12.1675032,
       "gx": 34,
       "gy": -6.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796484580415",
+      "name": "Ringweg",
+      "lat": 49.794231,
+      "lng": 12.1586439,
+      "gx": 12.5,
+      "gy": 20,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796484595979",
+      "name": "Ringweg",
+      "lat": 49.7940976,
+      "lng": 12.157858,
+      "gx": 10.5,
+      "gy": 20.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796484969130",
+      "name": "Riegelsteinweg",
+      "lat": 49.7957373,
+      "lng": 12.1567637,
+      "gx": 8,
+      "gy": 16.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796484989311",
+      "name": "Riegelsteinweg",
+      "lat": 49.795855,
+      "lng": 12.1562004,
+      "gx": 6.5,
+      "gy": 16.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796485021365",
+      "name": "Riegelsteinstrasse",
+      "lat": 49.7956386,
+      "lng": 12.1577923,
+      "gx": 10.5,
+      "gy": 16,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796485044459",
+      "name": "Eichendorffstrasse",
+      "lat": 49.7963866,
+      "lng": 12.15601,
+      "gx": 8,
+      "gy": 15.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796485485787",
+      "name": "Ringstrasse",
+      "lat": 49.7944889,
+      "lng": 12.1563989,
+      "gx": 7,
+      "gy": 20,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796485498039",
+      "name": "Ringstrasse",
+      "lat": 49.793876,
+      "lng": 12.1563908,
+      "gx": 7,
+      "gy": 22,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796485518070",
+      "name": "Lindenwiesen",
+      "lat": 49.7933739,
+      "lng": 12.1563452,
+      "gx": 7,
+      "gy": 23.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796485538523",
+      "name": "Lindenwiesenweg",
+      "lat": 49.7932457,
+      "lng": 12.1536013,
+      "gx": 0.5,
+      "gy": 25,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796485552152",
+      "name": "Lindenwiesenweg",
+      "lat": 49.793315,
+      "lng": 12.1531454,
+      "gx": -0.5,
+      "gy": 25,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796486012010",
+      "name": "Freibad",
+      "lat": 49.7912657,
+      "lng": 12.1515495,
+      "gx": -4.5,
+      "gy": 32,
+      "hidden": false,
+      "kind": "sehenswuerdigkeit",
+      "review": false
+    },
+    {
+      "id": "n1796486172211",
+      "name": "Wiesenstrasse",
+      "lat": 49.793857,
+      "lng": 12.1534833,
+      "gx": 0.5,
+      "gy": 23,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796486597253",
+      "name": "Nussbergweg",
+      "lat": 49.7921653,
+      "lng": 12.1588477,
+      "gx": 12.5,
+      "gy": 26.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": true
+    },
+    {
+      "id": "n1796486625970",
+      "name": "Nussbergweg",
+      "lat": 49.7891073,
+      "lng": 12.154398,
+      "gx": 2,
+      "gy": 37.5,
       "hidden": false,
       "kind": "regular",
       "review": true
@@ -1757,7 +1886,7 @@
       "name": "Eigenheimstufen",
       "from": "n1788099475245",
       "to": "n1788099942265",
-      "timeMin": 4,
+      "timeMin": 3,
       "accessible": false,
       "steep": true,
       "surface": "Treppe",
@@ -1771,6 +1900,36 @@
           "gx": 11.5,
           "gy": 0.5
         }
+      ],
+      "geometry": [
+        [
+          49.8006364,
+          12.1567463
+        ],
+        [
+          49.8006724,
+          12.1568254
+        ],
+        [
+          49.8007806,
+          12.1568951
+        ],
+        [
+          49.8008542,
+          12.156938
+        ],
+        [
+          49.8009226,
+          12.1569903
+        ],
+        [
+          49.8009979,
+          12.1570064
+        ],
+        [
+          49.8010602,
+          12.1573685
+        ]
       ]
     },
     {
@@ -1784,7 +1943,29 @@
       "steep": false,
       "surface": "Asphalt",
       "info": "",
-      "points": []
+      "points": [],
+      "geometry": [
+        [
+          49.7998025,
+          12.1583489
+        ],
+        [
+          49.7998163,
+          12.1581289
+        ],
+        [
+          49.7999314,
+          12.1579412
+        ],
+        [
+          49.8002041,
+          12.1577346
+        ],
+        [
+          49.8010602,
+          12.1573685
+        ]
+      ]
     },
     {
       "id": "e1788117834575",
@@ -1890,7 +2071,25 @@
       "steep": false,
       "surface": "Asphalt",
       "info": "",
-      "points": []
+      "points": [],
+      "geometry": [
+        [
+          49.8010602,
+          12.1573685
+        ],
+        [
+          49.8017726,
+          12.1571606
+        ],
+        [
+          49.8021872,
+          12.1567811
+        ],
+        [
+          49.8022666,
+          12.1565222
+        ]
+      ]
     },
     {
       "id": "e1788119635143",
@@ -4292,7 +4491,21 @@
       "steep": false,
       "surface": "Asphalt",
       "info": "",
-      "points": []
+      "points": [],
+      "geometry": [
+        [
+          49.8017002,
+          12.1543709
+        ],
+        [
+          49.8021716,
+          12.1544476
+        ],
+        [
+          49.8022166,
+          12.1544051
+        ]
+      ]
     },
     {
       "id": "e1795501719711",
@@ -7033,7 +7246,7 @@
       "id": "e1796108277377",
       "type": "strasse",
       "name": "Riegelsteinstrasse",
-      "from": "n1795372198487",
+      "from": "n1796485021365",
       "to": "n1796108203648",
       "timeMin": 1,
       "accessible": true,
@@ -7073,8 +7286,8 @@
       "type": "strasse",
       "name": "Riegelsteinstrasse",
       "from": "n1796108427335",
-      "to": "n1796108346476",
-      "timeMin": 4,
+      "to": "n1796484580415",
+      "timeMin": 3,
       "accessible": true,
       "steep": false,
       "surface": "Asphalt",
@@ -7091,28 +7304,16 @@
           12.1588823
         ],
         [
-          49.7932025,
-          12.1590275
+          49.7934587,
+          12.1590543
         ],
         [
-          49.7934379,
-          12.1590704
+          49.7937219,
+          12.159006
         ],
         [
-          49.7936838,
-          12.1590114
-        ],
-        [
-          49.794224,
-          12.1587217
-        ],
-        [
-          49.794508,
-          12.1585178
-        ],
-        [
-          49.7947504,
-          12.1583945
+          49.794231,
+          12.1586439
         ]
       ]
     },
@@ -7344,8 +7545,8 @@
       "type": "strasse",
       "name": "Stützelstrasse",
       "from": "n1795372198487",
-      "to": "n1795372262882",
-      "timeMin": 3,
+      "to": "n1796485044459",
+      "timeMin": 2,
       "accessible": true,
       "steep": false,
       "surface": "Asphalt",
@@ -7357,20 +7558,16 @@
           12.1574366
         ],
         [
-          49.7962948,
-          12.1565545
+          49.7962403,
+          12.1567382
         ],
         [
-          49.7964229,
-          12.1558142
+          49.7963312,
+          12.1563748
         ],
         [
-          49.7965199,
-          12.1555567
-        ],
-        [
-          49.7966746,
-          12.1552388
+          49.7963866,
+          12.15601
         ]
       ]
     },
@@ -7527,7 +7724,77 @@
       "steep": true,
       "surface": "Wurzeln/Fels",
       "info": "",
-      "points": []
+      "points": [],
+      "geometry": [
+        [
+          49.8048194,
+          12.1641183
+        ],
+        [
+          49.8048358,
+          12.1639855
+        ],
+        [
+          49.8049094,
+          12.1637589
+        ],
+        [
+          49.804912,
+          12.1636596
+        ],
+        [
+          49.8049657,
+          12.1634236
+        ],
+        [
+          49.805009,
+          12.1631876
+        ],
+        [
+          49.8050894,
+          12.1627128
+        ],
+        [
+          49.8051492,
+          12.1623802
+        ],
+        [
+          49.8051898,
+          12.1620436
+        ],
+        [
+          49.8052046,
+          12.1617231
+        ],
+        [
+          49.8052357,
+          12.1614093
+        ],
+        [
+          49.8052461,
+          12.1611947
+        ],
+        [
+          49.8052686,
+          12.161074
+        ],
+        [
+          49.8053162,
+          12.1609774
+        ],
+        [
+          49.8053725,
+          12.1608862
+        ],
+        [
+          49.8054443,
+          12.1608473
+        ],
+        [
+          49.8055785,
+          12.1608514
+        ]
+      ]
     },
     {
       "id": "e1796425542047",
@@ -7818,6 +8085,567 @@
         [
           49.8048194,
           12.1641183
+        ]
+      ]
+    },
+    {
+      "id": "e1796484671771",
+      "type": "strasse",
+      "name": "Riegelsteinstrasse",
+      "from": "n1796484580415",
+      "to": "n1796108346476",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796484774390",
+      "type": "weg",
+      "name": "Ringweg",
+      "from": "n1796484580415",
+      "to": "n1796484595979",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": true,
+      "surface": "Treppe",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.794231,
+          12.1586439
+        ],
+        [
+          49.7940924,
+          12.1584159
+        ],
+        [
+          49.7940976,
+          12.157858
+        ]
+      ]
+    },
+    {
+      "id": "e1796485118609",
+      "type": "strasse",
+      "name": "Stützelstrasse",
+      "from": "n1795372262882",
+      "to": "n1796485044459",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.7966746,
+          12.1552388
+        ],
+        [
+          49.7964861,
+          12.1556251
+        ],
+        [
+          49.7963866,
+          12.15601
+        ]
+      ]
+    },
+    {
+      "id": "e1796485197475",
+      "type": "strasse",
+      "name": "Eichendorffstrasse",
+      "from": "n1796484989311",
+      "to": "n1796485044459",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.795855,
+          12.1562004
+        ],
+        [
+          49.7963866,
+          12.15601
+        ]
+      ]
+    },
+    {
+      "id": "e1796485251846",
+      "type": "weg",
+      "name": "Riegelsteinweg",
+      "from": "n1796484989311",
+      "to": "n1796484969130",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.795855,
+          12.1562004
+        ],
+        [
+          49.7957373,
+          12.1567637
+        ]
+      ]
+    },
+    {
+      "id": "e1796485296066",
+      "type": "strasse",
+      "name": "Riegelsteinstrasse",
+      "from": "n1796485021365",
+      "to": "n1796484969130",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.7956386,
+          12.1577923
+        ],
+        [
+          49.7955841,
+          12.1574074
+        ],
+        [
+          49.7955997,
+          12.1572532
+        ],
+        [
+          49.7957373,
+          12.1567637
+        ]
+      ]
+    },
+    {
+      "id": "e1796485389947",
+      "type": "strasse",
+      "name": "Riegelsteinstrasse",
+      "from": "n1796485021365",
+      "to": "n1795372198487",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.7956386,
+          12.1577923
+        ],
+        [
+          49.7960107,
+          12.1574366
+        ]
+      ]
+    },
+    {
+      "id": "e1796485579755",
+      "type": "weg",
+      "name": "Lindenwiesenweg",
+      "from": "n1796485552152",
+      "to": "n1796485538523",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.793315,
+          12.1531454
+        ],
+        [
+          49.793276,
+          12.1532996
+        ],
+        [
+          49.7932657,
+          12.1534002
+        ],
+        [
+          49.7932457,
+          12.1536013
+        ]
+      ]
+    },
+    {
+      "id": "e1796485640806",
+      "type": "strasse",
+      "name": "Lindenwiesen",
+      "from": "n1796485538523",
+      "to": "n1796485518070",
+      "timeMin": 4,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.7932457,
+          12.1536013
+        ],
+        [
+          49.7932388,
+          12.1539822
+        ],
+        [
+          49.7932561,
+          12.1543577
+        ],
+        [
+          49.7932276,
+          12.1544838
+        ],
+        [
+          49.7931635,
+          12.1545388
+        ],
+        [
+          49.7931055,
+          12.1546608
+        ],
+        [
+          49.7931142,
+          12.1553944
+        ],
+        [
+          49.7931774,
+          12.1555232
+        ],
+        [
+          49.7932916,
+          12.1555808
+        ],
+        [
+          49.7933289,
+          12.1557096
+        ],
+        [
+          49.7933245,
+          12.1561977
+        ],
+        [
+          49.7933739,
+          12.1563452
+        ]
+      ]
+    },
+    {
+      "id": "e1796485733946",
+      "type": "strasse",
+      "name": "Eichendorffstrasse",
+      "from": "n1796485518070",
+      "to": "n1796485498039",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796485783217",
+      "type": "strasse",
+      "name": "Eichendorffstrasse",
+      "from": "n1796485485787",
+      "to": "n1796485498039",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796485830866",
+      "type": "strasse",
+      "name": "Eichendorffstrasse",
+      "from": "n1796485485787",
+      "to": "n1796484989311",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "e1796485856826",
+      "type": "strasse",
+      "name": "Ringstrasse",
+      "from": "n1796485485787",
+      "to": "n1796484595979",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.7944889,
+          12.1563989
+        ],
+        [
+          49.7944318,
+          12.1575683
+        ],
+        [
+          49.7943625,
+          12.1577239
+        ],
+        [
+          49.7940976,
+          12.157858
+        ]
+      ]
+    },
+    {
+      "id": "e1796485906803",
+      "type": "strasse",
+      "name": "Ringstrasse",
+      "from": "n1796484595979",
+      "to": "n1796485498039",
+      "timeMin": 10,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.7940976,
+          12.157858
+        ],
+        [
+          49.7938189,
+          12.1579546
+        ],
+        [
+          49.7937427,
+          12.1578526
+        ],
+        [
+          49.793876,
+          12.1563908
+        ]
+      ]
+    },
+    {
+      "id": "e1796486060327",
+      "type": "weg",
+      "name": "Freibades",
+      "from": "n1796485552152",
+      "to": "n1796486012010",
+      "timeMin": 5,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.793315,
+          12.1531454
+        ],
+        [
+          49.7925107,
+          12.1522026
+        ],
+        [
+          49.791954,
+          12.1516702
+        ],
+        [
+          49.7917965,
+          12.1515092
+        ],
+        [
+          49.7916302,
+          12.15141
+        ],
+        [
+          49.7914536,
+          12.1514167
+        ],
+        [
+          49.7914051,
+          12.151465
+        ],
+        [
+          49.791316,
+          12.1514422
+        ],
+        [
+          49.7912657,
+          12.1515495
+        ]
+      ]
+    },
+    {
+      "id": "e1796486208424",
+      "type": "weg",
+      "name": "Freibades",
+      "from": "n1796486172211",
+      "to": "n1796485552152",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.793857,
+          12.1534833
+        ],
+        [
+          49.793315,
+          12.1531454
+        ]
+      ]
+    },
+    {
+      "id": "e1796486280878",
+      "type": "strasse",
+      "name": "Neustädter Strasse",
+      "from": "n1795372262882",
+      "to": "n1796486172211",
+      "timeMin": 7,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.7966746,
+          12.1552388
+        ],
+        [
+          49.7965493,
+          12.1551718
+        ],
+        [
+          49.7963338,
+          12.1549183
+        ],
+        [
+          49.7960325,
+          12.1545106
+        ],
+        [
+          49.7958715,
+          12.1543309
+        ],
+        [
+          49.7955382,
+          12.1539956
+        ],
+        [
+          49.7952975,
+          12.1538293
+        ],
+        [
+          49.7948396,
+          12.1537234
+        ],
+        [
+          49.7943807,
+          12.1536563
+        ],
+        [
+          49.7939202,
+          12.1534686
+        ],
+        [
+          49.793857,
+          12.1534833
+        ]
+      ]
+    },
+    {
+      "id": "e1796486434873",
+      "type": "strasse",
+      "name": "Wiesenstrasse",
+      "from": "n1796486172211",
+      "to": "n1796485498039",
+      "timeMin": 4,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.793857,
+          12.1534833
+        ],
+        [
+          49.7939608,
+          12.1541029
+        ],
+        [
+          49.7939894,
+          12.154626
+        ],
+        [
+          49.7939903,
+          12.1551812
+        ],
+        [
+          49.7939886,
+          12.1562916
+        ],
+        [
+          49.7939375,
+          12.156356
+        ],
+        [
+          49.793876,
+          12.1563908
+        ]
+      ]
+    },
+    {
+      "id": "e1796486668790",
+      "type": "weg",
+      "name": "Notruf",
+      "from": "n1796108427335",
+      "to": "n1796486597253",
+      "timeMin": 10,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.7927297,
+          12.1588823
+        ],
+        [
+          49.7921653,
+          12.1588477
         ]
       ]
     }
