@@ -1324,8 +1324,7 @@
       "gx": 41.5,
       "gy": 0.5,
       "hidden": false,
-      "kind": "sehenswuerdigkeit",
-      "review": false
+      "kind": "sehenswuerdigkeit"
     },
     {
       "id": "n1795951594084",
@@ -1756,6 +1755,72 @@
       "gy": 37.5,
       "hidden": false,
       "kind": "regular"
+    },
+    {
+      "id": "n1796566534452jv2",
+      "name": "Landrat-Christian-Kreuzer-Weg",
+      "lat": 49.802137,
+      "lng": 12.1490858,
+      "gx": -9,
+      "gy": 2.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796566534453meh",
+      "name": "Landrat-Christian-Kreuzer-Weg",
+      "lat": 49.80191,
+      "lng": 12.14926,
+      "gx": -8.5,
+      "gy": 3,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n17965665344530fx",
+      "name": "Landrat-Christian-Kreuzer-Weg",
+      "lat": 49.8013571,
+      "lng": 12.147789,
+      "gx": -11.5,
+      "gy": 5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796566534454x78",
+      "name": "Landrat-Christian-Kreuzer-Weg",
+      "lat": 49.8000068,
+      "lng": 12.1477541,
+      "gx": -12,
+      "gy": 9,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796566792111",
+      "name": "Ludwig-Graf-Strasse",
+      "lat": 49.8006127,
+      "lng": 12.1485186,
+      "gx": -10,
+      "gy": 6.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "n1796566846991",
+      "name": "Landrat-Christian-Kreuzer-Strasse",
+      "lat": 49.8010576,
+      "lng": 12.1492428,
+      "gx": -8,
+      "gy": 5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
     }
   ],
   "edges": [
@@ -5481,7 +5546,7 @@
       "type": "strasse",
       "name": "Carl-Orff-Strasse",
       "from": "n1795946961691",
-      "to": "n1795946532869",
+      "to": "n1796566846991",
       "timeMin": 1,
       "accessible": true,
       "steep": false,
@@ -5499,20 +5564,12 @@
           12.1498466
         ],
         [
-          49.8012429,
-          12.1497282
+          49.8012082,
+          12.149511
         ],
         [
-          49.8012126,
-          12.1495418
-        ],
-        [
-          49.8011251,
-          12.1493769
-        ],
-        [
-          49.8009147,
-          12.1490745
+          49.8010576,
+          12.1492428
         ]
       ]
     },
@@ -8821,6 +8878,245 @@
         [
           49.7912657,
           12.1515495
+        ]
+      ]
+    },
+    {
+      "id": "e1796566534452_0",
+      "type": "weg",
+      "name": "Landrat-Christian-Kreuzer-Weg",
+      "from": "n1788155708338",
+      "to": "n1796566534452jv2",
+      "timeMin": 2,
+      "accessible": false,
+      "steep": false,
+      "surface": "Schotter",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8019604,
+          12.1508199
+        ],
+        [
+          49.80216,
+          12.14961
+        ],
+        [
+          49.802137,
+          12.1490858
+        ]
+      ]
+    },
+    {
+      "id": "e1796566534453_1",
+      "type": "weg",
+      "name": "",
+      "from": "n1796566534452jv2",
+      "to": "n1796566534453meh",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": true,
+      "surface": "Schotter",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.802137,
+          12.1490858
+        ],
+        [
+          49.80191,
+          12.14926
+        ]
+      ]
+    },
+    {
+      "id": "e1796566534453_2",
+      "type": "weg",
+      "name": "Landrat-Christian-Kreuzer-Weg",
+      "from": "n1796566534452jv2",
+      "to": "n17965665344530fx",
+      "timeMin": 2,
+      "accessible": false,
+      "steep": false,
+      "surface": "Schotter",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.802137,
+          12.1490858
+        ],
+        [
+          49.8017,
+          12.14812
+        ],
+        [
+          49.8013571,
+          12.147789
+        ]
+      ]
+    },
+    {
+      "id": "e1796566534454_3",
+      "type": "weg",
+      "name": "Landrat-Christian-Kreuzer-Weg",
+      "from": "n17965665344530fx",
+      "to": "n1796566534454x78",
+      "timeMin": 3,
+      "accessible": false,
+      "steep": true,
+      "surface": "Schotter",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8013571,
+          12.147789
+        ],
+        [
+          49.80113,
+          12.14749
+        ],
+        [
+          49.8006,
+          12.14799
+        ],
+        [
+          49.80009,
+          12.14734
+        ],
+        [
+          49.8000068,
+          12.1477541
+        ]
+      ]
+    },
+    {
+      "id": "e1796566911306",
+      "type": "strasse",
+      "name": "Carl-Orff-Strasse",
+      "from": "n1795946532869",
+      "to": "n1796566846991",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8009147,
+          12.1490745
+        ],
+        [
+          49.8010576,
+          12.1492428
+        ]
+      ]
+    },
+    {
+      "id": "e1796566936424",
+      "type": "strasse",
+      "name": "Carl-Orff-Strasse",
+      "from": "n1795946532869",
+      "to": "n1796566792111",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8009147,
+          12.1490745
+        ],
+        [
+          49.8006127,
+          12.1485186
+        ]
+      ]
+    },
+    {
+      "id": "e1796566976497",
+      "type": "strasse",
+      "name": "Carl-Orff-Strasse",
+      "from": "n1796566534454x78",
+      "to": "n1796566792111",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8000068,
+          12.1477541
+        ],
+        [
+          49.8000518,
+          12.1478587
+        ],
+        [
+          49.8006127,
+          12.1485186
+        ]
+      ]
+    },
+    {
+      "id": "e1796567027591",
+      "type": "strasse",
+      "name": "Ludwig-Graf-Strasse",
+      "from": "n17965665344530fx",
+      "to": "n1796566792111",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8013571,
+          12.147789
+        ],
+        [
+          49.8006127,
+          12.1485186
+        ]
+      ]
+    },
+    {
+      "id": "e1796567075442",
+      "type": "strasse",
+      "name": "Landrat-Christian-Kreuzer-Strasse",
+      "from": "n1796566846991",
+      "to": "n1796566534453meh",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8010576,
+          12.1492428
+        ],
+        [
+          49.8011303,
+          12.1491435
+        ],
+        [
+          49.801641,
+          12.1486849
+        ],
+        [
+          49.80191,
+          12.14926
         ]
       ]
     }
