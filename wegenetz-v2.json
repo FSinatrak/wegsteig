@@ -365,12 +365,12 @@
     {
       "id": "09374168-n1788155708338",
       "gemeinde": "09374168",
-      "name": "Zentinariumsweg",
+      "name": "Landrat-Christian-Kreuzer-Weg",
       "lat": 49.8019604,
       "lng": 12.1508199,
       "gx": -6,
       "gy": 3,
-      "hidden": true,
+      "hidden": false,
       "kind": "regular"
     },
     {
@@ -2000,6 +2000,90 @@
       "gy": 5,
       "hidden": false,
       "kind": "regular"
+    },
+    {
+      "id": "09374168-n1796588323014d25",
+      "gemeinde": "09374168",
+      "name": "Flaschweg",
+      "lat": 49.804648,
+      "lng": 12.1518552,
+      "gx": -2,
+      "gy": -7.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "09374168-n1796588341436b4t",
+      "gemeinde": "09374168",
+      "name": "Flaschweg",
+      "lat": 49.8048194,
+      "lng": 12.1521851,
+      "gx": -1.5,
+      "gy": -8.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "09374168-n17965883906010y8",
+      "gemeinde": "09374168",
+      "name": "Mühlackerstrasse",
+      "lat": 49.8029394,
+      "lng": 12.1525687,
+      "gx": -2,
+      "gy": -0.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "09374168-n17965888965241v5",
+      "gemeinde": "09374168",
+      "name": "Forellenstrasse",
+      "lat": 49.8052937,
+      "lng": 12.1516594,
+      "gx": -2.5,
+      "gy": -9.5,
+      "hidden": false,
+      "kind": "regular",
+      "review": false
+    },
+    {
+      "id": "09374168-n1796589166688qhf",
+      "gemeinde": "09374168",
+      "name": "Stadtquartier",
+      "lat": 49.8024079,
+      "lng": 12.1552657,
+      "gx": 6,
+      "gy": -1.5,
+      "hidden": false,
+      "kind": "uebernachtung",
+      "review": false
+    },
+    {
+      "id": "09374168-n17965892827394hi",
+      "gemeinde": "09374168",
+      "name": "Studio Nummer 2",
+      "lat": 49.8026564,
+      "lng": 12.1537261,
+      "gx": 0.5,
+      "gy": 0.5,
+      "hidden": false,
+      "kind": "uebernachtung",
+      "review": false
+    },
+    {
+      "id": "09374168-n1796589527669g46",
+      "gemeinde": "09374168",
+      "name": "Café Baumgärtl",
+      "lat": 49.801139,
+      "lng": 12.1564499,
+      "gx": 9,
+      "gy": 1.5,
+      "hidden": false,
+      "kind": "wirtshaus",
+      "review": false
     }
   ],
   "edges": [
@@ -3075,8 +3159,8 @@
       "type": "strasse",
       "name": "Gleissenthaler Strasse",
       "from": "09374168-n1788156081126",
-      "to": "09374168-n1788154725495",
-      "timeMin": 3,
+      "to": "09374168-n17965883906010y8",
+      "timeMin": 2,
       "accessible": true,
       "steep": false,
       "surface": "Asphalt",
@@ -3088,20 +3172,20 @@
           12.1510699
         ],
         [
-          49.8030043,
-          12.1510264
+          49.8030121,
+          12.1510881
         ],
         [
-          49.8029082,
-          12.1515521
+          49.8029256,
+          12.1515173
         ],
         [
-          49.802916,
-          12.152039
+          49.8029221,
+          12.1520376
         ],
         [
-          49.8029628,
-          12.1534766
+          49.8029394,
+          12.1525687
         ]
       ]
     },
@@ -3886,9 +3970,9 @@
       "id": "09374168-e1788290007012",
       "gemeinde": "09374168",
       "type": "strasse",
-      "name": "Forellenstrasse/Kiebitzweg",
+      "name": "Kiebitzweg",
       "from": "09374168-n1788289525034",
-      "to": "09374168-n1788289944786",
+      "to": "09374168-n17965888965241v5",
       "timeMin": 1,
       "accessible": true,
       "steep": false,
@@ -9544,6 +9628,458 @@
         [
           49.80191,
           12.14926
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796588413333xqx_0",
+      "gemeinde": "09374168",
+      "type": "weg",
+      "name": "",
+      "from": "09374168-n1788155708338",
+      "to": "09374168-n1796566534452jv2",
+      "timeMin": 2,
+      "accessible": false,
+      "steep": false,
+      "surface": "Schotter",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8019604,
+          12.1508199
+        ],
+        [
+          49.80216,
+          12.14961
+        ],
+        [
+          49.802137,
+          12.1490858
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e17965884133335kl_1",
+      "gemeinde": "09374168",
+      "type": "weg",
+      "name": "",
+      "from": "09374168-n1796566534452jv2",
+      "to": "09374168-n1796566534453meh",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": true,
+      "surface": "Schotter",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.802137,
+          12.1490858
+        ],
+        [
+          49.80191,
+          12.14926
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796588413334a10_2",
+      "gemeinde": "09374168",
+      "type": "weg",
+      "name": "",
+      "from": "09374168-n1796566534452jv2",
+      "to": "09374168-n17965665344530fx",
+      "timeMin": 2,
+      "accessible": false,
+      "steep": false,
+      "surface": "Schotter",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.802137,
+          12.1490858
+        ],
+        [
+          49.8017,
+          12.14812
+        ],
+        [
+          49.8013571,
+          12.147789
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796588413334ycm_3",
+      "gemeinde": "09374168",
+      "type": "weg",
+      "name": "",
+      "from": "09374168-n17965665344530fx",
+      "to": "09374168-n1796566534454x78",
+      "timeMin": 3,
+      "accessible": false,
+      "steep": true,
+      "surface": "Schotter",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8013571,
+          12.147789
+        ],
+        [
+          49.80113,
+          12.14749
+        ],
+        [
+          49.8006,
+          12.14799
+        ],
+        [
+          49.80009,
+          12.14734
+        ],
+        [
+          49.8000068,
+          12.1477541
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796588642494mw9",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Gleißenthaler Strasse",
+      "from": "09374168-n1788154725495",
+      "to": "09374168-n17965883906010y8",
+      "timeMin": 10,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "09374168-e1796588652966ktj",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "",
+      "from": "09374168-n1788154725495",
+      "to": "09374168-n17965883906010y8",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8029628,
+          12.1534766
+        ],
+        [
+          49.8029394,
+          12.1525687
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e179658869357331f",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Mühlackerstrasse",
+      "from": "09374168-n1796588323014d25",
+      "to": "09374168-n17965883906010y8",
+      "timeMin": 4,
+      "accessible": true,
+      "steep": true,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.804648,
+          12.1518552
+        ],
+        [
+          49.8040508,
+          12.1518177
+        ],
+        [
+          49.8037011,
+          12.1518928
+        ],
+        [
+          49.8034484,
+          12.1520014
+        ],
+        [
+          49.8032129,
+          12.1524185
+        ],
+        [
+          49.8029394,
+          12.1525687
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796588772262az0",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Mühlackerstrasse",
+      "from": "09374168-n1796588323014d25",
+      "to": "09374168-n1788289944786",
+      "timeMin": 2,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.804648,
+          12.1518552
+        ],
+        [
+          49.8046532,
+          12.1512812
+        ],
+        [
+          49.8048947,
+          12.1512893
+        ],
+        [
+          49.805078,
+          12.1513391
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796588833039j0r",
+      "gemeinde": "09374168",
+      "type": "weg",
+      "name": "Flaschweg",
+      "from": "09374168-n1796588323014d25",
+      "to": "09374168-n1796588341436b4t",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.804648,
+          12.1518552
+        ],
+        [
+          49.8048194,
+          12.1521851
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796588935990fue",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Forellenstrasse",
+      "from": "09374168-n1788289944786",
+      "to": "09374168-n17965888965241v5",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "09374168-e1796588982298uxx",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Erbendorfer Strasse",
+      "from": "09374168-n1796588341436b4t",
+      "to": "09374168-n17965888965241v5",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "09374168-e17965890227252je",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Erbendorfer Strasse",
+      "from": "09374168-n1796588341436b4t",
+      "to": "09374168-n1788152339000",
+      "timeMin": 5,
+      "accessible": true,
+      "steep": false,
+      "surface": "Asphalt",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8048194,
+          12.1521851
+        ],
+        [
+          49.804326,
+          12.1525285
+        ],
+        [
+          49.8038448,
+          12.1529227
+        ],
+        [
+          49.803393,
+          12.1535718
+        ],
+        [
+          49.8031956,
+          12.1538106
+        ],
+        [
+          49.8031091,
+          12.153887
+        ],
+        [
+          49.8030113,
+          12.1540882
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796589202802yud",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Stadtquartier",
+      "from": "09374168-n1788119726045",
+      "to": "09374168-n1796589166688qhf",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Pflaster",
+      "info": "",
+      "points": []
+    },
+    {
+      "id": "09374168-e1796589347705uk7",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Studio Nummer 2",
+      "from": "09374168-n1788154975568",
+      "to": "09374168-n17965892827394hi",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Pflaster",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8025672,
+          12.1538334
+        ],
+        [
+          49.8026512,
+          12.1537971
+        ],
+        [
+          49.8026564,
+          12.1537261
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e17965894071370cd",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Studio Nummer 2",
+      "from": "09374168-n1788154725495",
+      "to": "09374168-n17965892827394hi",
+      "timeMin": 1,
+      "accessible": false,
+      "steep": true,
+      "surface": "Pflaster",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.8029628,
+          12.1534766
+        ],
+        [
+          49.802781,
+          12.1535061
+        ],
+        [
+          49.8027568,
+          12.153722
+        ],
+        [
+          49.8026564,
+          12.1537261
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796589576851wox",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Café Baumgärtl",
+      "from": "09374168-n1796589527669g46",
+      "to": "09374168-n1788242245365",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Pflaster",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.801139,
+          12.1564499
+        ],
+        [
+          49.8011147,
+          12.1563748
+        ],
+        [
+          49.8015086,
+          12.1560676
+        ]
+      ]
+    },
+    {
+      "id": "09374168-e1796589634667zgf",
+      "gemeinde": "09374168",
+      "type": "strasse",
+      "name": "Café Baumgärtl",
+      "from": "09374168-n1796589527669g46",
+      "to": "09374168-n1788099475245",
+      "timeMin": 1,
+      "accessible": true,
+      "steep": false,
+      "surface": "Pflaster",
+      "info": "",
+      "points": [],
+      "geometry": [
+        [
+          49.801139,
+          12.1564499
+        ],
+        [
+          49.8006767,
+          12.1567503
+        ],
+        [
+          49.8006364,
+          12.1567463
         ]
       ]
     }
