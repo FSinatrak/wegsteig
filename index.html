@@ -4509,21 +4509,23 @@ function endPick(goBack, toPlan){
   stopFlash();
   renderMap();
   updateFabLabel();
-  if(back){ openSheet(); if(toPlan) scrollSheetToPlan(); }
+  if(back){ if(toPlan) resetSheetScroll(); openSheet(); }
 }
-// Menü ganz nach oben (Überschrift „Route planen“) scrollen. Mehrfach gesetzt, weil iOS Safari
-// eine Scrollposition während der Öffnen-Animation bzw. eines Nachschwingens überschreiben kann.
+// Menü ganz nach oben (Überschrift „Route planen“) setzen – EINMAL und BEVOR es sich öffnet.
+// iOS Safari: Wird die Scrollposition während der Öffnen-Animation gesetzt, zeigt der Bildschirm
+// noch die alte Stelle, während Antippen schon an der neuen landet. Darum hier: Scrollen kurz
+// abschalten, Position setzen, Neuzeichnen erzwingen, wieder einschalten.
 function blurActive(){
   const a = document.activeElement;
   if(a && a!==document.body && typeof a.blur==='function') a.blur();
 }
-function scrollSheetToPlan(){
+function resetSheetScroll(){
   const sheet = document.getElementById('routeSheet');
   blurActive();
-  const run = ()=>{ sheet.scrollTop = 0; };
-  run();
-  requestAnimationFrame(run);
-  [120, 320, 500].forEach(ms=>setTimeout(run, ms));
+  sheet.style.overflowY = 'hidden';
+  sheet.scrollTop = 0;
+  void sheet.offsetHeight; // Neuberechnung erzwingen
+  sheet.style.overflowY = '';
 }
 
 function chooseStart(id){
