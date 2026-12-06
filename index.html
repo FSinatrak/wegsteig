@@ -383,6 +383,7 @@
   .pick-done{background:#fff;color:var(--ink);border-radius:20px;padding:8px 14px;font-weight:700;font-size:14px;flex-shrink:0;}
   .pick-x{background:none;color:#fff;font-size:22px;line-height:1;padding:6px 8px;flex-shrink:0;}
   body.picking .fab, body.picking .map-hint, body.picking .route-corner, body.picking .path-info{display:none !important;}
+  body.showing .route-corner{display:none !important;}
 
   details.legend-details{margin-top:16px;}
   details.legend-details summary{
@@ -894,6 +895,10 @@
     animation:navPulse 1.4s ease-out infinite;
     pointer-events:none;
   }
+  .info-sel{
+    fill:none;stroke:var(--edit-select);stroke-width:33;
+    stroke-linecap:round;stroke-linejoin:round;opacity:0.45;pointer-events:none;
+  }
   .required-glow{
     fill:none;stroke:#ff9f00;stroke-width:19;
     stroke-linecap:round;stroke-linejoin:round;opacity:0.95;pointer-events:none;
@@ -1087,21 +1092,37 @@
     <div class="faq-body">
       <details open>
         <summary>Für wen ist die App gedacht?</summary>
-        <p>Du kennst Windischeschenbach und möchtest nicht die üblichen Hauptstraßen entlang laufen? Oder willst du dich einfach mal durch den Ort führen lassen? Dann ist diese App genau das richtige für dich.</p>
+        <p>Du kennst Windischeschenbach und möchtest nicht die üblichen Hauptstraßen entlang laufen? Oder willst du dich einfach mal durch den Ort führen lassen? Dann ist diese App genau das Richtige für dich.</p>
       </details>
       <details>
         <summary>Was kann die App?</summary>
-        <p>Du wirst beim Planen einer Route mindestens einen Weg oder Steig entlang laufen. Du kannst auch festlegen, ob du bestimmte Wege/Steige entlang laufen willst. Wie lange du brauchst, kannst du sofort ablesen oder auch selbst bestimmen.</p>
-        <p>Oder du lässt dich mit einer Rundtour einfach überraschen. Lege fest, wie lange du unterwegs sein willst und erforsche Windischeschenbachs Wege und Steige.</p>
+        <p>Tippe Start und Ziel auf der Karte an, und die App zeigt dir die schnellste Verbindung und bis zu zwei Alternativen. Du kannst festlegen, dass bestimmte Wege oder Steige dabei sein sollen, nur barrierefreie Wege nehmen oder Steige meiden. Wie lange du brauchst, siehst du sofort, oder du gibst selbst eine Wunschdauer vor.</p>
+        <p>Oder du lässt dich mit einer Rundtour überraschen: Lege fest, wie lange du unterwegs sein willst, und erforsche Windischeschenbachs Wege und Steige. Bei Wunschdauer und Rundtour ist immer mindestens ein Weg oder Steig dabei, und kein Abschnitt wird doppelt gelaufen.</p>
       </details>
       <details>
-        <summary>Warum sehe ich keine echte Karte?</summary>
-        <p>Die gibt es: Über den Knopf <b>Karte</b> links schaltest du jederzeit auf eine echte Karte (Webkarte bzw. Luftbild Bayern) um, über <b>Plan</b> wieder zurück. Die Routen sind in beiden Ansichten dieselben.</p>
-        <p>Der Plan wurde absichtlich in der Art einer U-Bahn Karte angelegt. Er ist nicht maßstäblich und es sind nur Straßen dargestellt, die relevant sind, um Wege oder Steige zu erreichen. Das macht das Ganze übersichtlicher. In offiziellen Karten sind oft die schönsten Wege gar nicht erfasst. In dieser App liegt der Schwerpunkt genau auf diesen Wegen und Steigen. Es gibt die Möglichkeit, auf Google-Maps umzuschalten, die geplante Route wird dort aber vermutlich ganz anders erscheinen, weil die hier erfassten Wege dort schlichtweg nicht vorhanden sind.</p>
+        <summary>Wie sorge ich dafür, dass ein bestimmter Weg dabei ist?</summary>
+        <p>Tippe den Weg auf der Karte an und setze in der Infokarte den Haken „Soll dabei sein“. Oder suche ihn unter „Route planen → Orte &amp; Wege“ und tippe dort auf „☆ dabei“.</p>
       </details>
       <details>
-        <summary>Warum soll ich nicht mit z.B. Google Maps navigieren?</summary>
-        <p>Aus o.g. Grund. Das Umschalten auf Google-Maps ist nur als letzter Ausweg implementiert. Wenn du dich verlaufen hast oder nicht mehr zurechtfindest, kannst du darauf zurückgreifen. Eine Rundtour an Google-Maps zu übernehmen macht überhaupt keinen Sinn. Du würdest auf dem kürzesten Weg zurück zum Startpunkt geführt werden.</p>
+        <summary>Wie navigiere ich?</summary>
+        <p>Sobald ein Start gewählt ist, tippst du auf <b>➤ Losgehen</b>. Ein Pfeil zeigt dir die Richtung und die Entfernung zum nächsten Punkt der Route, Punkt für Punkt bis ins Ziel. Lass dabei den Bildschirm eingeschaltet. Ist das Handy gesperrt, bestimmt es deinen Standort nicht mehr.</p>
+      </details>
+      <details>
+        <summary>Plan oder echte Karte?</summary>
+        <p>Über den Knopf <b>Karte</b> links schaltest du jederzeit auf eine echte Karte um (Webkarte bzw. Luftbild Bayern), über <b>Plan</b> wieder zurück. Die Routen sind in beiden Ansichten dieselben.</p>
+        <p>Der Plan ist absichtlich wie eine U-Bahn-Karte angelegt. Er ist nicht maßstäblich und zeigt nur die Straßen, die man braucht, um Wege und Steige zu erreichen. Das macht ihn übersichtlicher. In vielen offiziellen Karten fehlen gerade die schönsten Wege, und genau auf diesen Wegen und Steigen liegt hier der Schwerpunkt.</p>
+      </details>
+      <details>
+        <summary>Warum sehe ich nicht alle Punkte und Namen?</summary>
+        <p>Damit die Übersicht aufgeräumt bleibt, erscheinen einfache Wegpunkte erst, wenn du hineinzoomst. Ihre Namen kannst du über den Filter einblenden. Zoigl, Wirtshäuser, Übernachtungen und Sehenswürdigkeiten siehst du immer.</p>
+      </details>
+      <details>
+        <summary>Was bedeuten die Symbole?</summary>
+        <p>♿ barrierefrei · ▲ steil bzw. anspruchsvoll · ★ soll dabei sein · 🍺 Zoigl · 🍽️ Wirtshaus · 🛏️ Übernachtung · ⭐ Sehenswürdigkeit. Gestrichelte Linien sind Verbindungsstraßen.</p>
+      </details>
+      <details>
+        <summary>Warum soll ich nicht mit Google Maps navigieren?</summary>
+        <p>Viele der Wege hier kennt Google Maps gar nicht. Die App gibt deine Route zwar an Google Maps weiter, Google sucht sich zwischen den Punkten aber seine eigenen Wege, und bei langen Runden gehen Punkte verloren. Nutze lieber <b>Losgehen</b>. Google Maps ist nur als letzter Ausweg gedacht, wenn du dich verlaufen hast.</p>
       </details>
     </div>
   </div>
@@ -1798,6 +1819,9 @@ function renderMap(){
     const isRoute = highlightedEdgeIds.has(edge.id);
     const isRequired = isReqShown(edge.id);
 
+    // angetippter Weg (Infokarte offen): breiter blaugrauer Saum ganz unten
+    if(!editing && infoEdgeId===edge.id) svg.appendChild(el('path',{d, class:'info-sel'}));
+
     // Pflichtwege: orangefarbener Saum unter der Linie – unter dem Routen-Pink, damit er
     // als Rand sichtbar bleibt (bei laufender Navigation dezenter)
     if(isRequired && !editing){
@@ -2316,8 +2340,8 @@ function navLocksSelection(){
 }
 
 function handleNodeClickForRouting(nodeId){
-  if(pick){ // Auswahlmodus: nur die blinkenden Punkte zählen
-    if(pick.kind==='node' && pick.ids.has(nodeId)) pickNodeTapped(nodeId);
+  if(pick){ // Auswahlmodus Start/Ziel: jeder Punkt kann gewählt werden (die blinkenden sind nur Vorschläge)
+    if(pick.kind==='node') pickNodeTapped(nodeId);
     return;
   }
   if(navLocksSelection()) return;
@@ -2356,6 +2380,7 @@ function toggleRequiredEdge(edgeId){
 
 function resetRouteSelection(){
   if(pick) endPick(false);
+  clearShow();
   routeFromId = null; routeToId = null; requiredEdgeIds = new Set();
   document.getElementById('roundTrip').checked = false;
   document.getElementById('durationSelect').value = '';
@@ -3132,7 +3157,11 @@ function hideCornerCard(){
 // shows a small info card with everything known about a tapped path — this
 // is the place to surface any additional details added later, since the
 // underlying edge object can grow more fields without changing this function
+// Weg, dessen Infokarte gerade offen ist – wird auf der Karte blaugrau gesäumt
+let infoEdgeId = null;
 function showPathInfo(edge){
+  // eine andere Infokarte (Weg auf der Karte angetippt) beendet eine laufende "◎"-Anzeige
+  if(showCtx && showCtx.mode==='info' && !(showCtx.ids.length===1 && showCtx.ids[0]===edge.id)) clearShow();
   const box = document.getElementById('pathInfo');
   const typeLabel = { weg:'Weg', steig:'Steig', strasse:'Straße' }[edge.type] || edge.type;
   const meta = [];
@@ -3156,8 +3185,11 @@ function showPathInfo(edge){
     <div class="path-info-meta">${meta.join(' · ')}</div>
     ${infoText}`;
   box.style.display = 'block';
-  document.body.classList.add('pathinfo-open'); // Routenkarte oben rechts so lange ausblenden
-  document.getElementById('pathInfoClose').addEventListener('click', hidePathInfo);
+  document.body.classList.add('pathinfo-open');
+  if(infoEdgeId!==edge.id){ infoEdgeId = edge.id; renderMap(); } // Routenkarte oben rechts so lange ausblenden
+  document.getElementById('pathInfoClose').addEventListener('click', ()=>{
+    if(showCtx && showCtx.mode==='info') endShow(true); else hidePathInfo();
+  });
   const cb = document.getElementById('pathReq');
   if(cb) cb.addEventListener('change', ()=>{
     toggleRequiredEdge(edge.id);
@@ -3168,6 +3200,7 @@ function hidePathInfo(){
   const box = document.getElementById('pathInfo');
   if(box) box.style.display = 'none';
   document.body.classList.remove('pathinfo-open'); // Routenkarte (falls vorhanden) wieder zeigen
+  if(infoEdgeId){ infoEdgeId = null; renderMap(); }
 }
 
 // scales/scrolls the map so the currently highlighted route is fully visible,
@@ -3619,6 +3652,7 @@ document.getElementById('addEdge').addEventListener('click', ()=>{
 
 // ---------- route sheet (bottom popup) ----------
 function openSheet(){
+  clearShow();
   document.getElementById('sheetBackdrop').classList.add('open');
   document.getElementById('routeSheet').classList.add('open');
   refreshDurationLimit();
@@ -3702,6 +3736,7 @@ function syncNavZoomInput(){
 
 function enterEditingMode(){
   if(pick) endPick(false);
+  clearShow();
   if(capture.active) exitCapture(true);
   syncNavZoomInput();
   document.body.classList.add('editing');
@@ -3984,31 +4019,20 @@ function centerNodeInView(nodeId){
   });
 }
 
-function locateAndSetStart(){
+function locateAndSetStart(opts){
+  const keepSheet = !!(opts && opts.keepSheet); // aus dem Menü: nicht zur Karte wechseln
   if(!navigator.geolocation){
     showToast('Standortbestimmung wird von diesem Browser nicht unterstützt.');
     return;
   }
+  // Standort aus der laufenden Verfolgung sofort nutzen, wenn er frisch und genau genug ist
+  if(nav.pos && nav.posAt && Date.now() - nav.posAt <= LOCATE_MAX_AGE_MS && (nav.pos.acc || 999) <= LOCATE_MAX_ACC_M){
+    setStartFromPosition(nav.pos.lat, nav.pos.lng, keepSheet);
+    return;
+  }
   showToast('Standort wird ermittelt…');
   navigator.geolocation.getCurrentPosition(
-    (pos)=>{
-      const { latitude, longitude } = pos.coords;
-      const candidates = state.nodes.filter(n=>!n.hidden);
-      if(!candidates.length){ showToast('Keine Orte im Wegenetz vorhanden.'); return; }
-      let best=null, bestDist=Infinity;
-      candidates.forEach(n=>{
-        const d = haversine(latitude, longitude, n.lat, n.lng);
-        if(d<bestDist){ bestDist=d; best=n; }
-      });
-      routeFromId = best.id;
-      clearComputedRoute();
-      renderSelects();
-      updateFabLabel();
-      renderMap();
-      centerNodeInView(best.id);
-      const distText = bestDist<1000 ? Math.round(bestDist)+' m' : (bestDist/1000).toFixed(1)+' km';
-      showToast(`Start gesetzt: ${best.name} (${distText} entfernt)`);
-    },
+    (pos)=>{ setStartFromPosition(pos.coords.latitude, pos.coords.longitude, keepSheet); },
     (err)=>{
       let msg = 'Standort konnte nicht ermittelt werden.';
       if(err.code===1) msg = 'Standortzugriff wurde verweigert (z. B. in dieser eingebetteten Vorschau blockiert, oder in den Geräteeinstellungen nicht erlaubt).';
@@ -4019,7 +4043,26 @@ function locateAndSetStart(){
     { enableHighAccuracy:true, timeout:10000 }
   );
 }
-document.getElementById('locateMe').addEventListener('click', locateAndSetStart);
+const LOCATE_MAX_AGE_MS = 30000; // bekannter Standort höchstens 30 s alt …
+const LOCATE_MAX_ACC_M = 50;     // … und auf 50 m genau, sonst neu abfragen
+function setStartFromPosition(latitude, longitude, keepSheet){
+  const candidates = state.nodes.filter(n=>!n.hidden);
+  if(!candidates.length){ showToast('Keine Orte im Wegenetz vorhanden.'); return; }
+  let best=null, bestDist=Infinity;
+  candidates.forEach(n=>{
+    const d = haversine(latitude, longitude, n.lat, n.lng);
+    if(d<bestDist){ bestDist=d; best=n; }
+  });
+  routeFromId = best.id;
+  clearComputedRoute();
+  renderSelects();
+  updateFabLabel();
+  renderMap();
+  if(!keepSheet) centerNodeInView(best.id);
+  const distText = bestDist<1000 ? Math.round(bestDist)+' m' : (bestDist/1000).toFixed(1)+' km';
+  showToast(`Start gesetzt: ${best.name} (${distText} entfernt)`);
+}
+document.getElementById('locateMe').addEventListener('click', ()=>locateAndSetStart());
 
 // ---------- Rundtour / Wunschdauer: Bedienung ----------
 function computeTimedRoute(){
@@ -4156,7 +4199,7 @@ function renderRouteSummary(){
   let html = '';
   html += routeFromId
     ? `<div class="sum-row"><span class="sum-badge s">S</span><span class="sum-text">${nameOf(routeFromId)}</span><button class="sum-x" data-clear="start" title="Start entfernen">✕</button></div>`
-    : `<div class="sum-row"><span class="sum-badge s">S</span><span class="sum-text empty">Start: <a href="#" class="sum-link" data-go="map">auf der Karte antippen</a> oder <a href="#" class="sum-link" data-go="list">unten wählen</a></span></div>`;
+    : `<div class="sum-row"><span class="sum-badge s">S</span><span class="sum-text empty">Start: <a href="#" class="sum-link" data-go="gps">aktuellen Standort verwenden</a>, <a href="#" class="sum-link" data-go="map">auf der Karte antippen</a> oder <a href="#" class="sum-link" data-go="list">unten wählen</a></span></div>`;
   html += isRoundTrip()
     ? `<div class="sum-row"><span class="sum-badge z">Z</span><span class="sum-text">Ziel = Start <span style="color:var(--ink-soft);font-size:12px;">(Rundtour)</span></span></div>`
     : routeToId
@@ -4173,6 +4216,8 @@ function renderRouteSummary(){
   box.querySelectorAll('[data-clear="end"]').forEach(b=>b.addEventListener('click', ()=>setRouteEnd(routeToId)));
   box.querySelectorAll('[data-clear-edge]').forEach(b=>b.addEventListener('click', ()=>toggleRequiredEdge(b.getAttribute('data-clear-edge'))));
   // "auf der Karte antippen" -> Menü schließen; "unten wählen" -> zum Verzeichnis Orte scrollen
+  // "aktuellen Standort verwenden": wie der 📍-Knopf, aber das Menü bleibt offen
+  box.querySelectorAll('[data-go="gps"]').forEach(a=>a.addEventListener('click', ev=>{ ev.preventDefault(); locateAndSetStart({ keepSheet:true }); }));
   box.querySelectorAll('[data-go="map"]').forEach(a=>a.addEventListener('click', ev=>{ ev.preventDefault(); closeSheet(); }));
   box.querySelectorAll('[data-go="list"]').forEach(a=>a.addEventListener('click', ev=>{
     ev.preventDefault();
@@ -4326,16 +4371,54 @@ function dirPickTrail(ids){
               sel: new Set(ids.filter(id=>requiredEdgeIds.has(id))) });
 }
 
-function showNodesOnMap(ids){
+// "◎ Auf der Karte zeigen": blinkt, bis ✕ getippt wird; ✕ führt zurück zur vorherigen Ansicht.
+// Orte und mehrere Abschnitte: Hinweis oben mit ✕. Einzelner Abschnitt: Infokarte, deren ✕ zurückführt.
+let showCtx = null; // { kind, ids, name, mode:'banner'|'info', returnTo }
+function startShow(kind, ids, name){
+  const sheetOpen = document.getElementById('routeSheet').classList.contains('open');
+  if(pick) endPick(false);
+  clearShow();
+  const single = kind==='edge' && ids.length===1 ? state.edges.find(x=>x.id===ids[0]) : null;
+  showCtx = { kind, ids, name, mode: single ? 'info' : 'banner', returnTo: sheetOpen ? 'sheet' : null };
   closeSheet();
-  flashOnMap('node', ids); // blinkende Punkte sind immer sichtbar, auch bei aktivem Filter
-  fitItemsIntoView('node', ids);
+  if(single) showPathInfo(single);
+  else { hidePathInfo(); document.body.classList.add('showing'); renderShowBanner(); }
+  flashOnMap(kind, ids, true); // blinkende Punkte sind immer sichtbar, auch bei aktivem Filter
+  fitItemsIntoView(kind, ids);
+}
+function renderShowBanner(){
+  const b = document.getElementById('pickBanner');
+  const n = showCtx.ids.length;
+  const sub = showCtx.kind==='node' ? (n>1 ? n + ' Punkte blinken auf der Karte' : 'blinkt auf der Karte')
+                                    : n + ' Abschnitte blinken auf der Karte';
+  b.innerHTML = `<div class="pick-main"><div class="pick-title">Auf der Karte: ${escapeHtml(showCtx.name)}</div><div class="pick-sub">${sub}</div></div><button class="pick-x" data-pick="showclose" aria-label="Zurück">✕</button>`;
+  b.style.display = 'flex';
+}
+// ohne Rücksprung beenden (z. B. wenn etwas anderes geöffnet wird)
+function clearShow(){
+  if(!showCtx) return false;
+  const wasInfo = showCtx.mode==='info';
+  showCtx = null;
+  document.body.classList.remove('showing');
+  if(!pick) document.getElementById('pickBanner').style.display = 'none';
+  if(wasInfo){ const box = document.getElementById('pathInfo'); if(box) box.style.display = 'none'; document.body.classList.remove('pathinfo-open'); infoEdgeId = null; }
+  stopFlash();
+  renderMap();
+  return true;
+}
+function endShow(goBack){
+  if(!showCtx) return;
+  const back = goBack && showCtx.returnTo==='sheet';
+  clearShow();
+  if(back) openSheet();
+}
+function showNodesOnMap(ids){
+  const n = nodeById(ids[0]);
+  startShow('node', ids, n ? n.name : '');
 }
 function showEdgesOnMap(ids){
-  closeSheet();
-  if(ids.length===1){ const e = state.edges.find(x=>x.id===ids[0]); if(e) showPathInfo(e); }
-  flashOnMap('edge', ids);
-  fitItemsIntoView('edge', ids);
+  const e = state.edges.find(x=>x.id===ids[0]);
+  startShow('edge', ids, e ? edgeTitle(e) : '');
 }
 
 // Karte so zoomen/verschieben, dass alle angegebenen Knoten bzw. Verbindungen zu sehen sind
@@ -4391,8 +4474,8 @@ function fitItemsIntoView(kind, ids){
 }
 
 // ---------- Auswahlmodus: Start/Ziel bzw. Pflichtweg auf der Karte wählen ----------
-// Die Kandidaten blinken, oben steht ein Hinweis mit ✕. Nur die blinkenden Punkte/Abschnitte
-// reagieren auf Antippen. Nach der Wahl bzw. ✕ geht es zurück zur vorherigen Ansicht.
+// Die Kandidaten blinken, oben steht ein Hinweis mit ✕. Bei Start/Ziel kann jeder Punkt gewählt
+// werden, bei Pflichtwegen reagieren nur die blinkenden Abschnitte. Nach der Wahl bzw. ✕ geht es zurück zur vorherigen Ansicht.
 const PICK_EXACT_LIMIT = 6; // wie EXHAUSTIVE_LIMIT in forcedRoute
 let pick = null; // { kind:'node'|'edge', role:'start'|'end'|'req', ids:Set, sel:Set, name, edgeType, returnTo }
 
@@ -4404,6 +4487,7 @@ function isReqShown(id){
 
 function startPick(p){
   if(navLocksSelection()) return;
+  clearShow();
   const sheetOpen = document.getElementById('routeSheet').classList.contains('open');
   pick = { sel:new Set(), ...p, returnTo: sheetOpen ? 'sheet' : null };
   closeSheet();
@@ -4470,7 +4554,7 @@ function renderPickBanner(){
     const role = pick.role==='start' ? 'Start' : 'Ziel';
     const many = pick.ids.size > 1;
     title = many ? `Einen der Orte als ${role} wählen?` : `Als ${role} wählen?`;
-    sub = `${name} · ${many ? 'einen der blinkenden Punkte antippen' : 'zum Bestätigen den blinkenden Punkt antippen'}`;
+    sub = `${name} · zum Bestätigen einen Punkt wählen`;
   } else {
     if(pick.ids.size===1){
       const word = pick.edgeType==='steig' ? 'Steig' : 'Weg';
@@ -4490,7 +4574,9 @@ function renderPickBanner(){
 }
 document.getElementById('pickBanner').addEventListener('click', (ev)=>{
   const t = ev.target.closest('[data-pick]');
-  if(!t || !pick) return;
+  if(!t) return;
+  if(t.getAttribute('data-pick')==='showclose'){ endShow(true); return; }
+  if(!pick) return;
   if(t.getAttribute('data-pick')==='done'){ applyPickEdges(); endPick(true); }
   else endPick(true); // ✕: nichts ändern, zurück
 });
@@ -4554,6 +4640,7 @@ async function resetAll(){
     (p)=>{
       const c = p.coords;
       nav.pos = { lat:c.latitude, lng:c.longitude, acc:c.accuracy };
+      nav.posAt = Date.now();
       startLocationWatch(); // laufende Verfolgung (wieder) anstoßen
       centerOnUserOrExplain();
     },
@@ -4724,6 +4811,7 @@ function startNavigation(){
   if(!navigator.geolocation){ showToast('Standortbestimmung wird von diesem Browser nicht unterstützt.'); return; }
   startCompass(); // muss als Erstes im Tipp passieren (iOS)
   if(pick) endPick(false);
+  clearShow();
   nav.active = true;
   if(nav.headingSource!=='compass'){ nav.heading = null; nav.headingSource = null; } // bekannter Standort/Kompass bleibt erhalten
   nav.targets = []; nav.mode = null; nav.idx = 0;
@@ -4757,6 +4845,7 @@ function stopNavigation(){
 function onNavPosition(p){
   const c = p.coords;
   nav.pos = { lat:c.latitude, lng:c.longitude, acc:c.accuracy };
+  nav.posAt = Date.now();
   if(capture.active) captureOnPosition();
   // ohne Kompass: Gehrichtung aus GPS nehmen, sobald man sich bewegt
   if(nav.headingSource!=='compass' && Number.isFinite(c.heading) && c.speed > 0.6){
@@ -5015,7 +5104,7 @@ function updateSmallMapCentering(){
   const r = document.getElementById('map').getBoundingClientRect();
   if(!r.width) return;
   // im Auswahlmodus zusätzlich Platz für den Hinweis oben, damit auch Punkte am Kartenrand frei liegen
-  const padTop = Math.max(MAP_PAD_TOP + (pick ? 150 : 0), Math.round((wrap.clientHeight - r.height)/2));
+  const padTop = Math.max(MAP_PAD_TOP + ((pick || (showCtx && showCtx.mode==='banner')) ? 150 : 0), Math.round((wrap.clientHeight - r.height)/2));
   const padLeft = Math.max(0, Math.round((wrap.clientWidth - r.width)/2));
   wrap.style.paddingTop = padTop + 'px';
   wrap.style.paddingLeft = padLeft ? padLeft + 'px' : '';
@@ -5216,6 +5305,7 @@ function renderGeo(){
     const exact = !!edge.geometry;        // ohne Verlauf: gerade Linie, etwas blasser
     const isRoute = highlightedEdgeIds.has(edge.id);
     const isReq = isReqShown(edge.id);
+    if(infoEdgeId===edge.id) L.polyline(ll, { ...round, color:'#3b6e8c', weight:28, opacity:0.45 }).addTo(net);
     if(isReq) L.polyline(ll, { ...round, color:'#ff9f00', weight: isRoute ? 20 : 16, opacity: nav.active ? 0.4 : 0.9 }).addTo(net);
     if(isRoute) L.polyline(ll, { ...round, color:'#e6007a', weight:13, opacity:0.6 }).addTo(net);
     if(edge.type==='strasse'){
@@ -5748,6 +5838,7 @@ function enterCapture(){
   if(editing){ showToast('Bitte zuerst die Redaktion verlassen.'); return; }
   if(!initGeo()) return;
   if(pick) endPick(false);
+  clearShow();
   setCaptureAppIdentity(true);
   try{ localStorage.setItem(CAP_FLAG_KEY, '1'); }catch(e){}
   if(nav.active) stopNavigation();
