@@ -182,7 +182,12 @@
   .filter-row input{width:18px;height:18px;margin:0;}
   .filter-note{font-size:11.5px;color:var(--ink-soft);}
   #zoomFitRoute{font-size:19px;color:var(--accent);border-color:var(--accent);}
-  #locateMe{font-size:19px;}
+  #locateMe{font-size:17px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;}
+  /* kleine Beschriftung unter einem Symbol (z. B. 📍 START) */
+  .btn-lbl{
+    font-family:'Barlow Semi Condensed',sans-serif;font-size:10px;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.2px;margin-top:2px;line-height:1;
+  }
 
   .route-corner{
     position:fixed;
@@ -650,7 +655,7 @@
   /* helle Kopie des Knopfs, damit sein Symbol im Overlay gut erkennbar ist */
   .help-copy{
     position:absolute;pointer-events:none;
-    display:flex;align-items:center;justify-content:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
     background:var(--panel);color:var(--ink);border-radius:10px;
   }
   .help-label{
@@ -1288,7 +1293,7 @@
   <button id="baseToggle" title="Luftbild anzeigen" style="display:none;">🛰</button>
   <button id="filterBtn" title="Kartenfilter"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   <button id="navStart" title="Live-Navigation starten" style="display:none;">➤</button>
-  <button id="locateMe" title="Meinen Standort als Start verwenden">📍</button>
+  <button id="locateMe" title="Meinen Standort als Start verwenden"><span>📍</span><span class="btn-lbl">Start</span></button>
   <button id="zoomIn" title="Vergrößern">+</button>
   <button id="zoomOut" title="Verkleinern">−</button>
   <button id="zoomFitRoute" title="Gesamte Route anzeigen" style="display:none;">⛶</button>
@@ -5222,7 +5227,7 @@ const HELP_ITEMS = [
   { id:'baseToggle',   title:'Luftbild',          text:'Karte oder Luftbild als Hintergrund' },
   { id:'filterBtn',    title:'Filter',            text:'Orte und Beschriftungen ein- oder ausblenden' },
   { id:'navStart',     title:'Losgehen',          text:'Live-Navigation zum Start bzw. entlang der Route' },
-  { id:'locateMe',     title:'Mein Standort',     text:'Nächsten Punkt bei dir als Start wählen' },
+  { id:'locateMe',     title:'Start bei mir',     text:'Nächsten Punkt bei dir als Start wählen' },
   { id:'zoomIn',       title:'Vergrößern',        text:'' },
   { id:'zoomOut',      title:'Verkleinern',       text:'' },
   { id:'zoomFitRoute', title:'Ganze Route',       text:'Berechnete Route komplett zeigen' },
