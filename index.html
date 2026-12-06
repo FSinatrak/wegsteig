@@ -4497,7 +4497,9 @@ function startPick(p){
   renderPickBanner();
   fitItemsIntoView(p.kind, [...p.ids]);
 }
-function endPick(goBack){
+// toPlan: nach einer Auswahl im Menü nach oben zur Zusammenfassung scrollen
+// (✕ lässt die Scrollposition, damit man dort weitermacht, wo man war)
+function endPick(goBack, toPlan){
   if(!pick) return;
   const back = goBack && pick.returnTo==='sheet';
   pick = null;
@@ -4506,7 +4508,19 @@ function endPick(goBack){
   stopFlash();
   renderMap();
   updateFabLabel();
-  if(back) openSheet();
+  if(back){ openSheet(); if(toPlan) scrollSheetToPlan(); }
+}
+// Menü so scrollen, dass „Route berechnen“ das Letzte ist, was unten zu sehen ist
+function scrollSheetToPlan(){
+  const sheet = document.getElementById('routeSheet');
+  const run = ()=>{
+    const btn = document.getElementById('calcRoute');
+    const top = sheet.scrollTop + btn.getBoundingClientRect().bottom + 14 - sheet.getBoundingClientRect().bottom;
+    sheet.scrollTop = Math.max(0, top);
+  };
+  run();
+  requestAnimationFrame(run);
+  setTimeout(run, 200); // falls sich der Hinweis zur Dauer noch ändert
 }
 
 function chooseStart(id){
@@ -4523,7 +4537,7 @@ function chooseEnd(id){
 function pickNodeTapped(id){
   const role = pick.role;
   if(role==='start') chooseStart(id); else chooseEnd(id);
-  endPick(true);
+  endPick(true, true);
 }
 function applyPickEdges(){
   let changed = false;
@@ -4537,7 +4551,7 @@ function pickEdgeTapped(id){
   if(pick.ids.size===1){
     pick.sel = new Set([id]);
     applyPickEdges();
-    endPick(true);
+    endPick(true, true);
     return;
   }
   if(pick.sel.has(id)) pick.sel.delete(id); else pick.sel.add(id);
@@ -4577,7 +4591,7 @@ document.getElementById('pickBanner').addEventListener('click', (ev)=>{
   if(!t) return;
   if(t.getAttribute('data-pick')==='showclose'){ endShow(true); return; }
   if(!pick) return;
-  if(t.getAttribute('data-pick')==='done'){ applyPickEdges(); endPick(true); }
+  if(t.getAttribute('data-pick')==='done'){ applyPickEdges(); endPick(true, true); }
   else endPick(true); // ✕: nichts ändern, zurück
 });
 
