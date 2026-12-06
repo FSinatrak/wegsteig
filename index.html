@@ -3050,6 +3050,7 @@ function renderRouteOptions(routes, diag){
     return;
   }
   fab.classList.add('has-route');
+  hidePathInfo(); // neue Route: Routenkarte mit „Losgehen“ muss sichtbar sein
   updateFabLabel(); // Beschriftung: "Route ändern"
   selectedRouteIdx = 0;
   highlightedEdgeIds = new Set(routes[0].edges.map(e=>e.id));
@@ -3653,6 +3654,7 @@ document.getElementById('addEdge').addEventListener('click', ()=>{
 // ---------- route sheet (bottom popup) ----------
 function openSheet(){
   clearShow();
+  hidePathInfo(); // Infokarte schließen, sonst bleibt die Routenkarte („Losgehen“) später verdeckt
   document.getElementById('sheetBackdrop').classList.add('open');
   document.getElementById('routeSheet').classList.add('open');
   refreshDurationLimit();
@@ -3662,6 +3664,7 @@ function closeSheet(){
   document.getElementById('routeSheet').classList.remove('open');
 }
 document.getElementById('openSheet').addEventListener('click', ()=>{
+  hidePathInfo(); // auch bei direkter Berechnung ohne Menü
   if(currentRoutes.length){
     openSheet(); // "Route ändern": zurück ins Planungsmenü
   } else if(selectionComplete()){
