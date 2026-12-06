@@ -180,6 +180,7 @@
     font-size:14px;color:var(--ink);margin:0;padding:5px 0;cursor:pointer;
   }
   .filter-row input{width:18px;height:18px;margin:0;}
+  .filter-note{font-size:11.5px;color:var(--ink-soft);}
   #zoomFitRoute{font-size:19px;color:var(--accent);border-color:var(--accent);}
   #locateMe{font-size:19px;}
 
@@ -208,9 +209,10 @@
     border-radius:10px;
     padding:10px 12px;
     min-width:180px;
-    max-width:250px;
+    max-width:min(380px, calc(100vw - 28px)); /* Routenkarte ist währenddessen ausgeblendet */
     box-shadow:0 4px 14px rgba(0,0,0,0.18);
   }
+  body.pathinfo-open .route-corner{display:none !important;}
   .path-info-head{
     display:flex;
     justify-content:space-between;
@@ -234,7 +236,19 @@
     padding-top:6px;
     margin-top:4px;
     white-space:pre-wrap;
+    max-height:40vh;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
   }
+  .path-req{
+    display:flex;align-items:center;gap:8px;
+    margin:7px 0 4px 0;padding:7px 9px;
+    border:1px solid var(--hairline);border-radius:8px;background:var(--paper);
+    font-family:inherit;text-transform:none;letter-spacing:0;
+    font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;
+  }
+  .path-req input{width:18px;height:18px;margin:0;accent-color:#ff9f00;}
+  .path-req.disabled{opacity:0.5;cursor:default;}
   .route-corner-head{
     display:flex;
     justify-content:space-between;
@@ -356,6 +370,20 @@
   .dir-btn.on-p{background:#ff9f00;border-color:#ff9f00;color:#fff;}
   .dir-empty{color:var(--ink-soft);font-style:italic;font-size:13px;padding:8px 0;}
 
+  /* Auswahlmodus: Hinweis oben (Start/Ziel bzw. Pflichtweg auf der Karte wählen) */
+  .pick-banner{
+    position:fixed;top:58px;left:12px;right:12px;max-width:460px;margin:0 auto;z-index:47;
+    background:var(--ink);color:#fff;border-radius:12px;padding:10px 10px 10px 14px;
+    display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,0.28);
+  }
+  .pick-main{flex:1;min-width:0;}
+  .pick-title{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:18px;line-height:1.2;}
+  .pick-sub{font-size:12.5px;opacity:0.85;margin-top:2px;line-height:1.35;}
+  .pick-warn{font-size:12px;color:#ffcf8a;margin-top:4px;line-height:1.35;}
+  .pick-done{background:#fff;color:var(--ink);border-radius:20px;padding:8px 14px;font-weight:700;font-size:14px;flex-shrink:0;}
+  .pick-x{background:none;color:#fff;font-size:22px;line-height:1;padding:6px 8px;flex-shrink:0;}
+  body.picking .fab, body.picking .map-hint, body.picking .route-corner, body.picking .path-info{display:none !important;}
+
   details.legend-details{margin-top:16px;}
   details.legend-details summary{
     cursor:pointer;
@@ -429,6 +457,11 @@
   }
   .result ol{margin:6px 0 0 0;padding-left:18px;}
   .result li{margin-bottom:4px;}
+  .route-steps{list-style:none;margin:6px 0 0 0;padding:0;}
+  .route-steps li{display:flex;align-items:center;gap:8px;margin:0;padding:3px 0;font-size:13.5px;}
+  .step-swatch{width:18px;height:5px;border-radius:3px;flex-shrink:0;}
+  .step-swatch.dashed{height:0;border-radius:0;border-top:2px dashed var(--strasse-line);}
+  .step-marks{color:var(--ink-soft);font-size:12px;}
   .warn{color:var(--accent);font-size:12px;margin-top:6px;}
   .route-option{
     background:var(--paper);
@@ -479,6 +512,7 @@
     fill:var(--ink);
   }
   svg.hide-labels .map-label{display:none;}
+  svg.hide-reg .reg-node{display:none;}
   .edge-time{
     font-family:'IBM Plex Mono',monospace;
     font-size:10.5px;
@@ -951,6 +985,7 @@
   }
   .geo-label.keep{font-weight:700;}
   .geo-hide-labels .geo-label:not(.keep){display:none;}
+  .geo-hide-reg .geo-reg{display:none !important;}
   .geo-pulse{position:absolute;inset:-9px;border:3px solid var(--route-highlight);border-radius:50%;
     animation:navPulse 1.4s ease-out infinite;pointer-events:none;}
   .geo-flash-ring{position:absolute;inset:-9px;border:4px solid #ff9f00;border-radius:50%;
@@ -1209,6 +1244,7 @@
 </div>
 
 <div class="map-hint" id="mapHint" style="display:none;"></div>
+<div class="pick-banner" id="pickBanner" style="display:none;" role="status"></div>
 <div class="route-corner" id="routeCorner" style="display:none;"></div>
 <div class="path-info" id="pathInfo" style="display:none;"></div>
 <div class="filter-panel" id="filterPanel" style="display:none;">
@@ -1259,7 +1295,7 @@
     <h2>Route planen</h2>
     <button class="sheet-close" id="closeSheet">✕</button>
   </div>
-  <div class="hint">Start und Ziel auf der Karte antippen, Wege/Steige antippen, um sie als Pflichtabschnitt (★) einzuplanen. Oder unten unter „Orte &amp; Wege“ suchen und dort auswählen.</div>
+  <div class="hint">Start und Ziel auf der Karte antippen. Einen Weg/Steig antippen und „Soll dabei sein“ wählen, um ihn als Pflichtabschnitt (★) einzuplanen. Oder unten unter „Orte &amp; Wege“ suchen und dort auswählen.</div>
   <div id="routeSummary" class="route-summary"></div>
   <div class="plan-extra">
     <div class="checkrow"><input type="checkbox" id="roundTrip"><label for="roundTrip" style="margin:0;font-family:inherit;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)">Rundtour (zurück zum Start)</label></div>
@@ -1440,26 +1476,32 @@ function nodeKindIcon(n){
 }
 // ---------- Kartenfilter in der Benutzeransicht ----------
 const VIEW_FILTER_KEY = 'wegsteig-v2-view-filter';
+// Namen regulärer Knoten sind bei jedem Start aus (Einschalten gilt nur bis zum nächsten Start)
 function defaultViewFilter(){
   const kinds = {}; Object.keys(NODE_KINDS).forEach(k=>kinds[k]=true);
-  return { kinds, nodeNames:true, edgeNames:true };
+  return { kinds, nodeNames:false, edgeNames:true };
 }
 let viewFilter = defaultViewFilter();
 try{
   const saved = JSON.parse(localStorage.getItem(VIEW_FILTER_KEY) || 'null');
   if(saved && typeof saved==='object'){
     Object.keys(NODE_KINDS).forEach(k=>{ if(saved.kinds && typeof saved.kinds[k]==='boolean') viewFilter.kinds[k]=saved.kinds[k]; });
-    if(typeof saved.nodeNames==='boolean') viewFilter.nodeNames = saved.nodeNames;
+    // nodeNames wird absichtlich NICHT übernommen
     if(typeof saved.edgeNames==='boolean') viewFilter.edgeNames = saved.edgeNames;
   }
 }catch(e){ /* kein Speicher verfügbar: Standard verwenden */ }
 function saveViewFilter(){ try{ localStorage.setItem(VIEW_FILTER_KEY, JSON.stringify(viewFilter)); }catch(e){} }
+// Filterknopf dunkel = es ist etwas ausgeblendet, das sonst zu sehen wäre (Knotennamen aus ist der Normalfall)
 function viewFilterActive(){
-  return !viewFilter.nodeNames || !viewFilter.edgeNames || Object.values(viewFilter.kinds).some(v=>!v);
+  return !viewFilter.edgeNames || Object.values(viewFilter.kinds).some(v=>!v);
 }
-// Start, Ziel und aktuelles Navigationsziel bleiben immer sichtbar
+// Reguläre Knoten erscheinen erst ab dieser Zoomstufe (Plan) bzw. Kartenzoom (genaue Karte)
+const REG_NODE_ZOOM = 0.8;
+const GEO_REG_MIN_ZOOM = 16;
+// Start, Ziel, aktuelles Navigationsziel und blinkende Punkte bleiben immer sichtbar
 function nodePassesViewFilter(n, navTargetId){
   if(n.id===routeFromId || n.id===routeToId || n.id===navTargetId) return true;
+  if(isFlashed('node', n.id)) return true;
   return viewFilter.kinds[NODE_KINDS[n.kind] ? n.kind : 'regular'] !== false;
 }
 
@@ -1754,7 +1796,7 @@ function renderMap(){
     const segs = buildSegments(realPts);
     const d = segsToPath(segs);
     const isRoute = highlightedEdgeIds.has(edge.id);
-    const isRequired = requiredEdgeIds.has(edge.id);
+    const isRequired = isReqShown(edge.id);
 
     // Pflichtwege: orangefarbener Saum unter der Linie – unter dem Routen-Pink, damit er
     // als Rand sichtbar bleibt (bei laufender Navigation dezenter)
@@ -1826,14 +1868,11 @@ function renderMap(){
       });
       svg.appendChild(hit);
     } else if(edge.type!=='strasse'){
-      if(flashTarget && flashTarget.type==='edge' && flashTarget.id===edge.id){
+      if(isFlashed('edge', edge.id)){
         svg.appendChild(el('path',{d, class:'flash-edge'}));
       }
       const hit = el('path',{d, 'data-edge-id':edge.id, fill:'none', stroke:'transparent', 'stroke-width':18, 'stroke-linecap':'round', 'stroke-linejoin':'round', style:'cursor:pointer;'});
-      hit.addEventListener('click', ()=>{
-        if(!nav.active) toggleRequiredEdge(edge.id); // während der Navigation nur Infos zeigen
-        showPathInfo(edge);
-      });
+      hit.addEventListener('click', ()=> onMapEdgeTap(edge)); // Antippen = Infokarte (★ per Haken darin)
       svg.appendChild(hit);
     }
 
@@ -1881,7 +1920,7 @@ function renderMap(){
   const navTargetId = (!editing && nav.active && !nav.done) ? nav.targets[nav.idx] : null;
   const markGroups = [];
   state.nodes.forEach(n=>{
-    if(!editing && flashTarget && flashTarget.type==='node' && flashTarget.id===n.id){
+    if(!editing && isFlashed('node', n.id)){
       const fp = pos[n.id];
       svg.appendChild(el('circle',{cx:fp.x, cy:fp.y, r:16, class:'flash-ring'}));
       svg.appendChild(el('circle',{cx:fp.x, cy:fp.y, r:16, class:'flash-ring flash-ring-2'}));
@@ -1895,6 +1934,9 @@ function renderMap(){
     if(!editing && !nodePassesViewFilter(n, navTargetId)) return; // per Filter ausgeblendet
     const p = pos[n.id];
     const g = el('g',{});
+    // reguläre Knoten: in der Übersicht (weit herausgezoomt) per CSS-Klasse ausgeblendet
+    if(!editing && !nodeKindIcon(n) && n.id!==routeFromId && n.id!==routeToId
+       && n.id!==navTargetId && !isFlashed('node', n.id)) g.setAttribute('class', 'reg-node');
     let cls = 'node-circle';
     if(editing) cls += ' editable';
     if(n.hidden) cls += ' node-hidden-marker';
@@ -1976,15 +2018,18 @@ function renderMap(){
 
 let lastMapGeom = null;
 // "Auf der Karte zeigen": Knoten oder Weg blinkt ein paar Sekunden
-let flashTarget = null; // { type:'node'|'edge', id }
+// (auch mehrere gleichzeitig, z. B. alle gleichnamigen Orte; im Auswahlmodus dauerhaft)
+let flashTarget = null; // { type:'node'|'edge', ids:Set }
 let flashTimer = null;
 const FLASH_MS = 4000;
-function flashOnMap(type, id){
-  flashTarget = { type, id };
+function isFlashed(type, id){ return !!flashTarget && flashTarget.type===type && flashTarget.ids.has(id); }
+function flashOnMap(type, ids, persistent){
+  flashTarget = { type, ids: new Set([].concat(ids)) };
   clearTimeout(flashTimer);
   renderMap();
-  flashTimer = setTimeout(()=>{ flashTarget = null; renderMap(); }, FLASH_MS);
+  if(!persistent) flashTimer = setTimeout(()=>{ flashTarget = null; renderMap(); }, FLASH_MS);
 }
+function stopFlash(){ clearTimeout(flashTimer); flashTimer = null; flashTarget = null; }
 const USER_MARKER_MAX_M = 2000;
 
 // bestimmt, wo der eigene Standort auf der Schemakarte liegt (in Pixeln)
@@ -2271,6 +2316,10 @@ function navLocksSelection(){
 }
 
 function handleNodeClickForRouting(nodeId){
+  if(pick){ // Auswahlmodus: nur die blinkenden Punkte zählen
+    if(pick.kind==='node' && pick.ids.has(nodeId)) pickNodeTapped(nodeId);
+    return;
+  }
   if(navLocksSelection()) return;
   if(isRoundTrip()){
     // Rundtour: es gibt nur einen Punkt – Antippen setzt den Start (nochmal = abwählen)
@@ -2306,6 +2355,7 @@ function toggleRequiredEdge(edgeId){
 }
 
 function resetRouteSelection(){
+  if(pick) endPick(false);
   routeFromId = null; routeToId = null; requiredEdgeIds = new Set();
   document.getElementById('roundTrip').checked = false;
   document.getElementById('durationSelect').value = '';
@@ -2347,7 +2397,7 @@ function updateFabLabel(){
   text = currentRoutes.length ? 'Route ändern' : 'Route planen'; // Route fertig -> zurück ins Planungsmenü
   if(!routeFromId) hintText = 'Startpunkt auf der Karte antippen';
   else if(!routeToId && !isRoundTrip()) hintText = 'Zielpunkt auf der Karte antippen';
-  else hintText = 'Optional Wege/Steige antippen';
+  else hintText = 'Optional: Weg antippen und „Soll dabei sein“ wählen';
   if(textEl) textEl.textContent = text;
   if(hint){
     // Hinweis endet jeweils mit "oder ↓" – zeigt auf den Knopf "Route planen" darunter
@@ -2929,15 +2979,27 @@ function routeLabel(r, idx){
 function renderRouteResultCards(){
   const box = document.getElementById('routeResult');
   const cards = currentRoutes.map((r, idx)=>{
-    const steps = r.edges.map(e=>{
-      const a=nodeById(e.from), b=nodeById(e.to);
-      return `<li>${e.name || (e.type==='strasse'?'Verbindungsstraße':'Weg')}: ${a.name} → ${b.name} <em>(${e.timeMin} min${e.accessible?', ♿':''}${e.steep?', ▲ steil':''})</em></li>`;
+    // nur die benutzten Weg-/Straßennamen, aufeinanderfolgende gleichnamige Abschnitte zusammengefasst
+    const items = [];
+    r.edges.forEach(e=>{
+      const street = e.type==='strasse';
+      const title = e.name || (street ? 'Verbindungsstraße' : (EDGE_TYPE_LABEL[e.type] || 'Weg'));
+      const last = items[items.length-1];
+      if(last && last.title===title && last.street===street) last.edges.push(e);
+      else items.push({ title, street, edges:[e] });
+    });
+    const steps = items.map(it=>{
+      const marks = [it.edges.every(e=>e.accessible) ? '♿' : '', it.edges.some(e=>e.steep) ? '▲' : '',
+                     it.edges.some(e=>requiredEdgeIds.has(e.id)) ? '★' : ''].filter(Boolean).join(' ');
+      const swatch = it.street ? '<span class="step-swatch dashed"></span>'
+                               : `<span class="step-swatch" style="background:${lineColorFor(it.edges[0].name || it.edges[0].id)}"></span>`;
+      return `<li>${swatch}<span>${escapeHtml(it.title)}</span>${marks ? `<span class="step-marks">${marks}</span>` : ''}</li>`;
     }).join('');
     const label = routeLabel(r, idx);
     const trailNote = r.timed && r.trailMin ? `<div class="hint" style="margin:2px 0 4px 0;">davon ca. ${r.trailMin} Min auf Wegen und Steigen</div>` : '';
     return `<div class="route-option${idx===selectedRouteIdx?' active':''}" data-idx="${idx}">
       <div class="route-option-head"><span>${label}</span><span>${r.totalMin} Min</span></div>${trailNote}
-      <ol>${steps}</ol>
+      <ul class="route-steps">${steps}</ul>
     </div>`;
   }).join('');
   const note = currentRoutes.length===1 ? '<div class="hint" style="margin-top:8px;">Keine alternative Route gefunden.</div>' : '';
@@ -3079,22 +3141,33 @@ function showPathInfo(edge){
   if(edge.surface) meta.push(edge.surface);
   if(edge.accessible) meta.push('♿ barrierefrei');
   if(edge.steep) meta.push('▲ steil');
-  if(requiredEdgeIds.has(edge.id)) meta.push('★ muss dabei sein');
   const title = edge.name || typeLabel;
   const infoText = edge.info ? `<div class="path-info-text">${edge.info.replace(/</g,'&lt;')}</div>` : '';
+  // Haken oben, damit er auch bei längeren Texten (später z. B. Geschichten) sofort erreichbar bleibt
+  const reqRow = edge.type!=='strasse'
+    ? `<label class="path-req${nav.active ? ' disabled' : ''}"><input type="checkbox" id="pathReq" ${requiredEdgeIds.has(edge.id) ? 'checked' : ''} ${nav.active ? 'disabled' : ''}> ★ Soll dabei sein</label>`
+    : '';
   box.innerHTML = `
     <div class="path-info-head">
-      <span>${title}</span>
+      <span>${escapeHtml(title)}</span>
       <button class="corner-close" id="pathInfoClose">✕</button>
     </div>
+    ${reqRow}
     <div class="path-info-meta">${meta.join(' · ')}</div>
     ${infoText}`;
   box.style.display = 'block';
+  document.body.classList.add('pathinfo-open'); // Routenkarte oben rechts so lange ausblenden
   document.getElementById('pathInfoClose').addEventListener('click', hidePathInfo);
+  const cb = document.getElementById('pathReq');
+  if(cb) cb.addEventListener('change', ()=>{
+    toggleRequiredEdge(edge.id);
+    cb.checked = requiredEdgeIds.has(edge.id); // falls gesperrt (Navigation), Haken zurücksetzen
+  });
 }
 function hidePathInfo(){
   const box = document.getElementById('pathInfo');
   if(box) box.style.display = 'none';
+  document.body.classList.remove('pathinfo-open'); // Routenkarte (falls vorhanden) wieder zeigen
 }
 
 // scales/scrolls the map so the currently highlighted route is fully visible,
@@ -3628,6 +3701,7 @@ function syncNavZoomInput(){
 }
 
 function enterEditingMode(){
+  if(pick) endPick(false);
   if(capture.active) exitCapture(true);
   syncNavZoomInput();
   document.body.classList.add('editing');
@@ -3813,6 +3887,7 @@ function applyMapZoom(){
 function updateLabelVisibility(){
   const svg = document.getElementById('map');
   svg.classList.toggle('hide-labels', !editing && mapZoom < LABEL_ZOOM_THRESHOLD);
+  svg.classList.toggle('hide-reg', !editing && mapZoom < REG_NODE_ZOOM);
 }
 
 // changes the zoom level while keeping whatever content point is currently
@@ -4146,88 +4221,287 @@ function renderDirectory(){
   const q = document.getElementById('dirSearch').value.trim().toLowerCase();
   let html = '';
   if(dirTab==='orte'){
-    // Orte: sichtbare Knoten, nach Art und Name sortiert; darunter die anliegenden Wege (hilft bei gleichnamigen Orten)
-    const nodes = state.nodes.filter(n=>!n.hidden && (!q || n.name.toLowerCase().includes(q))
-                                     && (dirKindFilter.size===0 || dirKindFilter.has(n.kind||'regular')))
-      .sort((a,b)=> (KIND_ORDER.indexOf(a.kind||'regular') - KIND_ORDER.indexOf(b.kind||'regular')) || a.name.localeCompare(b.name,'de'));
-    nodes.forEach(n=>{
-      const ic = nodeKindIcon(n);
-      const trails = [...new Set(state.edges.filter(e=>(e.from===n.id||e.to===n.id) && e.type!=='strasse' && e.name).map(e=>e.name))];
-      const kindLabel = n.kind && n.kind!=='regular' ? NODE_KINDS[n.kind].label : '';
-      const sub = [kindLabel, trails.length ? 'an: '+trails.join(', ') : ''].filter(Boolean).join(' · ');
+    // Orte: sichtbare Knoten, gleichnamige zu einem Eintrag zusammengefasst (unsichtbare zählen nicht)
+    const groups = new Map();
+    state.nodes.forEach(n=>{
+      if(n.hidden) return;
+      if(!groups.has(n.name)) groups.set(n.name, []);
+      groups.get(n.name).push(n);
+    });
+    const kindRank = g => Math.min(...g.map(n=>KIND_ORDER.indexOf(n.kind||'regular')));
+    const entries = [...groups.values()]
+      .filter(g=> (!q || g[0].name.toLowerCase().includes(q))
+                  && (dirKindFilter.size===0 || g.some(n=>dirKindFilter.has(n.kind||'regular'))))
+      .sort((a,b)=> (kindRank(a) - kindRank(b)) || a[0].name.localeCompare(b[0].name,'de'));
+    entries.forEach(g=>{
+      const ids = g.map(n=>n.id);
+      const kinds = KIND_ORDER.filter(k=>k!=='regular' && g.some(n=>(n.kind||'regular')===k));
+      const icons = kinds.map(k=>NODE_KINDS[k].icon).join('');
+      const kindLabel = kinds.map(k=>NODE_KINDS[k].label).join(' + ');
+      const trails = [...new Set(state.edges.filter(e=>(ids.includes(e.from)||ids.includes(e.to)) && e.type!=='strasse' && e.name).map(e=>e.name))];
+      const sub = [kindLabel, g.length>1 ? g.length+' Punkte' : '', trails.length ? 'an: '+trails.join(', ') : ''].filter(Boolean).join(' · ');
+      const isS = ids.includes(routeFromId), isZ = ids.includes(routeToId);
+      const dataIds = escapeHtml(ids.join(','));
       html += `<div class="dir-row">
-        <div class="dir-main"><div class="dir-name">${ic ? ic+' ' : ''}${escapeHtml(n.name)}</div>${sub ? `<div class="dir-sub">${escapeHtml(sub)}</div>` : ''}</div>
+        <div class="dir-main"><div class="dir-name">${icons ? icons+' ' : ''}${escapeHtml(g[0].name)}</div>${sub ? `<div class="dir-sub">${escapeHtml(sub)}</div>` : ''}</div>
         <div class="dir-btns">
-          <button class="dir-btn ${routeFromId===n.id?'on-s':''}" data-act="start" data-id="${n.id}" title="Als Startpunkt wählen">Start</button>
-          <button class="dir-btn ${routeToId===n.id?'on-z':''}" data-act="end" data-id="${n.id}" title="Als Ziel wählen">Ziel</button>
-          <button class="dir-btn" data-act="shownode" data-id="${n.id}" title="Auf der Karte zeigen">◎</button>
+          <button class="dir-btn ${isS?'on-s':''}" data-act="start" data-ids="${dataIds}" title="Als Startpunkt wählen">Start</button>
+          <button class="dir-btn ${isZ?'on-z':''}" data-act="end" data-ids="${dataIds}" title="Als Ziel wählen">Ziel</button>
+          <button class="dir-btn" data-act="shownode" data-ids="${dataIds}" title="Auf der Karte zeigen">◎</button>
         </div></div>`;
     });
-    if(!nodes.length) html = `<div class="dir-empty">Keine Orte gefunden.</div>`;
+    if(!entries.length) html = `<div class="dir-empty">Keine Orte gefunden.</div>`;
   } else {
-    // Wege & Steige (Verbindungsstraßen sind nur Verbindungsstücke und fehlen hier)
+    // Wege & Steige, gleichnamige Abschnitte zu einem Eintrag zusammengefasst
+    // (Verbindungsstraßen sind nur Verbindungsstücke und fehlen hier)
     const onlyAcc = document.getElementById('prefAccess').checked;
     const noSteig = document.getElementById('avoidSteep').checked;
-    const edges = state.edges.filter(e=>e.type!=='strasse')
+    const groups = new Map();
+    state.edges.filter(e=>e.type!=='strasse')
       .filter(e=>(!onlyAcc || e.accessible) && (!noSteig || !e.steep))
-      .filter(e=>{
+      .forEach(e=>{
+        const k = edgeTitle(e);
+        if(!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(e);
+      });
+    const entries = [...groups.entries()].filter(([name, g])=>{
       if(!q) return true;
-      const a = nodeById(e.from), b = nodeById(e.to);
-      return [e.name, a&&a.name, b&&b.name].some(t=>t && t.toLowerCase().includes(q));
-    }).sort((x,y)=> edgeTitle(x).localeCompare(edgeTitle(y),'de'));
-    edges.forEach(e=>{
-      const a = nodeById(e.from), b = nodeById(e.to);
-      const props = [EDGE_TYPE_LABEL[e.type], e.timeMin+' min', e.surface, e.accessible?'♿':'', e.steep?'▲ steil':''].filter(Boolean).join(' · ');
-      const on = requiredEdgeIds.has(e.id);
+      return g.some(e=>{ const a = nodeById(e.from), b = nodeById(e.to);
+        return [e.name, a&&a.name, b&&b.name].some(t=>t && t.toLowerCase().includes(q)); });
+    }).sort((x,y)=> x[0].localeCompare(y[0],'de'));
+    entries.forEach(([name, g])=>{
+      const ids = g.map(e=>e.id);
+      const types = [...new Set(g.map(e=>EDGE_TYPE_LABEL[e.type]))].join('/');
+      const mins = g.reduce((s,e)=>s+e.timeMin, 0);
+      const surfaces = [...new Set(g.map(e=>e.surface).filter(Boolean))].join(', ');
+      const props = [types, mins+' min'+(g.length>1 ? ' gesamt' : ''), surfaces,
+                     g.every(e=>e.accessible)?'♿':'', g.some(e=>e.steep)?'▲ steil':''].filter(Boolean).join(' · ');
+      let where;
+      if(g.length===1){ const a = nodeById(g[0].from), b = nodeById(g[0].to); where = (a?a.name:'?')+' ↔ '+(b?b.name:'?'); }
+      else where = g.length+' Abschnitte';
+      const reqCount = g.filter(e=>requiredEdgeIds.has(e.id)).length;
+      const btn = reqCount ? '★ dabei' + (g.length>1 ? ' ('+reqCount+')' : '') : '☆ dabei';
+      const dataIds = escapeHtml(ids.join(','));
       html += `<div class="dir-row">
-        <div class="dir-main"><div class="dir-name">${escapeHtml(edgeTitle(e))}</div>
-          <div class="dir-sub">${escapeHtml((a?a.name:'?')+' ↔ '+(b?b.name:'?'))}</div>
+        <div class="dir-main"><div class="dir-name">${escapeHtml(name)}</div>
+          <div class="dir-sub">${escapeHtml(where)}</div>
           <div class="dir-sub">${escapeHtml(props)}</div></div>
         <div class="dir-btns">
-          <button class="dir-btn ${on?'on-p':''}" data-act="req" data-id="${e.id}" title="Soll unbedingt dabei sein">${on?'★ dabei':'☆ dabei'}</button>
-          <button class="dir-btn" data-act="showedge" data-id="${e.id}" title="Auf der Karte zeigen">◎</button>
+          <button class="dir-btn ${reqCount?'on-p':''}" data-act="req" data-ids="${dataIds}" title="Soll unbedingt dabei sein">${btn}</button>
+          <button class="dir-btn" data-act="showedge" data-ids="${dataIds}" title="Auf der Karte zeigen">◎</button>
         </div></div>`;
     });
-    if(!edges.length) html = `<div class="dir-empty">Keine Wege gefunden.</div>`;
+    if(!entries.length) html = `<div class="dir-empty">Keine Wege gefunden.</div>`;
   }
   list.innerHTML = html;
   list.querySelectorAll('.dir-btn').forEach(b=>b.addEventListener('click', ()=>{
-    const id = b.getAttribute('data-id'), act = b.getAttribute('data-act');
-    if(act==='start') setRouteStart(id);
-    else if(act==='end') setRouteEnd(id);
-    else if(act==='req') toggleRequiredEdge(id);
-    else if(act==='shownode') showNodeOnMap(id);
-    else if(act==='showedge') showEdgeOnMap(id);
+    const ids = (b.getAttribute('data-ids')||'').split(',').filter(Boolean);
+    const act = b.getAttribute('data-act');
+    if(act==='start' || act==='end') dirPickPlace(ids, act);
+    else if(act==='req') dirPickTrail(ids);
+    else if(act==='shownode') showNodesOnMap(ids);
+    else if(act==='showedge') showEdgesOnMap(ids);
   }));
 }
 
-function showNodeOnMap(id){
-  closeSheet();
-  if(!document.querySelector(`#map circle[data-id="${id}"]`)){
-    showToast('Dieser Ort ist gerade per Kartenfilter ausgeblendet.');
+// Start/Ziel aus der Liste: ist ein Punkt des Namens schon gewählt -> direkt abwählen,
+// sonst auf der Karte wählen lassen (Auswahlmodus)
+function dirPickPlace(ids, role){
+  const cur = role==='start' ? routeFromId : routeToId;
+  if(cur && ids.includes(cur)){
+    if(role==='start') setRouteStart(cur); else setRouteEnd(cur);
     return;
   }
-  flashOnMap('node', id);
-  centerNodeInView(id);
+  const n = nodeById(ids[0]);
+  startPick({ kind:'node', role, ids:new Set(ids), name: n ? n.name : '' });
 }
-function showEdgeOnMap(id){
-  const e = state.edges.find(x=>x.id===id);
-  if(!e) return;
+// ★ aus der Liste: einzelner Abschnitt, der schon ★ ist -> direkt abwählen, sonst Auswahlmodus
+function dirPickTrail(ids){
+  const edges = ids.map(id=>state.edges.find(e=>e.id===id)).filter(Boolean);
+  if(!edges.length) return;
+  if(edges.length===1 && requiredEdgeIds.has(edges[0].id)){ toggleRequiredEdge(edges[0].id); return; }
+  const types = [...new Set(edges.map(e=>e.type))];
+  startPick({ kind:'edge', role:'req', ids:new Set(ids), name: edgeTitle(edges[0]),
+              edgeType: types.length===1 ? types[0] : 'mixed',
+              sel: new Set(ids.filter(id=>requiredEdgeIds.has(id))) });
+}
+
+function showNodesOnMap(ids){
   closeSheet();
-  showPathInfo(e);
-  flashOnMap('edge', id);
+  flashOnMap('node', ids); // blinkende Punkte sind immer sichtbar, auch bei aktivem Filter
+  fitItemsIntoView('node', ids);
+}
+function showEdgesOnMap(ids){
+  closeSheet();
+  if(ids.length===1){ const e = state.edges.find(x=>x.id===ids[0]); if(e) showPathInfo(e); }
+  flashOnMap('edge', ids);
+  fitItemsIntoView('edge', ids);
+}
+
+// Karte so zoomen/verschieben, dass alle angegebenen Knoten bzw. Verbindungen zu sehen sind
+// (höchstens auf normale Größe hineinzoomen)
+function fitItemsIntoView(kind, ids){
   if(viewMode==='geo'){
-    const ll = geoLatLngsFor(e);
-    if(geo && ll) geo.map.fitBounds(L.latLngBounds(ll), { ...GEO_PAD, maxZoom:17 });
+    if(!geo) return;
+    const pts = [];
+    ids.forEach(id=>{
+      if(kind==='node'){ const n = nodeById(id); if(n) pts.push([n.lat, n.lng]); }
+      else { const e = state.edges.find(x=>x.id===id); const ll = e && geoLatLngsFor(e); if(ll) pts.push(...ll); }
+    });
+    if(pts.length) geo.map.fitBounds(L.latLngBounds(pts), { paddingTopLeft:[70,140], paddingBottomRight:[40,90], maxZoom:17 });
     return;
   }
+  const svg = document.getElementById('map');
+  const mapWrap = document.getElementById('mapWrap');
   requestAnimationFrame(()=>{
-    const hit = document.querySelector(`#map path[data-edge-id="${id}"]`);
-    if(!hit) return;
-    const r = hit.getBoundingClientRect();
-    const w = document.getElementById('mapWrap').getBoundingClientRect();
-    document.getElementById('mapWrap').scrollBy({ left:(r.left+r.width/2)-(w.left+w.width/2), top:(r.top+r.height/2)-(w.top+w.height/2), behavior:'smooth' });
+    const els = ids.map(id=> kind==='node' ? svg.querySelector(`circle[data-id="${id}"]`)
+                                           : svg.querySelector(`path[data-edge-id="${id}"]`)).filter(Boolean);
+    if(!els.length) return;
+    let minX=Infinity, minY=Infinity, maxX=-Infinity, maxY=-Infinity;
+    els.forEach(el=>{
+      const b = el.getBBox();
+      minX=Math.min(minX,b.x); minY=Math.min(minY,b.y);
+      maxX=Math.max(maxX,b.x+b.width); maxY=Math.max(maxY,b.y+b.height);
+    });
+    const PAD = 50;
+    const bboxW = Math.max(1, maxX-minX) + 2*PAD, bboxH = Math.max(1, maxY-minY) + 2*PAD;
+    const availW = mapWrap.clientWidth - 40;
+    const availH = mapWrap.clientHeight - 170; // Platz für Kopfzeile und Hinweis oben
+    let scale = Math.min(1, availW/bboxW, availH/bboxH);
+    scale = Math.max(ZOOM_MIN, scale);
+    mapZoom = scale;
+    svg.style.transformOrigin = '0 0';
+    svg.style.transform = `scale(${scale})`;
+    updateLabelVisibility();
+    updateSmallMapCentering();
+    requestAnimationFrame(()=>{
+      let gminX=Infinity, gminY=Infinity, gmaxX=-Infinity, gmaxY=-Infinity;
+      els.forEach(el=>{
+        const r = el.getBoundingClientRect();
+        gminX=Math.min(gminX,r.left); gminY=Math.min(gminY,r.top);
+        gmaxX=Math.max(gmaxX,r.right); gmaxY=Math.max(gmaxY,r.bottom);
+      });
+      const w = mapWrap.getBoundingClientRect();
+      const targetCx = w.left + w.width/2;
+      const targetCy = w.top + 60 + (w.height-60)/2; // etwas unterhalb, wegen des Hinweises oben
+      mapWrap.scrollLeft += (gminX+gmaxX)/2 - targetCx;
+      mapWrap.scrollTop  += (gminY+gmaxY)/2 - targetCy;
+    });
   });
+}
+
+// ---------- Auswahlmodus: Start/Ziel bzw. Pflichtweg auf der Karte wählen ----------
+// Die Kandidaten blinken, oben steht ein Hinweis mit ✕. Nur die blinkenden Punkte/Abschnitte
+// reagieren auf Antippen. Nach der Wahl bzw. ✕ geht es zurück zur vorherigen Ansicht.
+const PICK_EXACT_LIMIT = 6; // wie EXHAUSTIVE_LIMIT in forcedRoute
+let pick = null; // { kind:'node'|'edge', role:'start'|'end'|'req', ids:Set, sel:Set, name, edgeType, returnTo }
+
+// ★-Darstellung: im Auswahlmodus für Wege zählt die vorläufige Auswahl
+function isReqShown(id){
+  if(pick && pick.kind==='edge' && pick.ids.has(id)) return pick.sel.has(id);
+  return requiredEdgeIds.has(id);
+}
+
+function startPick(p){
+  if(navLocksSelection()) return;
+  const sheetOpen = document.getElementById('routeSheet').classList.contains('open');
+  pick = { sel:new Set(), ...p, returnTo: sheetOpen ? 'sheet' : null };
+  closeSheet();
+  hidePathInfo();
+  document.body.classList.add('picking');
+  flashOnMap(p.kind, [...p.ids], true);
+  renderPickBanner();
+  fitItemsIntoView(p.kind, [...p.ids]);
+}
+function endPick(goBack){
+  if(!pick) return;
+  const back = goBack && pick.returnTo==='sheet';
+  pick = null;
+  document.body.classList.remove('picking');
+  document.getElementById('pickBanner').style.display = 'none';
+  stopFlash();
+  renderMap();
+  updateFabLabel();
+  if(back) openSheet();
+}
+
+function chooseStart(id){
+  if(routeToId===id) routeToId = null;
+  routeFromId = id;
+  selectionChanged();
+}
+function chooseEnd(id){
+  if(isRoundTrip()){ document.getElementById('roundTrip').checked = false; showToast('Rundtour ausgeschaltet – Ziel gewählt.'); }
+  if(routeFromId===id) routeFromId = null;
+  routeToId = id;
+  selectionChanged();
+}
+function pickNodeTapped(id){
+  const role = pick.role;
+  if(role==='start') chooseStart(id); else chooseEnd(id);
+  endPick(true);
+}
+function applyPickEdges(){
+  let changed = false;
+  pick.ids.forEach(id=>{
+    const want = pick.sel.has(id);
+    if(want !== requiredEdgeIds.has(id)){ changed = true; if(want) requiredEdgeIds.add(id); else requiredEdgeIds.delete(id); }
+  });
+  if(changed) clearComputedRoute();
+}
+function pickEdgeTapped(id){
+  if(pick.ids.size===1){
+    pick.sel = new Set([id]);
+    applyPickEdges();
+    endPick(true);
+    return;
+  }
+  if(pick.sel.has(id)) pick.sel.delete(id); else pick.sel.add(id);
+  renderMap();
+  renderPickBanner();
+}
+
+function renderPickBanner(){
+  const b = document.getElementById('pickBanner');
+  if(!pick){ b.style.display = 'none'; return; }
+  let title, sub, extra = '', warn = '';
+  const name = `<b>${escapeHtml(pick.name)}</b>`;
+  if(pick.kind==='node'){
+    const role = pick.role==='start' ? 'Start' : 'Ziel';
+    const many = pick.ids.size > 1;
+    title = many ? `Einen der Orte als ${role} wählen?` : `Als ${role} wählen?`;
+    sub = `${name} · ${many ? 'einen der blinkenden Punkte antippen' : 'zum Bestätigen den blinkenden Punkt antippen'}`;
+  } else {
+    if(pick.ids.size===1){
+      const word = pick.edgeType==='steig' ? 'Steig' : 'Weg';
+      title = `Dieser ${word} soll dabei sein?`;
+      sub = `${name} · zum Bestätigen den blinkenden Abschnitt antippen`;
+    } else {
+      title = 'Abschnitte antippen, die dabei sein sollen';
+      sub = `${name} · ${pick.sel.size} von ${pick.ids.size} gewählt`;
+      extra = '<button class="pick-done" data-pick="done">Fertig</button>';
+    }
+    let total = pick.sel.size;
+    requiredEdgeIds.forEach(id=>{ if(!pick.ids.has(id)) total++; });
+    if(total > PICK_EXACT_LIMIT) warn = `<div class="pick-warn">Ab ${PICK_EXACT_LIMIT+1} Pflichtabschnitten wird die Route nur noch näherungsweise berechnet.</div>`;
+  }
+  b.innerHTML = `<div class="pick-main"><div class="pick-title">${title}</div><div class="pick-sub">${sub}</div>${warn}</div>${extra}<button class="pick-x" data-pick="cancel" aria-label="Abbrechen">✕</button>`;
+  b.style.display = 'flex';
+}
+document.getElementById('pickBanner').addEventListener('click', (ev)=>{
+  const t = ev.target.closest('[data-pick]');
+  if(!t || !pick) return;
+  if(t.getAttribute('data-pick')==='done'){ applyPickEdges(); endPick(true); }
+  else endPick(true); // ✕: nichts ändern, zurück
+});
+
+// Antippen eines Wegs/Steigs auf der Karte (Plan und genaue Karte)
+function onMapEdgeTap(edge){
+  if(pick){
+    if(pick.kind==='edge' && pick.ids.has(edge.id)) pickEdgeTapped(edge.id);
+    return;
+  }
+  showPathInfo(edge);
 }
 
 document.querySelectorAll('.dir-tab').forEach(t=>t.addEventListener('click', ()=>{
@@ -4297,7 +4571,7 @@ document.getElementById('resetAll').addEventListener('click', resetAll);
 function renderFilterPanel(){
   const box = document.getElementById('filterKinds');
   box.innerHTML = Object.entries(NODE_KINDS).map(([k,v])=>
-    `<label class="filter-row"><input type="checkbox" data-kind="${k}" ${viewFilter.kinds[k]?'checked':''}> ${v.icon ? v.icon+' ' : ''}${k==='regular' ? 'Reguläre Knoten' : v.label}</label>`
+    `<label class="filter-row"><input type="checkbox" data-kind="${k}" ${viewFilter.kinds[k]?'checked':''}> ${v.icon ? v.icon+' ' : ''}${k==='regular' ? 'Reguläre Knoten <span class="filter-note">(beim Hineinzoomen)</span>' : v.label}</label>`
   ).join('');
   box.querySelectorAll('input').forEach(cb=> cb.addEventListener('change', ()=>{
     viewFilter.kinds[cb.getAttribute('data-kind')] = cb.checked; applyViewFilter();
@@ -4318,7 +4592,7 @@ document.getElementById('filterBtn').addEventListener('click', ()=>{
 document.getElementById('filterClose').addEventListener('click', ()=>{ document.getElementById('filterPanel').style.display='none'; });
 document.getElementById('filterNodeNames').addEventListener('change', e=>{ viewFilter.nodeNames = e.target.checked; applyViewFilter(); });
 document.getElementById('filterEdgeNames').addEventListener('change', e=>{ viewFilter.edgeNames = e.target.checked; applyViewFilter(); });
-document.getElementById('filterAll').addEventListener('click', ()=>{ viewFilter = defaultViewFilter(); renderFilterPanel(); applyViewFilter(); });
+document.getElementById('filterAll').addEventListener('click', ()=>{ viewFilter = defaultViewFilter(); viewFilter.nodeNames = true; renderFilterPanel(); applyViewFilter(); });
 document.getElementById('filterBtn').classList.toggle('active', viewFilterActive());
 
 // ---------- Live-Navigation: Pfeil mit Richtung + Entfernung zum nächsten Knoten ----------
@@ -4449,6 +4723,7 @@ function startNavigation(){
   if(!t){ showToast('Bitte zuerst einen Startpunkt wählen.'); return; }
   if(!navigator.geolocation){ showToast('Standortbestimmung wird von diesem Browser nicht unterstützt.'); return; }
   startCompass(); // muss als Erstes im Tipp passieren (iOS)
+  if(pick) endPick(false);
   nav.active = true;
   if(nav.headingSource!=='compass'){ nav.heading = null; nav.headingSource = null; } // bekannter Standort/Kompass bleibt erhalten
   nav.targets = []; nav.mode = null; nav.idx = 0;
@@ -4739,7 +5014,8 @@ function updateSmallMapCentering(){
   if(editing){ wrap.style.paddingTop = ''; wrap.style.paddingLeft = ''; return; }
   const r = document.getElementById('map').getBoundingClientRect();
   if(!r.width) return;
-  const padTop = Math.max(MAP_PAD_TOP, Math.round((wrap.clientHeight - r.height)/2));
+  // im Auswahlmodus zusätzlich Platz für den Hinweis oben, damit auch Punkte am Kartenrand frei liegen
+  const padTop = Math.max(MAP_PAD_TOP + (pick ? 150 : 0), Math.round((wrap.clientHeight - r.height)/2));
   const padLeft = Math.max(0, Math.round((wrap.clientWidth - r.width)/2));
   wrap.style.paddingTop = padTop + 'px';
   wrap.style.paddingLeft = padLeft ? padLeft + 'px' : '';
@@ -4908,7 +5184,10 @@ function initGeo(){
   return true;
 }
 function updateGeoLabelClass(){
-  if(geo) geo.map.getContainer().classList.toggle('geo-hide-labels', geo.map.getZoom() < GEO_LABEL_MIN_ZOOM);
+  if(!geo) return;
+  const c = geo.map.getContainer(), z = geo.map.getZoom();
+  c.classList.toggle('geo-hide-labels', z < GEO_LABEL_MIN_ZOOM);
+  c.classList.toggle('geo-hide-reg', z < GEO_REG_MIN_ZOOM);
 }
 function fitGeoToNetwork(){
   if(!geo) return;
@@ -4936,7 +5215,7 @@ function renderGeo(){
     if(!ll) return;
     const exact = !!edge.geometry;        // ohne Verlauf: gerade Linie, etwas blasser
     const isRoute = highlightedEdgeIds.has(edge.id);
-    const isReq = requiredEdgeIds.has(edge.id);
+    const isReq = isReqShown(edge.id);
     if(isReq) L.polyline(ll, { ...round, color:'#ff9f00', weight: isRoute ? 20 : 16, opacity: nav.active ? 0.4 : 0.9 }).addTo(net);
     if(isRoute) L.polyline(ll, { ...round, color:'#e6007a', weight:13, opacity:0.6 }).addTo(net);
     if(edge.type==='strasse'){
@@ -4945,13 +5224,13 @@ function renderGeo(){
     }
     L.polyline(ll, { ...round, color: cssColor(lineColorFor(edge.name || edge.id)), weight:6, opacity: exact ? 0.95 : 0.6 }).addTo(net);
     if(edge.type==='steig') L.polyline(ll, { ...round, color:'#fff', weight:2, dashArray:'1,9' }).addTo(net);
-    if(flashTarget && flashTarget.type==='edge' && flashTarget.id===edge.id)
+    if(isFlashed('edge', edge.id))
       L.polyline(ll, { ...round, color:'#ff9f00', weight:14, className:'geo-flash' }).addTo(net);
-    // breite unsichtbare Trefferfläche: Antippen = Pflichtweg + Infos (wie im Plan)
+    // breite unsichtbare Trefferfläche: Antippen = Infokarte (wie im Plan)
     const hit = L.polyline(ll, { color:'#000', opacity:0, weight:24 });
     hit.on('click', (ev)=>{
       L.DomEvent.stopPropagation(ev);
-      setTimeout(()=>{ if(!nav.active) toggleRequiredEdge(edge.id); showPathInfo(edge); }, 0);
+      setTimeout(()=>onMapEdgeTap(edge), 0);
     });
     hit.addTo(net);
   });
@@ -4969,17 +5248,19 @@ function renderGeo(){
     const icon = nodeKindIcon(n);
     let size, html = '';
     if(isNav) html += '<div class="geo-pulse"></div>';
-    if(flashTarget && flashTarget.type==='node' && flashTarget.id===n.id) html += '<div class="geo-flash-ring"></div>';
+    const flashed = isFlashed('node', n.id);
+    if(flashed) html += '<div class="geo-flash-ring"></div>';
+    const isReg = !mark && !icon && !isNav && !flashed; // in der Übersicht ausgeblendet
     if(mark){ size = 30; html += `<div class="geo-node geo-mark geo-mark-${mark}">${mark==='start' ? 'S' : 'Z'}</div>`; }
     else if(icon){ size = 24; html += `<div class="geo-node geo-poi">${icon}</div>`; }
     else { size = 16; html += '<div class="geo-node geo-dot"></div>'; }
     if(mark || icon || viewFilter.nodeNames){
       const word = mark==='start' ? (isRoundTrip() ? 'Start · Ziel: ' : 'Start: ') : (mark==='end' ? 'Ziel: ' : '');
-      html += `<div class="geo-label${(mark || icon || isNav) ? ' keep' : ''}">${escapeHtml(word + ((mark && icon) ? icon + ' ' : '') + n.name)}</div>`;
+      html += `<div class="geo-label${(mark || icon || isNav || flashed) ? ' keep' : ''}">${escapeHtml(word + ((mark && icon) ? icon + ' ' : '') + n.name)}</div>`;
     }
     const m = L.marker([n.lat, n.lng], {
-      keyboard:false, zIndexOffset: mark ? 1000 : (icon ? 100 : 0),
-      icon: L.divIcon({ className:'geo-icon', html, iconSize:[size, size], iconAnchor:[size/2, size/2] }) });
+      keyboard:false, zIndexOffset: mark ? 1000 : (flashed ? 900 : (icon ? 100 : 0)),
+      icon: L.divIcon({ className:'geo-icon' + (isReg ? ' geo-reg' : ''), html, iconSize:[size, size], iconAnchor:[size/2, size/2] }) });
     m.on('click', ()=> setTimeout(()=>handleNodeClickForRouting(n.id), 0));
     m.addTo(net);
   });
@@ -5041,6 +5322,7 @@ function setViewMode(mode, persist){
     geo.map.invalidateSize();
     renderGeo();
     if(nav.active){ applyNavZoom(); setNavFollow(true); }
+    else if(pick) fitItemsIntoView(pick.kind, [...pick.ids]);
     else if(currentRoutes.length) fitRouteIntoView();
     else if(!geo.fitted) fitGeoToNetwork();
     geo.fitted = true;
@@ -5049,6 +5331,7 @@ function setViewMode(mode, persist){
     updateGeoUser(); // Punkt von der genauen Karte entfernen
     renderMap();
     if(nav.active){ setNavMapMargins(false); setNavMapMargins(true); applyNavZoom(); setNavFollow(true); }
+    else if(pick) fitItemsIntoView(pick.kind, [...pick.ids]);
     else if(currentRoutes.length) fitRouteIntoView();
   }
 }
@@ -5464,6 +5747,7 @@ function setCaptureAppIdentity(on){
 function enterCapture(){
   if(editing){ showToast('Bitte zuerst die Redaktion verlassen.'); return; }
   if(!initGeo()) return;
+  if(pick) endPick(false);
   setCaptureAppIdentity(true);
   try{ localStorage.setItem(CAP_FLAG_KEY, '1'); }catch(e){}
   if(nav.active) stopNavigation();
