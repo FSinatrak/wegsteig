@@ -14,7 +14,7 @@
       "gx": 26.5,
       "gy": 19.5,
       "hidden": false,
-      "kind": "regular"
+      "kind": "sehenswuerdigkeit"
     },
     {
       "id": "n1788099415829",
@@ -84,8 +84,7 @@
       "gx": 12.5,
       "gy": 0.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1788118068650",
@@ -1320,12 +1319,13 @@
     {
       "id": "n1795951406573",
       "name": "Hl. Geist Kirche",
-      "lat": 49.7984071,
-      "lng": 12.1708345,
-      "gx": 39,
-      "gy": 3,
+      "lat": 49.7986425,
+      "lng": 12.170738,
+      "gx": 41.5,
+      "gy": 0.5,
       "hidden": false,
-      "kind": "sehenswuerdigkeit"
+      "kind": "sehenswuerdigkeit",
+      "review": false
     },
     {
       "id": "n1795951594084",
@@ -1595,8 +1595,7 @@
       "gx": 33,
       "gy": -4,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796429039017",
@@ -1606,8 +1605,7 @@
       "gx": 34,
       "gy": -6.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796484580415",
@@ -1617,8 +1615,7 @@
       "gx": 12.5,
       "gy": 20,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796484595979",
@@ -1628,8 +1625,7 @@
       "gx": 10.5,
       "gy": 20.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796484969130",
@@ -1639,8 +1635,7 @@
       "gx": 8.5,
       "gy": 16.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796484989311",
@@ -1650,8 +1645,7 @@
       "gx": 7.5,
       "gy": 16.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796485021365",
@@ -1661,8 +1655,7 @@
       "gx": 10.5,
       "gy": 16,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796485044459",
@@ -1672,8 +1665,7 @@
       "gx": 8,
       "gy": 15.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796485485787",
@@ -1683,8 +1675,7 @@
       "gx": 7.5,
       "gy": 20,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796485498039",
@@ -1694,8 +1685,7 @@
       "gx": 7.5,
       "gy": 22,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796485518070",
@@ -1705,8 +1695,7 @@
       "gx": 7.5,
       "gy": 23.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796485538523",
@@ -1716,8 +1705,7 @@
       "gx": 0.5,
       "gy": 25,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796485552152",
@@ -1727,8 +1715,7 @@
       "gx": -0.5,
       "gy": 25,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796486012010",
@@ -1738,8 +1725,7 @@
       "gx": -4.5,
       "gy": 32,
       "hidden": false,
-      "kind": "sehenswuerdigkeit",
-      "review": false
+      "kind": "sehenswuerdigkeit"
     },
     {
       "id": "n1796486172211",
@@ -1749,8 +1735,7 @@
       "gx": 0.5,
       "gy": 22,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796486597253",
@@ -1760,8 +1745,7 @@
       "gx": 12.5,
       "gy": 26.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     },
     {
       "id": "n1796486625970",
@@ -1771,8 +1755,7 @@
       "gx": 2,
       "gy": 37.5,
       "hidden": false,
-      "kind": "regular",
-      "review": false
+      "kind": "regular"
     }
   ],
   "edges": [
@@ -6790,8 +6773,8 @@
       "points": [],
       "geometry": [
         [
-          49.7984071,
-          12.1708345
+          49.7986425,
+          12.170738
         ],
         [
           49.7983205,
@@ -6884,8 +6867,8 @@
           12.1707273
         ],
         [
-          49.7984071,
-          12.1708345
+          49.7986425,
+          12.170738
         ]
       ]
     },
@@ -7117,7 +7100,21 @@
       "steep": true,
       "surface": "Asphalt",
       "info": "",
-      "points": []
+      "points": [],
+      "geometry": [
+        [
+          49.795713,
+          12.1634099
+        ],
+        [
+          49.7947712,
+          12.1645045
+        ],
+        [
+          49.7947476,
+          12.1650293
+        ]
+      ]
     },
     {
       "id": "e1796106922107",
