@@ -4490,6 +4490,7 @@ function startPick(p){
   clearShow();
   const sheetOpen = document.getElementById('routeSheet').classList.contains('open');
   pick = { sel:new Set(), ...p, returnTo: sheetOpen ? 'sheet' : null };
+  blurActive(); // iOS: Suchfeld behält sonst den Fokus und zieht das Menü später dorthin zurück
   closeSheet();
   hidePathInfo();
   document.body.classList.add('picking');
@@ -4510,17 +4511,19 @@ function endPick(goBack, toPlan){
   updateFabLabel();
   if(back){ openSheet(); if(toPlan) scrollSheetToPlan(); }
 }
-// Menü so scrollen, dass „Route berechnen“ das Letzte ist, was unten zu sehen ist
+// Menü ganz nach oben (Überschrift „Route planen“) scrollen. Mehrfach gesetzt, weil iOS Safari
+// eine Scrollposition während der Öffnen-Animation bzw. eines Nachschwingens überschreiben kann.
+function blurActive(){
+  const a = document.activeElement;
+  if(a && a!==document.body && typeof a.blur==='function') a.blur();
+}
 function scrollSheetToPlan(){
   const sheet = document.getElementById('routeSheet');
-  const run = ()=>{
-    const btn = document.getElementById('calcRoute');
-    const top = sheet.scrollTop + btn.getBoundingClientRect().bottom + 14 - sheet.getBoundingClientRect().bottom;
-    sheet.scrollTop = Math.max(0, top);
-  };
+  blurActive();
+  const run = ()=>{ sheet.scrollTop = 0; };
   run();
   requestAnimationFrame(run);
-  setTimeout(run, 200); // falls sich der Hinweis zur Dauer noch ändert
+  [120, 320, 500].forEach(ms=>setTimeout(run, ms));
 }
 
 function chooseStart(id){
