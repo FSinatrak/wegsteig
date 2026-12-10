@@ -182,12 +182,7 @@
   .filter-row input{width:18px;height:18px;margin:0;}
   .filter-note{font-size:11.5px;color:var(--ink-soft);}
   #zoomFitRoute{font-size:19px;color:var(--accent);border-color:var(--accent);}
-  #locateMe{font-size:17px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;}
-  /* kleine Beschriftung unter einem Symbol (z. B. 📍 START) */
-  .btn-lbl{
-    font-family:'Barlow Semi Condensed',sans-serif;font-size:10px;font-weight:700;
-    text-transform:uppercase;letter-spacing:0.2px;margin-top:2px;line-height:1;
-  }
+  #locateMe{font-size:19px;}
 
   .route-corner{
     position:fixed;
@@ -655,7 +650,7 @@
   /* helle Kopie des Knopfs, damit sein Symbol im Overlay gut erkennbar ist */
   .help-copy{
     position:absolute;pointer-events:none;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    display:flex;align-items:center;justify-content:center;
     background:var(--panel);color:var(--ink);border-radius:10px;
   }
   .help-label{
@@ -1073,7 +1068,7 @@
 <body>
 
 <div class="topbar">
-  <h1 id="appTitle">Wegenetz Windischeschenbach</h1>
+  <h1>Wegenetz Windischeschenbach</h1>
   <div class="sub">schematische Wanderkarte</div>
 </div>
 <button class="help-btn" id="helpBtn" title="Hilfe: Knöpfe erklären" aria-label="Hilfe">?</button>
@@ -1097,12 +1092,12 @@
     <div class="faq-body">
       <details open>
         <summary>Für wen ist die App gedacht?</summary>
-        <p>Du kennst <span class="gem-name">Windischeschenbach</span> und möchtest nicht die üblichen Hauptstraßen entlang laufen? Oder willst du dich einfach mal durch den Ort führen lassen? Dann ist diese App genau das Richtige für dich.</p>
+        <p>Du kennst Windischeschenbach und möchtest nicht die üblichen Hauptstraßen entlang laufen? Oder willst du dich einfach mal durch den Ort führen lassen? Dann ist diese App genau das Richtige für dich.</p>
       </details>
       <details>
         <summary>Was kann die App?</summary>
         <p>Tippe Start und Ziel auf der Karte an, und die App zeigt dir die schnellste Verbindung und bis zu zwei Alternativen. Du kannst festlegen, dass bestimmte Wege oder Steige dabei sein sollen, nur barrierefreie Wege nehmen oder Steige meiden. Wie lange du brauchst, siehst du sofort, oder du gibst selbst eine Wunschdauer vor.</p>
-        <p>Oder du lässt dich mit einer Rundtour überraschen: Lege fest, wie lange du unterwegs sein willst, und erforsche die Wege und Steige in <span class="gem-name">Windischeschenbach</span>. Bei Wunschdauer und Rundtour ist immer mindestens ein Weg oder Steig dabei, und kein Abschnitt wird doppelt gelaufen.</p>
+        <p>Oder du lässt dich mit einer Rundtour überraschen: Lege fest, wie lange du unterwegs sein willst, und erforsche Windischeschenbachs Wege und Steige. Bei Wunschdauer und Rundtour ist immer mindestens ein Weg oder Steig dabei, und kein Abschnitt wird doppelt gelaufen.</p>
       </details>
       <details>
         <summary>Wie sorge ich dafür, dass ein bestimmter Weg dabei ist?</summary>
@@ -1154,11 +1149,6 @@
       <div id="inboxList"></div>
       <div class="hint">Redakteure erfassen unterwegs über den Link <b>…/erfassen.html</b> (dort lässt sich „Erfassen“ als eigenes Symbol auf den Home-Bildschirm legen) und schicken ihre Änderungen als Link per Nachricht. Öffne diesen Link in dem Browser, in dem du die Redaktion machst (z. B. über WhatsApp Web) – dann erscheint das Paket hier.</div>
     </div>
-    <h2>Gemeinde</h2>
-    <label>Name der Gemeinde</label>
-    <input type="text" id="gemName" placeholder="z. B. Windischeschenbach">
-    <div class="hint" id="gemHint">Erscheint im App-Titel oben und in den FAQs. Wird mit der wegenetz-v2.json veröffentlicht.</div>
-
     <h2>Darstellung</h2>
     <label>Zoom / Größe der Darstellung <span id="gridUnitLabel">70 px</span></label>
     <input type="range" id="gridUnitSlider" min="30" max="110" step="5" value="70" style="width:100%;">
@@ -1293,7 +1283,7 @@
   <button id="baseToggle" title="Luftbild anzeigen" style="display:none;">🛰</button>
   <button id="filterBtn" title="Kartenfilter"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   <button id="navStart" title="Live-Navigation starten" style="display:none;">➤</button>
-  <button id="locateMe" title="Meinen Standort als Start verwenden"><span>📍</span><span class="btn-lbl">Start</span></button>
+  <button id="locateMe" title="Meinen Standort als Start verwenden">📍</button>
   <button id="zoomIn" title="Vergrößern">+</button>
   <button id="zoomOut" title="Verkleinern">−</button>
   <button id="zoomFitRoute" title="Gesamte Route anzeigen" style="display:none;">⛶</button>
@@ -1491,43 +1481,7 @@ function seedData(){
 // ---------- persistence ----------
 const APP_VERSION = 2; // V2: zweite Ansicht mit genauer Karte
 const STORAGE_KEY = 'windischeschenbach-wegenetz-v2';
-const SCHEMA_VERSION = 3; // 2: Wegverlauf (geometry) je Verbindung, 3: Gemeinde-Kennung + eindeutige IDs
-
-// ---------- Gemeinde & eindeutige IDs (vorbereitet für mehrere Gemeinden) ----------
-// Jeder Knoten und jede Verbindung gehört zu einer Gemeinde (amtlicher Gemeindeschlüssel,
-// 8 Ziffern). Die ID beginnt mit diesem Schlüssel, z. B. "09374168-n2" – so bleiben IDs
-// eindeutig, auch wenn später Daten mehrerer Gemeinden zusammengeführt werden.
-const DEFAULT_GEMEINDE = { ags:'09374168', name:'Windischeschenbach' };
-const AGS_RE = /^\d{8}$/;
-const ID_PREFIX_RE = /^(\d{8})-/;
-function cleanGemeinde(g){
-  return { ags: (g && AGS_RE.test(g.ags)) ? g.ags : DEFAULT_GEMEINDE.ags,
-           name: (g && typeof g.name==='string' && g.name.trim()) ? g.name.trim() : DEFAULT_GEMEINDE.name };
-}
-function currentAgs(){ return (state && state.gemeinde && state.gemeinde.ags) || DEFAULT_GEMEINDE.ags; }
-function currentGemeindeName(){ return (state && state.gemeinde && state.gemeinde.name) || DEFAULT_GEMEINDE.name; }
-// Name der Gemeinde überall einsetzen, wo er in der Oberfläche vorkommt (Titel, Kopfzeile, FAQs)
-function applyGemeindeTexts(){
-  const name = currentGemeindeName();
-  document.title = 'Wegenetz ' + name;
-  const h1 = document.getElementById('appTitle');
-  if(h1) h1.textContent = 'Wegenetz ' + name;
-  document.querySelectorAll('.gem-name').forEach(el=>{ el.textContent = name; });
-}
-// ID ohne Gemeinde-Teil ("09374168-n2" -> "n2")
-function localId(id){ return String(id).replace(ID_PREFIX_RE, ''); }
-// Gemeindeschlüssel aus einer ID lesen (null, wenn sie keinen hat)
-function agsOfId(id){ const m = ID_PREFIX_RE.exec(String(id)); return m ? m[1] : null; }
-// neue, eindeutige ID für die aktuelle Gemeinde: kind = 'n' (Knoten) oder 'e' (Verbindung)
-function makeId(kind){ return currentAgs() + '-' + kind + Date.now() + Math.random().toString(36).slice(2, 5); }
-// Verbindung finden – auch über eine alte ID ohne Gemeinde-Teil
-// (z. B. aus Änderungspaketen, die vor der Umstellung verschickt wurden)
-function findEdge(id){
-  if(!id) return null;
-  return state.edges.find(x=>x.id===id)
-      || (agsOfId(id) ? null : state.edges.find(x=>x.id===currentAgs() + '-' + id))
-      || null;
-}
+const SCHEMA_VERSION = 2; // 2: Wegverlauf (geometry) je Verbindung
 
 // Knotenarten (zusätzlich zu "unsichtbar", das weiterhin über n.hidden läuft)
 const NODE_KINDS = {
@@ -1595,18 +1549,11 @@ function migrateState(raw){
   if(!raw || typeof raw !== 'object') return null;
   if(!Array.isArray(raw.nodes) || !Array.isArray(raw.edges)) return null;
 
-  // Schema 3: alte IDs ohne Gemeinde-Teil bekommen den Schlüssel der Gemeinde vorangestellt
-  // ("n2" -> "09374168-n2"); Verweise from/to werden genauso umgestellt. Bereits umgestellte
-  // Daten bleiben unverändert (die Umstellung kann also beliebig oft laufen).
-  const gemeinde = cleanGemeinde(raw.gemeinde);
-  const fullId = id => ID_PREFIX_RE.test(id) ? id : gemeinde.ags + '-' + id;
-  const gemOf = (obj, id) => AGS_RE.test(obj.gemeinde) ? obj.gemeinde : (agsOfId(id) || gemeinde.ags);
-
   const nodes = raw.nodes
     .filter(n => n && typeof n.id==='string' && typeof n.name==='string'
                  && typeof n.lat==='number' && typeof n.lng==='number')
     .map(n => ({
-      id:fullId(n.id), gemeinde:gemOf(n, fullId(n.id)), name:n.name, lat:n.lat, lng:n.lng,
+      id:n.id, name:n.name, lat:n.lat, lng:n.lng,
       gx: Number.isFinite(n.gx) ? n.gx : 0,
       gy: Number.isFinite(n.gy) ? n.gy : 0,
       hidden: !!n.hidden,
@@ -1616,12 +1563,11 @@ function migrateState(raw){
   const nodeIds = new Set(nodes.map(n=>n.id));
 
   const edges = raw.edges
-    .filter(e => e && typeof e.id==='string' && typeof e.from==='string' && typeof e.to==='string'
-                 && nodeIds.has(fullId(e.from)) && nodeIds.has(fullId(e.to))
+    .filter(e => e && typeof e.id==='string' && nodeIds.has(e.from) && nodeIds.has(e.to)
                  && ['weg','steig','strasse'].includes(e.type))
     .map(e => ({
-      id:fullId(e.id), gemeinde:gemOf(e, fullId(e.id)), type:e.type, name: typeof e.name==='string' ? e.name : '',
-      from:fullId(e.from), to:fullId(e.to),
+      id:e.id, type:e.type, name: typeof e.name==='string' ? e.name : '',
+      from:e.from, to:e.to,
       timeMin: Number.isFinite(e.timeMin) ? e.timeMin : 1,
       accessible: !!e.accessible, steep: !!e.steep,
       surface: typeof e.surface==='string' ? e.surface : 'unbekannt',
@@ -1634,7 +1580,6 @@ function migrateState(raw){
 
   return {
     schemaVersion: SCHEMA_VERSION,
-    gemeinde,
     gridUnit: Number.isFinite(raw.gridUnit) ? raw.gridUnit : 70,
     gridSubdivision: [1,2,4].includes(raw.gridSubdivision) ? raw.gridSubdivision : 1,
     navZoom: Number.isFinite(raw.navZoom) ? Math.min(ZOOM_MAX, Math.max(1, raw.navZoom)) : NAV_ZOOM_DEFAULT,
@@ -1703,7 +1648,7 @@ async function load(){
       console.error('Gespeicherte Daten hatten ein unerwartetes Format — Ausgangsdaten werden geladen.');
     }
   }catch(e){ /* noch keine Daten vorhanden */ }
-  state = migrateState(seedData()); // Beispieldaten ebenfalls mit Gemeinde-IDs
+  state = seedData();
   await save();
 }
 
@@ -1803,8 +1748,7 @@ function routeSegments(x1,y1,x2,y2){
 
 function nodeById(id){ return state.nodes.find(n=>n.id===id); }
 function lineColorFor(name){
-  // unbenannte Wege werden über ihre ID eingefärbt – ohne Gemeinde-Teil, damit die Farbe gleich bleibt
-  let h=0; for(const c of localId(name||'x')) h = (h*31 + c.charCodeAt(0))>>>0;
+  let h=0; for(const c of (name||'x')) h = (h*31 + c.charCodeAt(0))>>>0;
   return LINE_COLORS[h % LINE_COLORS.length];
 }
 
@@ -1814,12 +1758,11 @@ function gridToPx(g, minGx, minGy){
 }
 
 function render(){
-  applyGemeindeTexts();
   renderMap();
   renderLegend();
   renderSelects();
   updateFabLabel();
-  if(editing){ renderNodeTable(); renderEdgeTable(); syncGemeindeInput(); }
+  if(editing){ renderNodeTable(); renderEdgeTable(); }
 }
 
 function renderMap(){
@@ -3599,10 +3542,10 @@ document.getElementById('addNode').addEventListener('click', ()=>{
     cancelNodeEdit();
     showToast('Knoten aktualisiert.');
   } else {
-    const id = makeId('n');
+    const id = 'n' + Date.now();
     const est = estimateGridPosition(coords.lat, coords.lng, null);
     const { gx, gy } = est || getViewportCenterGrid();
-    state.nodes.push({id, gemeinde:currentAgs(), name, lat:coords.lat, lng:coords.lng, gx, gy, hidden, kind, review:true}); // Plan-Lage ist nur ein Vorschlag
+    state.nodes.push({id, name, lat:coords.lat, lng:coords.lng, gx, gy, hidden, kind, review:true}); // Plan-Lage ist nur ein Vorschlag
     geoPickedLL = null;
     document.getElementById('nodeName').value='';
     document.getElementById('nodeCoords').value='';
@@ -3699,8 +3642,8 @@ document.getElementById('addEdge').addEventListener('click', ()=>{
     cancelEdgeEdit();
     showToast('Verbindung aktualisiert.');
   } else {
-    const id = makeId('e');
-    state.edges.push({id, gemeinde:currentAgs(), type, name, from, to, timeMin, accessible, steep, surface, info, points:[]});
+    const id = 'e' + Date.now();
+    state.edges.push({id, type, name, from, to, timeMin, accessible, steep, surface, info, points:[]});
     document.getElementById('edgeName').value='';
     document.getElementById('edgeDist').value='';
     document.getElementById('edgeInfo').value='';
@@ -3794,16 +3737,11 @@ function syncNavZoomInput(){
   document.getElementById('navZoomValue').textContent = String(z).replace('.', ',');
 }
 
-function syncGemeindeInput(){
-  document.getElementById('gemName').value = currentGemeindeName();
-  document.getElementById('gemHint').textContent = `Gemeindeschlüssel ${currentAgs()}. Der Name erscheint im App-Titel oben und in den FAQs und wird mit der wegenetz-v2.json veröffentlicht.`;
-}
 function enterEditingMode(){
   if(pick) endPick(false);
   clearShow();
   if(capture.active) exitCapture(true);
   syncNavZoomInput();
-  syncGemeindeInput();
   document.body.classList.add('editing');
   if(nav.active) stopNavigation();
   stopLocationWatch();
@@ -3871,17 +3809,6 @@ document.getElementById('gridUnitSlider').addEventListener('input', (e)=>{
   renderMap();
 });
 document.getElementById('gridUnitSlider').addEventListener('change', ()=>{ save(); });
-
-document.getElementById('gemName').addEventListener('input', (e)=>{
-  const v = e.target.value.trim();
-  if(!v) return; // leer lassen = alter Name bleibt
-  state.gemeinde = { ...cleanGemeinde(state.gemeinde), name: v.slice(0, 60) };
-  applyGemeindeTexts();
-});
-document.getElementById('gemName').addEventListener('change', (e)=>{
-  if(!e.target.value.trim()) e.target.value = currentGemeindeName();
-  save();
-});
 
 document.getElementById('navZoomInput').addEventListener('input', (e)=>{
   state.navZoom = parseFloat(e.target.value);
@@ -5227,7 +5154,7 @@ const HELP_ITEMS = [
   { id:'baseToggle',   title:'Luftbild',          text:'Karte oder Luftbild als Hintergrund' },
   { id:'filterBtn',    title:'Filter',            text:'Orte und Beschriftungen ein- oder ausblenden' },
   { id:'navStart',     title:'Losgehen',          text:'Live-Navigation zum Start bzw. entlang der Route' },
-  { id:'locateMe',     title:'Start bei mir',     text:'Nächsten Punkt bei dir als Start wählen' },
+  { id:'locateMe',     title:'Mein Standort',     text:'Nächsten Punkt bei dir als Start wählen' },
   { id:'zoomIn',       title:'Vergrößern',        text:'' },
   { id:'zoomOut',      title:'Verkleinern',       text:'' },
   { id:'zoomFitRoute', title:'Ganze Route',       text:'Berechnete Route komplett zeigen' },
@@ -6129,7 +6056,7 @@ function edgeTitleLong(e){
 // ---------- Senden ----------
 async function buildPackageUrl(){
   const d = loadDrafts();
-  const pkg = { v:1, id:newId(), g:currentAgs(), by:capName(), at:Date.now(),
+  const pkg = { v:1, id:newId(), by:capName(), at:Date.now(),
     t: d.t.map(t=>({ p:encodePolyline(t.pts), ty:t.ty, n:t.n, s:t.s, a:t.a, st:t.st, i:t.i })),
     o: d.o.map(o=>({ la:o.lat, lo:o.lng, n:o.n, k:o.k, i:o.i })),
     h: d.h.map(h=>({ e:h.e, n:h.n, x:h.x })) };
@@ -6292,9 +6219,7 @@ function cleanText(v, max){ return typeof v==='string' ? v.slice(0, max) : ''; }
 function sanitizePackage(raw){
   if(!raw || raw.v!==1) return null;
   const okLL = (a, b)=> Number.isFinite(a) && Number.isFinite(b) && Math.abs(a)<=90 && Math.abs(b)<=180;
-  // g = Gemeindeschlüssel; ältere Pakete (vor der Umstellung) haben keinen -> aktuelle Gemeinde
-  const pkg = { id: cleanText(raw.id, 40) || newId(), g: AGS_RE.test(raw.g) ? raw.g : currentAgs(),
-                by: cleanText(raw.by, 40) || 'Unbekannt',
+  const pkg = { id: cleanText(raw.id, 40) || newId(), by: cleanText(raw.by, 40) || 'Unbekannt',
                 at: Number.isFinite(raw.at) ? raw.at : Date.now(), t:[], o:[], h:[] };
   (Array.isArray(raw.t) ? raw.t : []).forEach(t=>{
     let pts = [];
@@ -6389,7 +6314,7 @@ function previewPackage(id){
   const pts = [];
   p.t.forEach(t=>pts.push(...t.pts));
   p.o.forEach(o=>pts.push([o.lat, o.lng]));
-  p.h.forEach(h=>{ const e = findEdge(h.e); const ll = e && geoLatLngsFor(e); if(ll) pts.push(...ll); });
+  p.h.forEach(h=>{ const e = state.edges.find(x=>x.id===h.e); const ll = e && geoLatLngsFor(e); if(ll) pts.push(...ll); });
   if(pts.length) geo.map.fitBounds(L.latLngBounds(pts), { padding:[80,80], maxZoom:18 });
   renderInbox(); renderGeo();
   const sec = document.querySelector('.section-inbox');
@@ -6399,7 +6324,7 @@ function renderPkgPreview(net){
   if(!previewPkgId) return;
   const p = loadInbox().find(x=>x.id===previewPkgId);
   if(!p) return;
-  p.h.forEach(h=>{ const e = findEdge(h.e); const ll = e && geoLatLngsFor(e);
+  p.h.forEach(h=>{ const e = state.edges.find(x=>x.id===h.e); const ll = e && geoLatLngsFor(e);
     if(ll) L.polyline(ll, { color:'#ff9f00', weight:16, opacity:0.45, interactive:false, lineCap:'round' }).addTo(net); });
   p.t.forEach(t=> L.polyline(t.pts, { color:'#ff9f00', weight:6, opacity: t.skip ? 0.3 : 0.95, dashArray:'10,6', interactive:false }).addTo(net));
   p.o.forEach(o=> L.marker([o.lat, o.lng], { interactive:false, keyboard:false, zIndexOffset:1500,
@@ -6415,7 +6340,7 @@ function nearestNodeWithin(lat, lng, maxM){
 function addNodeFromPackage(lat, lng, name, kind){
   const est = estimateGridPosition(lat, lng, null);
   const { gx, gy } = est || getViewportCenterGrid();
-  const n = { id:makeId('n'), gemeinde:currentAgs(), name, lat:+lat.toFixed(7), lng:+lng.toFixed(7),
+  const n = { id:'n' + Date.now() + Math.random().toString(36).slice(2, 5), name, lat:+lat.toFixed(7), lng:+lng.toFixed(7),
               gx, gy, hidden:false, kind: kind || 'regular', review:true };
   state.nodes.push(n);
   return n;
@@ -6445,7 +6370,7 @@ async function applyPackage(id){
     geom[0] = [A.lat, A.lng]; geom[geom.length-1] = [B.lat, B.lng];
     const len = lineLength(geom);
     const info = t.i || '';
-    state.edges.push({ id:makeId('e') + '_' + i, gemeinde:currentAgs(), type:t.ty, name:t.n, from:A.id, to:B.id,
+    state.edges.push({ id:'e' + Date.now() + '_' + i, type:t.ty, name:t.n, from:A.id, to:B.id,
       timeMin: walkMinutes(len, t.ty, t.a), accessible:t.a, steep:t.st, surface:t.s, info, points:[], geometry:geom });
   });
   saveInbox(inbox.filter(x=>x.id!==id));
@@ -6464,9 +6389,8 @@ async function applyPackage(id){
   render();
   centerMapContent(); // beim Öffnen: Mitte der Karte in die Bildschirmmitte
   updateViewButtons();
-  let startView = 'plan';
-  try{ if(localStorage.getItem(VIEW_MODE_KEY)==='geo') startView = 'geo'; }catch(e){}
-  if(startView==='geo') setViewMode('geo');
+  // bei jedem Start mit der genauen Karte beginnen (ist sie nicht verfügbar, bleibt es beim Plan)
+  setViewMode('geo', false);
   startLocationWatch(); // eigenen Standort direkt beim Öffnen anzeigen
   setupCompassOnFirstTap();
   try{ if(localStorage.getItem(CAP_FLAG_KEY)==='1') document.getElementById('captureToggle').style.display = 'block'; }catch(e){}
